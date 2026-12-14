@@ -21,13 +21,13 @@ LIMIT = 8_000_000
 class Client:
     def __init__(self, key):
         self.key = key
-        self.remaining = 10
+        self.remaining = 4
         self.opener = build_opener(NoRedirect())
 
     def get(self, endpoint, **query):
         if self.remaining <= 0:
             return []
-        if self.remaining < 10:
+        if self.remaining < 4:
             time.sleep(1)
         self.remaining -= 1
         url = "https://v3.football.api-sports.io/" + endpoint + "?" + urlencode(query)

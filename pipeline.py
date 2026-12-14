@@ -13,6 +13,7 @@ import unicodedata
 import urllib.request
 
 import brazil, news, extras, openliga, wiki
+import daily
 from models import fit
 from context_feed import collect
 
@@ -241,7 +242,9 @@ def run(refresh):
                     {k: v for k, v in row.items() if k not in ("h", "a")}
                     | dict(
                         result=(
-                            f"{row['h']} × {row['a']}" if row["h"] is not None else None
+                            f"{row['h']} × {row['a']}"
+                            if daily.confirmed(row, now)
+                            else None
                         )
                     )
                 )
@@ -266,6 +269,12 @@ def run(refresh):
             missingTime=sum(not r["time"] for r in rows),
             n=len(history),
         )
+        start = (
+            today[:4] + "-01-01"
+            if code in domestic
+            else str(int(today[:4]) - int(today[5:7] < "07")) + "-07-01"
+        )
+        table = daily.standings(history, start)
         monthly = {}
         live = fit(history)
         for row in rows:
@@ -303,7 +312,12 @@ def run(refresh):
                 item = snapshot(row, *monthly[month])
             else:
                 continue
-            if row["h"] != None and row["date"] < today:
+            if item["kind"] == "live" and row["date"] >= today:
+                item["windows"] = [
+                    daily.form(row[t], history) for t in ("home", "away")
+                ]
+                item["standings"] = [table.get(row[t]) for t in ("home", "away")]
+            if daily.confirmed(row, now):
                 item["result"] = f"{row['h']} × {row['a']}"
                 y = 0 if row["h"] > row["a"] else 1 if row["h"] == row["a"] else 2
                 if not item.get("stale"):
@@ -382,6 +396,7 @@ def run(refresh):
         matches=sorted(matches, key=lambda m: m["kickoff"]),
         metrics=metrics,
     )
+    daily.optimize(result, refresh)
     if refresh:
         save(LEDGER, ledger)
     save(PUBLIC, result)

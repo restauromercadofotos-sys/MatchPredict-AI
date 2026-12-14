@@ -1,3 +1,5 @@
+import Multiples from './Multiples'
+import Lab from './Lab'
 import {MatchNews,Updates,Credits} from './Updates'
 import React,{useState,useEffect} from 'react'
 import { createRoot } from 'react-dom/client'
@@ -6,7 +8,7 @@ import '@fontsource-variable/manrope'
 import './style.css'
 import { combinations, uncertainty } from '../combos.js'
 
-const views=['Partidas','Combinações','Desempenho','Notícias']
+const views=['Partidas','Combinações','Desempenho','Notícias','Múltiplas Inteligentes','Laboratório de Estratégias']
 const outcomes=['1','X','2']
 const labels=['Mandante','Empate','Visitante']
 const br=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'})
@@ -32,6 +34,8 @@ function Bar({p}){
 }
 function Details({data,m,selected,toggle,close}){
   const teams=[m.home,m.away], stats=m.stats
+  const age=Date.now()-Date.parse(m.quotedAt)
+  const priced=m.odds&&age>=0&&age<3600000&&Date.parse(m.kickoff)>Date.now()
   
   const rows=[
     ['Forma recente',s=><div className="form">{s.form.map((v,i)=><span key={i} className={v}>{v}</span>)}</div>],
@@ -49,6 +53,9 @@ function Details({data,m,selected,toggle,close}){
       <div className="flex"><strong>Probabilidades</strong><small>{data.model} · v1.0</small></div>
       <Bar p={m.p}/>
       <div className="flex figures">{percentages(m.p).map((n,i)=><div key={i}><small>{labels[i]}</small>{n}</div>)}</div>
+      <div className="table individual"><table><thead><tr><th>1X2</th><th>Justa</th><th>Mercado</th><th>Sem margem</th><th>EV</th></tr></thead>
+      <tbody>{m.p.map((p,i)=><tr key={i}><td>{outcomes[i]}</td><td>{round(1/p)}</td><td>{priced?round(m.odds[i]):'—'}</td><td>{priced?pct(m.market[i]):'—'}</td><td>{priced?pct(m.ev[i]):'—'}</td></tr>)}</tbody></table></div>
+      <small>{priced?m.book+' · '+br.format(new Date(m.quotedAt)):'Sem cotação válida para este horário.'} Incerteza por entropia · {pct(uncertainty(m))}</small>
       <button className={selected?'outline':'primary'} onClick={()=>toggle(m)}>{selected?<Check/>:<Plus/>}{selected?'Remover da combinação':'Adicionar à combinação'}</button>
       {uncertainty(m)>=.95&&<p title="Entropia normalizada a partir de 0,95"><Info/> Alta incerteza entre os resultados</p>}
     </section>
@@ -56,6 +63,10 @@ function Details({data,m,selected,toggle,close}){
       <strong>Comparativo das equipes</strong>
       {rows.map(([label,fn])=><div className="flex compare" key={label}><b>{fn(stats[0])}</b><small>{label}</small><b>{fn(stats[1])}</b></div>)}
       <p>Forma da mais antiga à recente. V = vitória, E = empate, D = derrota. Jogos na liga até {day(m.trainedThrough)}. Intervalo calculado a partir do último jogo conhecido no corte.</p>
+      {m.windows&&<><strong>Últimos jogos · pontos e gols pró/contra</strong>
+      {[5,10,20].map((n,i)=><div className="flex compare" key={n}>{[0,1].map(j=>{const w=m.windows[j][i];return <React.Fragment key={j}>{j===1&&<small>Até {n}</small>}<b>{w.n?w.points+' de '+w.n*3+' · '+w.gf+'/'+w.ga:'—'}</b></React.Fragment>})}</div>)}
+      <p>Classificação calculada por pontos, saldo e gols, sem critérios oficiais adicionais. {m.standings.map((x,i)=>x?teams[i]+' '+x.rank+'º ('+x.points+' pts)':'').filter(Boolean).join(' · ')}</p></>}
+      {m.weather&&<p>{m.weather.city} · Cidade do mandante, referência aproximada. {m.weather.temp} °C · Chuva {m.weather.rain}% · Vento {m.weather.wind} km/h. Previsão <a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>}
       <strong>Confrontos diretos</strong>
       {m.h2h.length?m.h2h.map((s,i)=><p key={i}>{s}</p>):<p>Sem encontros na amostra.</p>}
     </section>
@@ -125,7 +136,7 @@ function App({data}){
   const all=[...data.matches,...extra]
   const dates=uniq(all.map(m=>m.date)).sort()
   const [date,D]=useState(today)
-  const [league,L]=useState(''),[view,V]=useState(0),[active,A]=useState(null),[open,O]=useState(false),[selected,S]=useState([])
+  const [league,L]=useState(''),[view,V]=useState(4),[active,A]=useState(null),[open,O]=useState(false),[selected,S]=useState([])
   const list=data.matches.filter(m=>m.date===date&&(!league||m.league===league)).sort((a,b)=>a.time.localeCompare(b.time))
   const without=extra.filter(m=>m.date===date&&(!league||m.league===league))
   const focus=list.find(m=>m.id===active)||list[0]
@@ -134,7 +145,7 @@ function App({data}){
   const prev=available.filter(d=>d<date).at(-1),next=available.find(d=>d>date)
   return <>
     <header><div className="wrap"><div className="logo"><ChartNoAxesCombined/>MatchPredict <em>AI</em></div>
-      <nav>{views.map((v,i)=><button key={i} aria-pressed={i===view} onClick={()=>V(i)}>{[<CalendarDays/>,<Layers/>,<ChartColumn/>,<Activity/>][i]}{v}{i===1&&selected.length?' ('+selected.length+')':''}</button>)}</nav>
+      <nav>{[4,5,0,1,2,3].map(i=><button key={i} aria-label={views[i]} aria-pressed={i===view} onClick={()=>{O(false);V(i)}}>{['Partidas','Manual','Modelos','Notícias','Múltiplas','Laboratório'][i]}{i===1&&selected.length?' ('+selected.length+')':''}</button>)}</nav>
       <small className="status"><i className={stale?'late':''}/>{stale?'Desatualizado':'Atualizado'} · {br.format(new Date(data.updated))}</small></div></header>
     <main className="wrap"><div className="flex title"><h1>{views[view]}</h1>
       {!view&&<button className="primary" onClick={()=>V(1)}><Layers/>Combinar {selected.length||''} {selected.length===1?'jogo':'jogos'}</button>}</div>
@@ -164,7 +175,7 @@ function App({data}){
           </div>)}
         </div>
         {focus&&<Details data={data} m={focus} selected={selected.includes(focus)} toggle={toggle} close={()=>O(false)}/>}
-      </div></>:view===1?<Scenarios matches={selected} toggle={toggle} back={()=>V(0)}/>:view===2?<Performance data={data}/>:<Updates data={data}/>}
+      </div></>:view===1?<Scenarios matches={selected} toggle={toggle} back={()=>V(0)}/>:view===2?<Performance data={data}/>:view===4?<Multiples data={data}/>:view===5?<Lab data={data}/>:<Updates data={data}/>}
       <footer><Credits data={data}/> Coleta · {br.format(new Date(data.updated))} · Análise estatística 1X2. Placares históricos exibidos junto a simulações retrospectivas.</footer>
     </main>
   </>

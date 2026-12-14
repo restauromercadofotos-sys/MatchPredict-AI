@@ -1,7 +1,7 @@
 name: MatchPredict AI
 "on":
   schedule:
-    - cron: "17 */3 * * *"
+    - cron: "23 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -16,6 +16,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  OMP_NUM_THREADS: "1"
+  LOKY_MAX_CPU_COUNT: "1"
   OPENBLAS_NUM_THREADS: "1"
 
 jobs:
@@ -37,7 +39,7 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -v
       - run: npm ci
-      - run: node --test combos.test.mjs
+      - run: node --test *.test.mjs
       - run: npm run build
 
   refresh:
@@ -61,11 +63,14 @@ jobs:
       - run: npm ci
       - name: Coletar, recalcular e avaliar
         env:
+          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
+          ODDS_PUBLISH: ${{ vars.ODDS_PUBLISH }}
+          ODDS_BOOK: ${{ vars.ODDS_BOOK }}
           CONTEXT_URLS: ${{ secrets.CONTEXT_URLS }}
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           API_FOOTBALL_PUBLISH: ${{ vars.API_FOOTBALL_PUBLISH }}
         run: python pipeline.py --refresh
-      - run: python -m unittest test_pipeline -v
+      - run: python -m unittest discover -v
       - run: npm run build
       - name: Versionar antes de publicar
         run: |
