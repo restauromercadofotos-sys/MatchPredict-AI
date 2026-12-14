@@ -1,0 +1,8 @@
+node_modules/
+.cache/
+__pycache__/
+dist/
+.env*
+*.tmp
+.venv/
+.codex/

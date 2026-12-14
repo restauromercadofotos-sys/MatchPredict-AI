@@ -1,0 +1,11 @@
+# Cenários de resultados
+
+O módulo ES `combos.js` roda localmente. Execute `node --test combos.test.mjs` para reproduzir os testes. Os dados de teste são sintéticos e servem somente para verificar propriedades matemáticas.
+
+`combinations(matches, k, limit = 20)` escolhe subconjuntos de exatamente k jogos distintos e devolve até limit cenários em ordem decrescente de probabilidade. O limite aceito vai de 1 a 1000. Cada jogo tem id único, home, away e p com as três probabilidades em [0, 1], na ordem mandante, empate, visitante. A propriedade opcional allowed restringe os índices permitidos. Por exemplo, [0, 2] exclui o empate sem redistribuir sua probabilidade. Um vetor vazio remove a partida. Repetições idênticas do mesmo id são ignoradas e divergências geram erro.
+
+A resposta contém scenarios, method, total (aproximado acima de 2⁵³ − 1) e, quando existem combinações, totalExact em texto decimal. Cada cenário traz picks com match e outcome, a probabilidade conjunta p e o risco de ao menos um erro, 1 − p. O produto das probabilidades individuais supõe independência. Fatores comuns como incentivos ligados a outros placares podem violar essa hipótese. Cenários com subconjuntos diferentes podem ocorrer juntos. Não se devem somar as probabilidades desses cenários.
+
+Até 4096 combinações são enumeradas integralmente. Acima disso, o algoritmo usa busca em feixe por quantidade de jogos já escolhidos. Para cada jogo, pode ignorá-lo ou escolher um único resultado. Mantém os melhores prefixos por quantidade escolhida, com largura igual ao limite solicitado. Prefixos do mesmo tamanho e mesma etapa têm as mesmas opções futuras. Assim, para cada prefixo descartado existem pelo menos limit alternativas de probabilidade igual ou maior com as mesmas extensões. Essa garantia para os primeiros resultados depende da independência. A ordenação usa soma de logaritmos para reduzir erros por produtos muito pequenos. O produto exibido pode arredondar a zero no limite da precisão numérica.
+
+`uncertainty(match)` calcula −Σ p ln(p) / ln(3), com 0 ln(0) definido como zero. Varia de zero, resultado certo segundo o modelo, até um, três probabilidades iguais. O destaque a partir de 0,95 é um critério visual e não altera o modelo nem avalia a qualidade dos dados.
