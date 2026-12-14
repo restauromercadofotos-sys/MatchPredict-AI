@@ -1,6 +1,6 @@
 # Validação retrospectiva · v1.0
 
-Coleta mais recente em UTC — 2026-12-14T02:49:44.743698+00:00
+Coleta mais recente em UTC — 2026-12-14T02:56:41.714375+00:00
 
 Treino inicial em 2024/25 e avaliação mensal expansiva desde julho de 2025. Cada modelo usa os mesmos jogos. As médias gerais ponderam cada partida igualmente.
 
