@@ -1,11 +1,12 @@
+import {MatchNews,Updates,Credits} from './Updates'
 import React,{useState,useEffect} from 'react'
 import { createRoot } from 'react-dom/client'
-import { CalendarDays,ChartNoAxesCombined,Layers,ChevronLeft,ChevronRight,ChartColumn,ArrowUpRight,X,Trophy,Clock3,Info,Trash2,Plus,Check,ArrowRight } from 'lucide-react'
+import { Activity,CalendarDays,ChartNoAxesCombined,Layers,ChevronLeft,ChevronRight,ChartColumn,ArrowUpRight,X,Trophy,Clock3,Info,Trash2,Plus,Check,ArrowRight } from 'lucide-react'
 import '@fontsource-variable/manrope'
 import './style.css'
 import { combinations, uncertainty } from '../combos.js'
 
-const views=['Partidas','Combinações','Desempenho']
+const views=['Partidas','Combinações','Desempenho','Notícias']
 const outcomes=['1','X','2']
 const labels=['Mandante','Empate','Visitante']
 const br=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'})
@@ -18,7 +19,7 @@ const percentages=p=>{
   return q.map(n=>(n/10).toFixed(1).replace('.',',')+'%')
 }
 const round=x=>x.toFixed(3).replace('.',',')
-const tag=m=>m.kind==='backtest'?'Retrospectiva':'Pré-jogo'
+const tag=m=>m.kind==='backtest'?'Retrospectiva':Date.parse(m.kickoff)<=Date.now()?'Registro':'Pré-jogo'
 function Badge({team}){
   const name=team.replace(/\b(FC|CF|AC|AFC|SC|CD|FK|CA|RC|UD|de|SE|EC)\b/gi,'').trim()
   const initials=name.includes(' ')?name.split(/\s+/).map(s=>s[0]).slice(0,3).join(''):name.slice(0,3)
@@ -31,7 +32,7 @@ function Bar({p}){
 }
 function Details({data,m,selected,toggle,close}){
   const teams=[m.home,m.away], stats=m.stats
-  const events=teams.flatMap(team=>(data.events?.[team]||[]).map(e=>({...e,team})))
+  
   const rows=[
     ['Forma recente',s=><div className="form">{s.form.map((v,i)=><span key={i} className={v}>{v}</span>)}</div>],
     ['Jogos na base',s=>s.n],['Gols marcados',s=>s.gf],['Gols sofridos',s=>s.ga],
@@ -58,10 +59,7 @@ function Details({data,m,selected,toggle,close}){
       <strong>Confrontos diretos</strong>
       {m.h2h.length?m.h2h.map((s,i)=><p key={i}>{s}</p>):<p>Sem encontros na amostra.</p>}
     </section>
-    <section>
-      <strong>Notícias, desfalques e escalações</strong>
-      {m.kind==='backtest'||!events.length?<p>Sem informações disponíveis para esta partida.</p>:events.map((e,i)=><p key={i}>{e.team} · {e.type} · {e.status}<br/>{e.player} {e.detail} {e.date} {/^https:\/\//i.test(e.source)&&<a href={e.source} target="_blank" rel="noreferrer">Fonte <ArrowUpRight/></a>}</p>)}
-    </section>
+    <MatchNews m={m} data={data}/>
     <section>
       <strong>{tag(m)} · {data.model}</strong>
       <p>{m.recorded?'Registrada em '+br.format(new Date(m.recorded)):'Simulação histórica com treino anterior ao mês avaliado.'} Apenas os 90 minutos e acréscimos. O modelo de Poisson estima gols de cada equipe e combina os placares. Notícias são apenas informativas.</p>
@@ -117,36 +115,41 @@ function Performance({data}){
     {kind==='live'&&data.matches.filter(m=>m.recorded).map(m=><section className="card" key={m.id}>{m.home} × {m.away} · {day(m.date)} · {m.time}<p>Registro {br.format(new Date(m.recorded))} · 1X2 {percentages(m.p).join(' / ')} · Placar {m.result||'pendente'}</p></section>)}
   </>
 }
-const flags={'Premier League':'🏴󠁧󠁢󠁥󠁮󠁧󠁿','La Liga':'🇪🇸','Serie A':'🇮🇹',Bundesliga:'🇩🇪'}
+const flags={'Brasileirão Série A':'🇧🇷','Brasileirão Série B':'🇧🇷','Premier League':'🏴󠁧󠁢󠁥󠁮󠁧󠁿','La Liga':'🇪🇸','Serie A':'🇮🇹',Bundesliga:'🇩🇪'}
 function App({data}){
   const [now,tick]=useState(Date.now())
   useEffect(()=>{const id=setInterval(()=>tick(Date.now()),60000);return ()=>clearInterval(id)},[])
   const today=new Date(now-10800000).toISOString().slice(0,10)
   const stale=data.stale||now-Date.parse(data.updated)>21600000
-  const dates=uniq(data.matches.map(m=>m.date)).sort()
-  const [date,D]=useState(dates.find(d=>d>=today)||dates.at(-1)||today)
+  const extra=(data.agenda||[]).filter(a=>!data.matches.some(m=>m.id===a.id))
+  const all=[...data.matches,...extra]
+  const dates=uniq(all.map(m=>m.date)).sort()
+  const [date,D]=useState(today)
   const [league,L]=useState(''),[view,V]=useState(0),[active,A]=useState(null),[open,O]=useState(false),[selected,S]=useState([])
   const list=data.matches.filter(m=>m.date===date&&(!league||m.league===league)).sort((a,b)=>a.time.localeCompare(b.time))
+  const without=extra.filter(m=>m.date===date&&(!league||m.league===league))
   const focus=list.find(m=>m.id===active)||list[0]
   const toggle=m=>S(selected.includes(m)?selected.filter(x=>x!==m):[...selected,m])
-  const available=league?uniq(data.matches.filter(m=>m.league===league).map(m=>m.date)).sort():dates
+  const available=league?uniq(all.filter(m=>m.league===league).map(m=>m.date)).sort():dates
   const prev=available.filter(d=>d<date).at(-1),next=available.find(d=>d>date)
   return <>
     <header><div className="wrap"><div className="logo"><ChartNoAxesCombined/>MatchPredict <em>AI</em></div>
-      <nav>{views.map((v,i)=><button key={i} aria-pressed={i===view} onClick={()=>V(i)}>{[<CalendarDays/>,<Layers/>,<ChartColumn/>][i]}{v}{i===1&&selected.length?' ('+selected.length+')':''}</button>)}</nav>
+      <nav>{views.map((v,i)=><button key={i} aria-pressed={i===view} onClick={()=>V(i)}>{[<CalendarDays/>,<Layers/>,<ChartColumn/>,<Activity/>][i]}{v}{i===1&&selected.length?' ('+selected.length+')':''}</button>)}</nav>
       <small className="status"><i className={stale?'late':''}/>{stale?'Desatualizado':'Atualizado'} · {br.format(new Date(data.updated))}</small></div></header>
     <main className="wrap"><div className="flex title"><h1>{views[view]}</h1>
       {!view&&<button className="primary" onClick={()=>V(1)}><Layers/>Combinar {selected.length||''} {selected.length===1?'jogo':'jogos'}</button>}</div>
       {stale&&<p className="warning">Dados incompletos ou desatualizados. Última coleta em {br.format(new Date(data.updated))}. Projeções com histórico incompleto ficam fora das métricas ao vivo. Horários sujeitos a alteração.</p>}
       {!view?<><div className="tools">
         <div className="calendar"><button aria-label="Data anterior com jogos" disabled={!prev} onClick={()=>D(prev)}><ChevronLeft/></button><label className="day">{day(date)}<CalendarDays/><input aria-label="Data" type="date" value={date} onChange={e=>D(e.target.value||today)}/></label><button aria-label="Próxima data com jogos" disabled={!next} onClick={()=>D(next)}><ChevronRight/></button></div>
-        <button className="outline" onClick={()=>D(today)}>Hoje</button>
-        <select aria-label="Campeonato" value={league} onChange={e=>L(e.target.value)}><option value="">Todos os campeonatos</option>{uniq(data.matches.map(m=>m.league)).map(x=><option key={x}>{x}</option>)}</select>
+        <button className="outline" onClick={()=>{D(today);L('');O(false)}}>Hoje</button>
+        <select aria-label="Campeonato" value={league} onChange={e=>L(e.target.value)}><option value="">Todos os campeonatos</option>{uniq(all.map(m=>m.league)).sort().map(x=><option key={x}>{x}</option>)}</select>
         <small><Clock3/> Horário de Brasília</small>
       </div>
+      {date===today&&!league&&<p className="daynote">Hoje · {list.length+without.length} jogos nas ligas cobertas. {!(list.concat(without)).some(m=>m.league.startsWith('Brasileirão'))?'Sem jogos das Séries A e B na agenda disponível.':''}</p>}
       <div className={'grid '+(open?'open':'')}>
         <div className="games">
-          {!focus&&<section className="card empty">Nenhuma partida disponível nesta data e filtro. Use as setas para navegar entre dias com jogos.</section>}
+          {without.map(m=><section key={m.id} className="card"><small>{m.league} · {m.time||'A definir'}</small><p>{m.home} {m.result||'×'} {m.away}</p><small>Sem previsão pré-jogo registrada.</small><MatchNews m={m} data={data}/></section>)}
+          {!focus&&!without.length&&<section className="card empty">Nenhuma partida disponível nesta data e filtro. Use as setas para navegar entre dias com jogos.{prev&&<button className="outline" onClick={()=>D(prev)}>Última data · {day(prev)}</button>}{next&&<button className="primary" onClick={()=>D(next)}>Próxima data · {day(next)}</button>}</section>}
           {uniq(list.map(m=>m.league)).map(x=><div key={x} className="card league">
             <div className="line group"><strong>{flags[x]||<Trophy/>} {x} <small>Placares até {day(data.coverage[x].last)}</small></strong><div className="odds">{labels.map((l,i)=><span key={l}>{outcomes[i]}<small>{l}</small></span>)}</div></div>
             {list.filter(m=>m.league===x).map(m=><div key={m.id} className={'line '+(m===focus?'active':'')}>
@@ -161,8 +164,8 @@ function App({data}){
           </div>)}
         </div>
         {focus&&<Details data={data} m={focus} selected={selected.includes(focus)} toggle={toggle} close={()=>O(false)}/>}
-      </div></>:view===1?<Scenarios matches={selected} toggle={toggle} back={()=>V(0)}/>:<Performance data={data}/>}
-      <footer>Fonte <a href="https://github.com/openfootball/football.json">OpenFootball</a> · {br.format(new Date(data.updated))} · Análise estatística 1X2. Placares históricos exibidos junto a simulações retrospectivas.</footer>
+      </div></>:view===1?<Scenarios matches={selected} toggle={toggle} back={()=>V(0)}/>:view===2?<Performance data={data}/>:<Updates data={data}/>}
+      <footer><Credits data={data}/> Coleta · {br.format(new Date(data.updated))} · Análise estatística 1X2. Placares históricos exibidos junto a simulações retrospectivas.</footer>
     </main>
   </>
 }

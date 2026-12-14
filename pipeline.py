@@ -12,6 +12,7 @@ import time
 import unicodedata
 import urllib.request
 
+import brazil, news, extras, openliga, wiki
 from models import fit
 from context_feed import collect
 
@@ -104,7 +105,18 @@ def load(now, refresh):
             path = Path(f"data/{code}-{season}.json")
             url = f"https://raw.githubusercontent.com/openfootball/football.json/master/{season}/{code}.json"
             if refresh and (year == start or not path.exists()):
-                raw = download(url)
+                try:
+                    raw = download(url)
+                except (ValueError, OSError):
+                    if not path.exists():
+                        raise
+                    raw = None
+                    meta[path.name]["stale"] = True
+                    print("Preservado cache", code, season)
+                    by_league[code].extend(
+                        parse(json.loads(path.read_text()), code, season)
+                    )
+                    continue
                 fresh = parse(raw, code, season)
                 if len(fresh) != (306 if code == "de.1" else 380):
                     raise ValueError("Calendário incompleto")
@@ -202,18 +214,43 @@ def record(ledger, match):
 def run(refresh):
     now = datetime.now(UTC)
     data, meta = load(now, refresh)
+    meta.update(openliga.enrich(data, refresh, download, save))
+    meta.update(wiki.enrich(data, refresh))
+    domestic = brazil.load(refresh)
+    data.update(domestic)
+    if Path("data/br/sources.json").exists():
+        meta.update(json.loads(Path("data/br/sources.json").read_text()))
     now = datetime.now(UTC)
     today = str(now.astimezone(SP).date())
     ledger = json.loads(LEDGER.read_text())
     samples = defaultdict(list)
     matches = []
     coverage = {}
+    agenda = []
     for code, rows in data.items():
-        league = LEAGUES[code][0]
+        if not rows:
+            continue
+        league = rows[0]["league"]
+        for row in rows:
+            if (
+                today
+                <= row["date"]
+                <= str(date.fromisoformat(today) + timedelta(days=14))
+            ):
+                agenda.append(
+                    {k: v for k, v in row.items() if k not in ("h", "a")}
+                    | dict(
+                        result=(
+                            f"{row['h']} × {row['a']}" if row["h"] is not None else None
+                        )
+                    )
+                )
         rows.sort(key=lambda r: (r["date"], r["time"] or "", r["id"]))
         history = [
             r for r in rows if r["h"] != None and r["date"] < today and r["kickoff"]
         ]
+        if not history:
+            continue
         late = sum(
             r["h"] == None
             and r["date"] < str(date.fromisoformat(today) - timedelta(days=2))
@@ -255,7 +292,9 @@ def run(refresh):
                     continue
                 item = valid[-1].copy()
             elif (
-                row["date"] >= "2025-07-01" and row["date"] < today and row["h"] != None
+                row["date"] >= ("2026-01-01" if code in domestic else "2025-07-01")
+                and row["date"] < today
+                and row["h"] != None
             ):
                 month = row["date"][:7]
                 if month not in monthly:
@@ -286,10 +325,55 @@ def run(refresh):
         }
     )
     events = collect(teams) if refresh else {}
+    if refresh:
+        clubteams = {
+            r[t]
+            for rows in domestic.values()
+            for r in rows
+            if r["date"][:4] == today[:4]
+            for t in ("home", "away")
+        }
+        for team, articles in news.collect(sorted(clubteams.union(teams))).items():
+            if articles:
+                existing = events.setdefault(team, [])
+                existing.extend(
+                    e
+                    for e in articles
+                    if e["source"] not in {x["source"] for x in existing}
+                )
+        details = extras.collect(agenda)
+        previous = json.loads(PUBLIC.read_text()) if PUBLIC.exists() else {}
+        for team, links in previous.get("events", {}).items():
+            if not events.get(team) and news.identify(team):
+                events[team] = [
+                    dict(e, stale=True)
+                    for e in links
+                    if e.get("collectedAt", "") > (now - timedelta(days=1)).isoformat()
+                ]
+    else:
+        last = json.loads(PUBLIC.read_text()) if PUBLIC.exists() else {}
+        events = last.get("events", {})
+        details = last.get("details", {})
+    # Only attach editorial notes to their exact fixture, on match day.
+    reviewed = json.loads(Path("data/reviewed.json").read_text())
+    for fixture in agenda:
+        uid = fixture["id"]
+        if uid not in reviewed or fixture["date"] != today:
+            continue
+        for team, notes in reviewed[uid].items():
+            if team not in (fixture["home"], fixture["away"]):
+                continue
+            existing = details.setdefault(uid, {}).setdefault(team, [])
+            if any(not n.get("editorial") for n in existing):
+                continue
+            details[uid][team] = notes
     result = dict(
+        agenda=agenda,
+        details=details,
         updated=max(x["collected"] for x in meta.values()),
         stale=not refresh
         or any(c["late"] for c in coverage.values())
+        or any(x.get("stale") for x in meta.values())
         or any(m.get("stale") and not m["result"] for m in matches),
         sources=meta,
         coverage=coverage,
@@ -315,7 +399,7 @@ def report(data, samples):
         "",
         "Coleta mais recente em UTC — " + data["updated"],
         "",
-        "Treino inicial em 2024/25 e avaliação mensal expansiva desde julho de 2025. Cada modelo usa os mesmos jogos. As médias gerais ponderam cada partida igualmente.",
+        "Treino inicial em 2024/25 na Europa e 2025 no Brasil. Avaliação mensal expansiva desde julho de 2025 na Europa e janeiro de 2026 no Brasil. Cada modelo usa os mesmos jogos. As médias gerais ponderam cada partida igualmente.",
         "",
         "| Liga | Modelo | N | Acurácia | Brier | Log Loss |",
         "|---|---|---:|---:|---:|---:|",

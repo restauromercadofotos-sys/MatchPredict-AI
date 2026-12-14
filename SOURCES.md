@@ -27,3 +27,7 @@ O reconhecimento remove acentos e siglas FC/AFC nas extremidades. Grafias difere
 O módulo descarta itens futuros e anteriores aos últimos sete dias. Agrupa por equipe, tipo e jogador, preferindo coleta válida, maior nível de confirmação e publicação mais recente, nessa ordem. A regra pode unir duas ocorrências diferentes sem jogador ou separar grafias distintas de uma mesma pessoa. O contexto é por equipe e pode mencionar outra partida. Não entra nos modelos, nas métricas ou no backtest. Ausência de itens não significa elenco completo.
 
 Verificação local com `python -m unittest test_context -v`. Os testes usam respostas simuladas e não representam uma validação editorial ou uma coleta real de desfalques.
+
+## Atualização de dezembro
+
+A cobertura atual está detalhada no [README](README.md), em [BR](BR.md), [WIKI](WIKI.md), [NEWS](NEWS.md) e [EXTRAS](EXTRAS.md). A API-Football possui integração opcional. A fonte gratuita automática para Alemanha e Inglaterra é a [OpenLigaDB](https://www.openligadb.de/en/license), licenciada sob ODbL 1.0.

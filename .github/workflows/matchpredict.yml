@@ -62,6 +62,8 @@ jobs:
       - name: Coletar, recalcular e avaliar
         env:
           CONTEXT_URLS: ${{ secrets.CONTEXT_URLS }}
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          API_FOOTBALL_PUBLISH: ${{ vars.API_FOOTBALL_PUBLISH }}
         run: python pipeline.py --refresh
       - run: python -m unittest test_pipeline -v
       - run: npm run build

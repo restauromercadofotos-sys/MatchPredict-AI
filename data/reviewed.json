@@ -1,0 +1,218 @@
+{
+  "c865042310b75886620a": {
+    "Atalanta BC": [
+      {
+        "team": "Atalanta BC",
+        "player": null,
+        "collectedAt": "2026-12-14T03:09:19.617371+00:00",
+        "date": "2026-12-14T03:09:19.617371+00:00",
+        "editorial": true,
+        "stale": false,
+        "type": "Escalação",
+        "status": "Provável",
+        "detail": "4-2-3-1 · Sportiello. Consulte os 11 previstos na fonte.",
+        "source": "https://sport.sky.it/calcio/serie-a/probabili-formazioni"
+      },
+      {
+        "team": "Atalanta BC",
+        "player": null,
+        "collectedAt": "2026-12-14T03:09:19.617371+00:00",
+        "date": "2026-12-14T03:09:19.617371+00:00",
+        "editorial": true,
+        "stale": false,
+        "type": "Desfalques",
+        "status": "Reportado",
+        "detail": "Hien, Carnesecchi e Raspadori.",
+        "source": "https://sport.sky.it/calcio/serie-a/probabili-formazioni"
+      }
+    ],
+    "Genoa CFC": [
+      {
+        "team": "Genoa CFC",
+        "player": null,
+        "collectedAt": "2026-12-14T03:09:19.617396+00:00",
+        "date": "2026-12-14T03:09:19.617396+00:00",
+        "editorial": true,
+        "stale": false,
+        "type": "Escalação",
+        "status": "Provável",
+        "detail": "3-5-1-1 · Bijlow. Consulte os 11 previstos na fonte.",
+        "source": "https://sport.sky.it/calcio/serie-a/probabili-formazioni"
+      },
+      {
+        "team": "Genoa CFC",
+        "player": null,
+        "collectedAt": "2026-12-14T03:09:19.617396+00:00",
+        "date": "2026-12-14T03:09:19.617396+00:00",
+        "editorial": true,
+        "stale": false,
+        "type": "Desfalques",
+        "status": "Reportado",
+        "detail": "Colombo e Ostigard.",
+        "source": "https://sport.sky.it/calcio/serie-a/probabili-formazioni"
+      }
+    ]
+  },
+  "652dcdce3267025ea350": {
+    "Juventus FC": [
+      {
+        "team": "Juventus FC",
+        "player": null,
+        "collectedAt": "2026-12-14T03:09:19.617403+00:00",
+        "date": "2026-12-14T03:09:19.617403+00:00",
+        "editorial": true,
+        "stale": false,
+        "type": "Escalação",
+        "status": "Provável",
+        "detail": "3-4-3 · Vicario. Consulte os 11 previstos na fonte.",
+        "source": "https://sport.sky.it/calcio/serie-a/probabili-formazioni"
+      },
+      {
+        "team": "Juventus FC",
+        "player": null,
+        "collectedAt": "2026-12-14T03:09:19.617403+00:00",
+        "date": "2026-12-14T03:09:19.617403+00:00",
+        "editorial": true,
+        "stale": false,
+        "type": "Desfalques",
+        "status": "Reportado",
+        "detail": "Kolo Muani (suspenso), Yildiz, Locatelli, Thuram, Grabara e Cabal.",
+        "source": "https://sport.sky.it/calcio/serie-a/probabili-formazioni"
+      }
+    ],
+    "AC Monza": [
+      {
+        "team": "AC Monza",
+        "player": null,
+        "collectedAt": "2026-12-14T03:09:19.617407+00:00",
+        "date": "2026-12-14T03:09:19.617407+00:00",
+        "editorial": true,
+        "stale": false,
+        "type": "Escalação",
+        "status": "Provável",
+        "detail": "3-4-2-1 · Thiam. Consulte os 11 previstos na fonte.",
+        "source": "https://sport.sky.it/calcio/serie-a/probabili-formazioni"
+      },
+      {
+        "team": "AC Monza",
+        "player": null,
+        "collectedAt": "2026-12-14T03:09:19.617407+00:00",
+        "date": "2026-12-14T03:09:19.617407+00:00",
+        "editorial": true,
+        "stale": false,
+        "type": "Desfalques",
+        "status": "Reportado",
+        "detail": "Ngonge.",
+        "source": "https://sport.sky.it/calcio/serie-a/probabili-formazioni"
+      }
+    ]
+  },
+  "3e68925fdf3f63a947c0": {
+    "Hull City AFC": [
+      {
+        "team": "Hull City AFC",
+        "player": null,
+        "collectedAt": "2026-12-14T03:09:19.617410+00:00",
+        "date": "2026-12-14T03:09:19.617410+00:00",
+        "editorial": true,
+        "stale": false,
+        "type": "Escalação",
+        "status": "Provável",
+        "detail": "Tzolakis. Consulte os 11 previstos na fonte.",
+        "source": "https://www.sportsmole.co.uk/football/spurs/injury-news/team-news/hull-vs-spurs-injury-suspension-list-predicted-xis_611080.html"
+      },
+      {
+        "team": "Hull City AFC",
+        "player": null,
+        "collectedAt": "2026-12-14T03:09:19.617410+00:00",
+        "date": "2026-12-14T03:09:19.617410+00:00",
+        "editorial": true,
+        "stale": false,
+        "type": "Desfalques",
+        "status": "Reportado",
+        "detail": "Elliot Stroud, Hidemasa Morita e Matt Targett.",
+        "source": "https://www.tottenhamhotspur.com/news/1270999/hull-vs-spurs-how-to-watch-team-news-kit-colours-key-information"
+      }
+    ],
+    "Tottenham Hotspur FC": [
+      {
+        "team": "Tottenham Hotspur FC",
+        "player": null,
+        "collectedAt": "2026-12-14T03:09:19.617414+00:00",
+        "date": "2026-12-14T03:09:19.617414+00:00",
+        "editorial": true,
+        "stale": false,
+        "type": "Escalação",
+        "status": "Provável",
+        "detail": "Kinsky. Consulte os 11 previstos na fonte.",
+        "source": "https://www.sportsmole.co.uk/football/spurs/injury-news/team-news/hull-vs-spurs-injury-suspension-list-predicted-xis_611080.html"
+      },
+      {
+        "team": "Tottenham Hotspur FC",
+        "player": null,
+        "collectedAt": "2026-12-14T03:09:19.617414+00:00",
+        "date": "2026-12-14T03:09:19.617414+00:00",
+        "editorial": true,
+        "stale": false,
+        "type": "Desfalques",
+        "status": "Confirmado",
+        "detail": "Savio, Mykhailo Mudryk, Wilson Odobert e Xavi Simons.",
+        "source": "https://www.tottenhamhotspur.com/news/1270999/hull-vs-spurs-how-to-watch-team-news-kit-colours-key-information"
+      }
+    ]
+  },
+  "18d51240adf4d67467f5": {
+    "RCD Espanyol de Barcelona": [
+      {
+        "team": "RCD Espanyol de Barcelona",
+        "player": null,
+        "collectedAt": "2026-12-14T03:09:19.617418+00:00",
+        "date": "2026-12-14T03:09:19.617418+00:00",
+        "editorial": true,
+        "stale": false,
+        "type": "Escalação",
+        "status": "Provável",
+        "detail": "3-5-2 · Ángel Fortuño. Consulte os 11 previstos na fonte.",
+        "source": "https://es.besoccer.com/noticia/alineaciones-probables-espanyol-celta-onces-bajas-dudas-1446704"
+      },
+      {
+        "team": "RCD Espanyol de Barcelona",
+        "player": null,
+        "collectedAt": "2026-12-14T03:09:19.617418+00:00",
+        "date": "2026-12-14T03:09:19.617418+00:00",
+        "editorial": true,
+        "stale": false,
+        "type": "Desfalques",
+        "status": "Reportado",
+        "detail": "Omar El Hilali (suspenso), Kike García, Álex Calatrava, Urko González, Roberto e Gabriel Moscardo.",
+        "source": "https://es.besoccer.com/noticia/alineaciones-probables-espanyol-celta-onces-bajas-dudas-1446704"
+      }
+    ],
+    "RC Celta de Vigo": [
+      {
+        "team": "RC Celta de Vigo",
+        "player": null,
+        "collectedAt": "2026-12-14T03:09:19.617422+00:00",
+        "date": "2026-12-14T03:09:19.617422+00:00",
+        "editorial": true,
+        "stale": false,
+        "type": "Escalação",
+        "status": "Provável",
+        "detail": "3-4-3 · Andrei Radu. Consulte os 11 previstos na fonte.",
+        "source": "https://es.besoccer.com/noticia/alineaciones-probables-espanyol-celta-onces-bajas-dudas-1446704"
+      },
+      {
+        "team": "RC Celta de Vigo",
+        "player": null,
+        "collectedAt": "2026-12-14T03:09:19.617422+00:00",
+        "date": "2026-12-14T03:09:19.617422+00:00",
+        "editorial": true,
+        "stale": false,
+        "type": "Desfalques",
+        "status": "Reportado",
+        "detail": "Iago Aspas e Abdoulaye Faye.",
+        "source": "https://es.besoccer.com/noticia/alineaciones-probables-espanyol-celta-onces-bajas-dudas-1446704"
+      }
+    ]
+  }
+}
