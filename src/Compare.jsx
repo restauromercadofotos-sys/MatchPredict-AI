@@ -3,7 +3,7 @@ import {comparePrices} from './quoteComparison'
 const percentage=n=>n.toLocaleString('pt-BR',{style:'percent',maximumSignificantDigits:4})
 export default function Compare({fixtures,now}){
   const [entries,set]=useState({})
-  const {rows,conflict,count}=comparePrices(fixtures,entries,now)
+  const {rows,conflict,count}=comparePrices(fixtures,entries,Math.max(now,Date.now()))
   const open=fixtures.filter(m=>Date.parse(m.kickoff)>now&&!m.result)
   if(open.length<2)return null
   return <details className="localCompare card">
