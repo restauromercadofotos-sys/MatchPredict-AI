@@ -111,3 +111,23 @@ class ShadowTests(unittest.TestCase):
         self.assertTrue(shadow.entrants([r], history).any())
         self.assertFalse(shadow.entrants([r], history[:-1]).any())
         self.assertFalse(shadow.entrants([dict(r, home="0")], history).any())
+
+    @patch.object(shadow, "WARMUP", 9)
+    def test_entrant_calibration_matches_filtered_games(self):
+        clubs = list(map(str, range(18)))
+        hist = [
+            dict(league="Liga", home=a, away=b, date="2025-03-01", h=0, a=0)
+            for a in clubs
+            for b in clubs
+            if a != b
+        ]
+        rows = [
+            dict(fixture(i), home="1" if i % 2 else "novo", away="2") for i in range(27)
+        ]
+        r = shadow.evaluate(rows, NOW, hist)
+        detail = r["entrantDetail"]
+        self.assertEqual(detail["goals"][0]["n"], 9)
+        self.assertEqual(detail["seasonMetrics"][0]["n"], 9)
+        for model in detail["reliability"]:
+            for bins in model["classes"]:
+                self.assertEqual(sum(row["n"] for row in bins), 9)

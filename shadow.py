@@ -345,6 +345,7 @@ def evaluate(matches, now=None, history=None):
         forecasts={},
         seasonMetrics=[],
         entrantMetrics=[],
+        entrantDetail=dict(goals=[], reliability=[], seasonMetrics=[]),
         entrants={},
         goals=[],
         reliability=[],
@@ -441,7 +442,11 @@ def evaluate(matches, now=None, history=None):
         result["metrics"].extend(rows_for(ii))
         _diagnostics(result, league, ii, mu, scores, labels, forecast)
         if is_entry[ii].any():
-            result["entrantMetrics"].extend(rows_for(ii[is_entry[ii]]))
+            subset = ii[is_entry[ii]]
+            result["entrantMetrics"].extend(rows_for(subset))
+            _diagnostics(
+                result["entrantDetail"], league, subset, mu, scores, labels, forecast
+            )
         if league != "Todas":
             year = np.array(
                 [
@@ -451,6 +456,11 @@ def evaluate(matches, now=None, history=None):
                 ]
             )
             for s in np.unique(year):
+                entrants_this = ii[(year == s) & is_entry[ii]]
+                if entrants_this.size:
+                    result["entrantDetail"]["seasonMetrics"].extend(
+                        dict(row, season=int(s)) for row in rows_for(entrants_this)
+                    )
                 result["seasonMetrics"].extend(
                     dict(row, season=int(s)) for row in rows_for(ii[year == s])
                 )

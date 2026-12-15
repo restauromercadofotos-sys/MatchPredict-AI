@@ -137,7 +137,8 @@ export default function Validation({data}) {
   const sample = (data[mode]?.[paired ? 'market' : entrant ? 'entrantMetrics' : 'metrics'] || []).filter(r => !actual || r.horizon === horizon)
   const leagues = [...new Set(sample.map(r => r.league))]
   const selected = leagues.includes(league) ? league : leagues[0]
-  const seasons = actual || entrant ? [] : (data.shadow?.seasonMetrics || []).filter(r => r.league === selected)
+  const detail = entrant ? data.shadow?.entrantDetail : data.shadow
+  const seasons = actual ? [] : (detail?.seasonMetrics || []).filter(r => r.league === selected)
   const rows = season && seasons.length ? seasons.filter(r => String(r.season) === season)
     : sample.filter(r => r.league === selected)
   const reference = rows.find(r => r.model === 'Poisson')
@@ -169,7 +170,7 @@ export default function Validation({data}) {
         </option>)}
       </select>}
       <small role="status">{actual
-        ? counts ? 'Em todas as ligas, '+number(counts.settled)+' de '+number(counts.recorded)+' registros conferidos.' : 'Aguardando a próxima coleta.'
+        ? counts ? 'Total da janela, sem filtros de liga, clube ou odds • '+number(counts.settled)+' de '+number(counts.recorded)+' registros conferidos.' : 'Aguardando a próxima coleta.'
         : 'Cada mês usa apenas informações de meses anteriores para o ajuste.'}</small>
     </div>
     {entrant && <p>Clubes ausentes da edição anterior com calendário completo. O filtro inclui retornos e pode sofrer com mudanças de nome.</p>}
@@ -190,7 +191,7 @@ export default function Validation({data}) {
       <p>O Log Loss penaliza erros cometidos com muita confiança. Uma diferença negativa indica um erro médio menor que o do Poisson. Se o intervalo inclui zero, os dados ainda permitem tanto uma melhora quanto uma piora.</p>
       <p>O Brier mede o erro das três probabilidades. O RPS considera também a ordem entre vitória da casa, empate e vitória de fora. O erro de calibração mede o desvio por faixa de probabilidade. Quanto menores, melhor.</p>
     </details>
-    {!actual && !season && <Calibration shadow={data.shadow} league={selected}/>}
+    {!actual && !season && <Calibration shadow={detail} league={selected}/>}
     <Collection integrity={data.integrity} signals={data.signals}/>
   </section>
 }
