@@ -31,12 +31,19 @@ export function MatchNews({m,data}){
 export function Updates({data}){
   const [team,T]=useState(''),[kind,K]=useState('')
   const feed=[...Object.values(data.events).flat(),...Object.values(data.details||{}).flatMap(d=>Object.values(d).flat())].sort((a,b)=>b.date.localeCompare(a.date))
+  const profile=data.web?.profiles?.[team]
   const show=feed.filter(e=>(!team||e.team===team)&&(!kind||kind===groups[group(e)]))
   return <><div className="tools">
-    <select aria-label="Equipe" value={team} onChange={e=>T(e.target.value)}><option value="">Todas as equipes</option>{[...new Set(feed.map(e=>e.team))].sort().map(t=><option key={t}>{t}</option>)}</select>
+    <select aria-label="Equipe" value={team} onChange={e=>T(e.target.value)}><option value="">Todas as equipes</option>{[...new Set([...feed.map(e=>e.team),...Object.keys(data.web?.profiles||{})])].sort().map(t=><option key={t}>{t}</option>)}</select>
     <select aria-label="Tipo" value={kind} onChange={e=>K(e.target.value)}><option value="">Todos os temas</option>{groups.map(t=><option key={t}>{t}</option>)}</select>
     <small>{show.length} registros</small>
   </div><p>Links recentes e informações disponíveis por equipe. A classificação automática por tema não confirma ausências nem titulares.</p>
+  {profile&&<section className="card clubInfo">
+    <strong>{team}</strong>
+    <p>Estádio habitual · {profile.ground}{profile.coach&&<> · Técnico · {profile.coach} {profile.appointed&&'desde '+date(profile.appointed)}</>}{profile.captain&&<> · Capitão · {profile.captain}</>}</p>
+    {profile.change&&<p>Última troca listada na edição de 2026 · {profile.change.before} → {profile.change.after} · saída em {profile.change.when}</p>}
+    <small><a href={profile.url} target="_blank" rel="noreferrer">Ver fonte</a> · Coleta de {date(profile.at)}{profile.stale?' · Dados desatualizados':''}</small>
+  </section>}
   <div className="updates">{show.map((e,i)=><section className="card" key={i}><Story e={e}/></section>)}</div>
   {!show.length&&<section className="card">Nenhum registro disponível para este filtro.</section>}</>
 }

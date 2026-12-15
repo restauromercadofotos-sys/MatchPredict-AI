@@ -177,7 +177,7 @@ function App({data}){
         return <button key={i} aria-pressed={i===view} onClick={()=>{O(false);V(i)}}><Icon/>{sections[i]}{i===1&&selected.length?' ('+selected.length+')':''}</button>
       })}</nav>
       <small className="status"><i className={stale?'late':''}/>{stale?'Desatualizado':'Atualizado'} · {br.format(new Date(data.updated))}</small></div></header>
-    <main className="wrap"><div className="flex title"><div><h1>{view?views[view]:title}</h1><p>{!view&&upcoming?'Sem partidas hoje nas ligas acompanhadas. Exibindo '+day(date)+'.':intro[view]}</p></div>
+    <main className="wrap"><div className="flex title"><div><h1>{view?views[view]:title}</h1><p>{!view&&upcoming?'Sem jogos hoje nas ligas acompanhadas.':intro[view]}</p></div>
       {!view&&selected.length>0&&<button className="primary" onClick={()=>V(1)}><Layers/>Simular ({selected.length})</button>}</div>
 
       {stale&&<p className="warning">Dados incompletos ou desatualizados. Última coleta em {br.format(new Date(data.updated))}. Projeções com histórico incompleto ficam fora das métricas ao vivo. Horários sujeitos a alteração.</p>}

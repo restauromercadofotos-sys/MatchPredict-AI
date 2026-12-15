@@ -140,6 +140,22 @@ def date(s):
 def league(doc, teams, today):
     out = {}
     for header, rows in tables(doc):
+        if header[:3] == ["Clube", "Antecessor", "Data"] and "Sucessor" in header:
+            for row in rows:
+                t = resolve(row[0], teams)
+                fields = dict(zip(header, row))
+                successor = fields.get("Sucessor", "")
+                change = fields.get("Data", "")
+                if (
+                    t
+                    and t in out
+                    and 2 <= len(successor) <= 70
+                    and re.fullmatch(r"\d{1,2}(?:º|°)? de [a-zç]+", change)
+                ):
+                    out[t]["change"] = dict(
+                        before=row[1], after=successor, when=change + " de 2026"
+                    )
+            continue
         if header[0] not in ("Team", "Equipe"):
             continue
         for row in rows:

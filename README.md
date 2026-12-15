@@ -2,6 +2,8 @@
 
 Painel analítico 1X2 em português. Acompanhe chances de vitória da casa, empate e vitória fora em 90 minutos mais acréscimos. Nenhuma transação, conta de apostas ou promessa de retorno.
 
+O painel abre em **Partidas**, na data de hoje ou na próxima data coberta. O verde destaca a maior probabilidade 1X2. Selecione o jogo para ver comparativos, cotações e notícias. A aba **Notícias** permite filtrar por clube e consultar as fontes. Veja a [coleta automática com Firecrawl](NEWS.md#coleta-html-com-firecrawl).
+
 ## Validação paralela
 
 Em **Modelos → Testes em paralelo**, compare a simulação histórica com os registros pré-jogo. O Poisson segue como referência. O filtro de novos clubes considera apenas divisões com edição anterior completa. Consulte o [protocolo de decisão](VALIDATION_PROTOCOL.md), os [modelos](SHADOW.md), a [revisão dos dados](REPAIRS.md), os [sinais pré-jogo](SIGNALS.md), a [análise durante a partida](INPLAY.md) e a [calibração das múltiplas](MULTIPLE_CHECKS.md).
@@ -10,7 +12,7 @@ Em **Modelos → Testes em paralelo**, compare a simulação histórica com os r
 
 [Abrir o painel](https://restauromercadofotos-sys.github.io/MatchPredict-AI/)
 
-O MatchPredict organiza cada dia pela chance de acerto e pelo valor esperado quando existem preços comparáveis. A tela inicial traz a primeira data com pelo menos dois jogos elegíveis. O botão Partidas abre a agenda de hoje. Os filtros do ranking atuam sobre uma lista reduzida. O editor permite substituir jogos e resultados, e a aba Manual preserva o combinador original.
+O MatchPredict organiza cada dia pela chance de acerto e pelo valor esperado quando existem preços comparáveis. A aba Múltiplas traz a primeira data com pelo menos dois jogos elegíveis. O botão Partidas abre a agenda de hoje. Os filtros do ranking atuam sobre uma lista reduzida. O editor permite substituir jogos e resultados, e a aba Manual preserva o combinador original.
 
 - [Busca, estratégias e simulação](ENGINE.md) — análise de 2 a 20 jogos, até um milhão de sorteios compartilhados, risco, sobreposição e sensibilidade. A probabilidade conjunta pressupõe independência. O intervalo de Monte Carlo mede erro de simulação.
 - [Cotações](ODDS.md) — em **Múltiplas → Odds → Odds pessoais**, instale o coletor gratuito para uso privado ou abra o CSV no navegador. A coleta por lote funciona com a página aberta, até duas vezes em sete dias. Só o conector de publicação exige autorização e chave. Sem cotação, EV, ROI e queda em unidades ficam ausentes. Em “Comparar o EV com minhas cotações”, digite três preços decimais por confronto, da mesma casa. Para cada jogo o navegador escolhe o maior produto entre probabilidade e preço. Ordenar esses máximos e multiplicar os k primeiros fornece o maior EV por tamanho sob independência, sem busca pesada. A comparação recusa clubes repetidos. Entradas manuais são locais e não são gravadas.

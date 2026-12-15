@@ -21,7 +21,7 @@ const signalsPt = {
   history: 'Histórico de jogos', leagueRest: 'Descanso na liga', restDays: 'Descanso total',
   rotation: 'Rotação', ppda: 'Pressão (PPDA)', travelKm: 'Distância da viagem',
   load14: 'Jogos em 14 dias', coachGames: 'Jogos do técnico', neutral: 'Campo neutro',
-  shotsInBox: 'Chutes na área',
+  coachTenure: 'Tempo com o técnico', shotsInBox: 'Chutes na área',
 }
 
 function Comparison({row}) {

@@ -252,6 +252,30 @@ def metrics(name, phase, rows):
     )
 
 
+def coach_tenure(m, profiles, now):
+    # Dias desde a nomeação divulgada. Não presumir a data para um técnico sem registro.
+    try:
+        rows = [profiles[m[side]] for side in ("home", "away")]
+        if any(
+            r["stale"]
+            or not timedelta() <= now - stamp(r["at"]) < 24 * HOUR
+            or not r["coach"]
+            or not valid_url(r["url"])
+            for r in rows
+        ):
+            return None
+        if rows[0]["url"] != rows[1]["url"] or rows[0]["at"] != rows[1]["at"]:
+            return None
+        values = [
+            (now.date() - datetime.strptime(r["appointed"], "%Y-%m-%d").date()).days
+            for r in rows
+        ]
+        if vector(values, [3650, 3650], True):
+            return dict(values=values, at=rows[0]["at"], source=rows[0]["url"])
+    except (KeyError, ValueError, TypeError, OverflowError):
+        return None
+
+
 def evaluate(result, now, refresh):
     if not now.tzinfo:
         raise ValueError("Horário sem fuso")
@@ -332,6 +356,7 @@ def evaluate(result, now, refresh):
                 "lineups",
                 "context",
                 "leagueRest",
+                "coachTenure",
                 "history",
             ],
             0,
@@ -350,6 +375,9 @@ def evaluate(result, now, refresh):
             feed.get((m["id"], start)),
             now,
         )
+        tenure = coach_tenure(m, result.get("web", {}).get("profiles", {}), now)
+        if tenure:
+            signals["coachTenure"] = tenure
         coverage.update(signals.keys())
         events = signals.get("context", {}).get("events", [])
         if len({e["side"] for e in events if e["kind"] == "Escalação"}) == 2:
