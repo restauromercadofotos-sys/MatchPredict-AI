@@ -13,6 +13,7 @@ import unicodedata
 import urllib.request
 
 import brazil, news, extras, openliga, wiki
+import web_sources
 import daily, integrity, repairs, prospective, shadow, signals, inplay, multiple_checks
 from models import fit
 from context_feed import collect
@@ -417,6 +418,7 @@ def run(refresh):
             details[uid][team] = notes
     result = dict(
         agenda=agenda,
+        web=web_sources.enrich(matches, events, refresh),
         details=details,
         integrity=quality,
         updated=max(x["collected"] for x in meta.values()),

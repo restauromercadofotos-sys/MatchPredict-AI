@@ -42,9 +42,58 @@ jobs:
       - run: node --test *.test.mjs
       - run: npm run build
 
-  refresh:
-    needs: verify
+  scrape:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      available: ${{ steps.freshness.outputs.due }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verificar validade da coleta
+        id: freshness
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import datetime as d, json, pathlib
+          path=pathlib.Path('data/web.json')
+          rows=json.loads(path.read_text()) if path.exists() else {}
+          now=d.datetime.now(d.UTC)
+          if not rows or any(now-d.datetime.fromisoformat(row['at'])>=d.timedelta(hours=6) for row in rows.values()):
+              print('due=yes')
+          PY
+      - uses: actions/setup-python@v6
+        if: steps.freshness.outputs.due == 'yes'
+        with:
+          python-version: "3.12"
+      - name: Firecrawl local
+        if: steps.freshness.outputs.due == 'yes'
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          python -m pip install lxml==6.1.1
+          docker compose -f firecrawl.yml up -d --quiet-pull
+          for i in {1..45}; do
+            if curl -s -o /dev/null --max-time 3 http://127.0.0.1:3002/; then
+              python -u web_sources.py
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose -f firecrawl.yml logs --tail=15 api
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: steps.freshness.outputs.due == 'yes' && hashFiles('.cache/collected/web.json') != ''
+        with:
+          name: facts
+          path: .cache/collected/web.json
+          include-hidden-files: true
+          retention-days: 1
+
+  refresh:
+    needs: [verify, scrape]
+    if: always() && !cancelled() && needs.verify.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -66,6 +115,12 @@ jobs:
           path: .cache/inplay
           key: inplay-v1-${{ github.run_id }}
           restore-keys: inplay-v1-
+      - uses: actions/download-artifact@v4
+        if: hashFiles('data/web.json') == '' || needs.scrape.outputs.available == 'yes'
+        continue-on-error: true
+        with:
+          name: facts
+          path: .cache/collected
       - name: Coletar, recalcular e avaliar
         env:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
