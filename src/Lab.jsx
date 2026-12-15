@@ -1,3 +1,4 @@
+import MultipleChecks from './MultipleChecks'
 import React,{useState} from 'react'
 import './lab.css'
 
@@ -43,6 +44,7 @@ export function Lab({data}){
       <select aria-label="Agrupar por" value={field} onChange={e=>{F(e.target.value);R(null)}}>{Object.entries(dimensions).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>
       <small>{num(lab.recorded)} registros pré-jogo · {num(lab.settled)} conferidos</small>
     </div>
+    <MultipleChecks data={data} sample={sample}/>
     {s?<><div className="labStats">
       {[['Múltiplas distintas',num(s.n)],['Acertos',num(s.hits)+' · '+pct(s.accuracy)],['Erro de Brier',num(s.brier,4)],['Log Loss',num(s.loss,4)],...(s.priced?[['ROI hipotético',pct(s.roi)],['Queda máxima',s.drawdown==null?'—':num(s.drawdown,2)+' un.']]:[])].map(([l,v])=><div key={l}><small>{l}</small><b>{v}</b></div>)}
     </div>

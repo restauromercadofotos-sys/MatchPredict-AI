@@ -2,6 +2,10 @@
 
 Painel analítico 1X2 em português. Acompanhe chances de vitória da casa, empate e vitória fora em 90 minutos mais acréscimos. Nenhuma transação, conta de apostas ou promessa de retorno.
 
+## Validação paralela
+
+Em **Modelos → Testes em paralelo**, compare a simulação histórica com os registros pré-jogo. O Poisson segue como referência. O filtro de novos clubes considera apenas divisões com edição anterior completa. Consulte o [protocolo de decisão](VALIDATION_PROTOCOL.md), os [modelos](SHADOW.md), a [revisão dos dados](REPAIRS.md), os [sinais pré-jogo](SIGNALS.md), a [análise durante a partida](INPLAY.md) e a [calibração das múltiplas](MULTIPLE_CHECKS.md).
+
 ## Múltiplas Inteligentes · motor 2.0
 
 [Abrir o painel](https://restauromercadofotos-sys.github.io/MatchPredict-AI/)

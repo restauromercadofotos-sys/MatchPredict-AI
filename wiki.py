@@ -171,5 +171,7 @@ def enrich(data, refresh):
             ):
                 continue
             r.update(fields)
+            if "h" in fields:
+                r["origin"] = "Wiki-" + key
         meta["Wiki-" + key] = records
     return meta

@@ -94,20 +94,25 @@ def upcoming(matches, now, adaptive):
     return rounds
 
 
-def optimize(result, refresh):
+def optimize(result, refresh, replay=None):
     import weather
 
     matches = result["matches"]
     now = datetime.now(UTC)
     weather.enrich(matches, now, refresh)
     result["pricing"] = odds_feed.enrich(matches, datetime.now(UTC), refresh)
-    result["challengers"] = challenger.evaluate_challengers(matches)
-    adaptive = journal.adaptive(matches)
+    population = (
+        matches
+        if replay is None
+        else replay + [m for m in matches if m["kind"] == "live"]
+    )
+    result["challengers"] = challenger.evaluate_challengers(population)
+    adaptive = journal.adaptive(population)
     now = datetime.now(UTC)
     for m in matches:
         if m["kind"] == "live":
             assess(m, now)
     rounds = upcoming(matches, now, adaptive)
     result["rounds"] = rounds
-    result["lab"] = journal.process(matches, rounds, datetime.now(UTC), refresh)
+    result["lab"] = journal.process(population, rounds, datetime.now(UTC), refresh)
     print("Múltiplas", [(b["date"], b["evaluated"], b["simulations"]) for b in rounds])

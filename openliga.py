@@ -34,7 +34,7 @@ def normalize(games, rows):
                 if score.get("resultTypeKind") == "After90Minutes":
                     h, d = score["pointsTeam1"], score["pointsTeam2"]
                     if all(type(i) == int and i >= 0 for i in (h, d)):
-                        delta.update(h=h, a=d)
+                        delta.update(h=h, a=d, final90=True)
         if row["id"] in out:
             raise ValueError("Duplicata")
         out[row["id"]] = delta

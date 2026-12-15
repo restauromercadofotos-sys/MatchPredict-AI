@@ -1,0 +1,45 @@
+.validation{margin-bottom:24px;font-variant-numeric:tabular-nums}
+.validation h2,.val-head,.val-filters,.val-toggle,.val-model summary span:first-child{display:flex;align-items:center;gap:9px}
+.val-head,.val-filters{flex-wrap:wrap}
+.val-head{justify-content:space-between}
+.validation h2{font-size:19px;margin:0;letter-spacing:-.5px}
+.validation svg{color:var(--blue)}
+.val-toggle{border-radius:11px;padding:4px;background:#f0f4f5;gap:4px}
+.val-toggle button{padding:9px 14px;color:var(--muted);font-size:13px;border-radius:8px}
+.val-toggle button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 4px #1735461a}
+.val-filters select{max-width:100%}
+.validation .val-empty{background:#eff6f4;padding:16px;border-radius:10px}
+.val-labels,.val-model summary{display:grid;align-items:center;text-align:right;grid-template-columns:minmax(0,1fr) minmax(80px,15%) minmax(92px,15%);padding:12px;gap:10px}
+.val-labels{background:#f2f6f7;color:var(--muted);font-size:12px;font-weight:750}
+.val-labels span:first-child,.val-model summary span:first-child{text-align:left}
+.validation details{border-bottom:1px solid var(--line)}
+.validation summary{cursor:pointer;font-weight:700;font-size:13px}
+.val-model summary{list-style:none}
+.val-model summary::-webkit-details-marker{display:none}
+.val-model summary span:first-child{overflow-wrap:anywhere}
+.val-model summary span:last-child{color:var(--muted)}
+.val-model:first-child summary,.val-model[open] summary,.val-model summary:hover{background:#edf9f5;color:#075540}
+.val-model[open] svg{transform:rotate(180deg)}
+.val-explain{padding:0 14px 2px}
+.validation dl,.validation ul{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));margin:15px 0}
+.validation dt{font-size:12px;font-weight:650;color:var(--muted)}
+.validation dd{margin:4px 0 0;font-weight:800}
+.validation ul{padding:0;list-style:none;font-size:13px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.val-more summary{color:var(--blue);padding:14px 0}
+.val-more summary span,.val-more em{color:#914a00}
+.val-more:last-child{border:none}
+.val-more p{margin:0 0 12px}
+@media(max-width:620px){
+  .validation{padding:14px}
+  .val-toggle,.val-filters select{width:100%}
+  .val-toggle button{flex:1;padding:8px 4px;font-size:12px;min-height:40px}
+  .val-labels,.val-model summary{padding:11px 3px;grid-template-columns:minmax(0,1fr) 65px 72px;gap:4px;font-size:12px}
+  .val-model summary span:first-child{gap:4px}
+  .val-model svg{width:14px}
+  .val-explain{padding:0 4px}
+  .validation dl{grid-template-columns:1fr 1fr}
+}
+.validation .table{margin:12px 0}
+.validation .table th,.validation .table td{font-size:13px;padding:8px;white-space:normal}
+.validation .table td:first-child{text-align:left}
+.val-market{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:700;cursor:pointer;accent-color:var(--blue)}

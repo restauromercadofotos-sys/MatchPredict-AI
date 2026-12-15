@@ -13,7 +13,7 @@ import unicodedata
 import urllib.request
 
 import brazil, news, extras, openliga, wiki
-import daily
+import daily, integrity, repairs, prospective, shadow, signals, inplay, multiple_checks
 from models import fit
 from context_feed import collect
 
@@ -184,10 +184,11 @@ def snapshot(row, history, predict, recorded=None):
 
 def evaluate(samples):
     bins = defaultdict(list)
-    hits = brier = loss = 0
+    hits = brier = loss = rps = 0
     for p, y in samples:
         hits += int(p.index(max(p)) == y)
         loss -= math.log(p[y])
+        rps += ((p[0] - (y == 0)) ** 2 + (p[2] - (y == 2)) ** 2) / 2
         for i, x in enumerate(p):
             brier += (x - (i == y)) ** 2
             bins[int(10 * x)].append((x, int(i == y)))
@@ -196,20 +197,32 @@ def evaluate(samples):
         dict(n=len(b), p=sum(x for x, _ in b) / len(b), y=sum(y for _, y in b) / len(b))
         for _, b in sorted(bins.items())
     ]
-    return dict(n=n, accuracy=hits / n, brier=brier / n, loss=loss / n, bins=points)
+    return dict(
+        n=n, accuracy=hits / n, brier=brier / n, loss=loss / n, rps=rps / n, bins=points
+    )
 
 
-def record(ledger, match):
+def record(ledger, match, rescheduled=False):
     if match["recorded"] >= match["kickoff"]:
         raise ValueError("Previsão tardia")
     versions = ledger.setdefault(match["id"], [])
-    if versions and versions[-1]["kickoff"] <= match["recorded"]:
+    if (
+        versions
+        and versions[-1]["kickoff"] <= match["recorded"]
+        and not (rescheduled and match["kickoff"] > versions[-1]["kickoff"])
+    ):
         return
     if not versions or any(
         match[k] != versions[-1][k]
         for k in ("kickoff", "models", "trainedThrough", "stale", "version")
     ):
         versions.append(match)
+
+
+def score_sample(samples, item):
+    y = daily.journal.outcome(item["result"])
+    for model, p in item["models"].items():
+        samples[item["league"], model, item["kind"], item["version"]].append((p, y))
 
 
 def run(refresh):
@@ -224,6 +237,23 @@ def run(refresh):
     now = datetime.now(UTC)
     today = str(now.astimezone(SP).date())
     ledger = json.loads(LEDGER.read_text())
+    changes = repairs.apply(data)
+    for change in changes["changes"]:
+        if "h" in change["fields"]:
+            for r in data["it.1"]:
+                if r["id"] == change["id"]:
+                    r["origin"] = "Conferência manual"
+    previous = json.loads(PUBLIC.read_text()) if PUBLIC.exists() else {}
+    verified = {
+        m["id"]: (m["kickoff"], m["result"])
+        for m in previous.get("matches", [])
+        if m.get("result")
+    }
+    quality = integrity.monitor(data, meta, now, refresh, legacy=verified)
+    quality["repairs"] = changes
+    by_league = {x["league"]: x for x in quality["leagues"]}
+    replay = []
+    settled_history = []
     samples = defaultdict(list)
     matches = []
     coverage = {}
@@ -249,19 +279,19 @@ def run(refresh):
                     )
                 )
         rows.sort(key=lambda r: (r["date"], r["time"] or "", r["id"]))
-        history = [
-            r for r in rows if r["h"] != None and r["date"] < today and r["kickoff"]
-        ]
+        history = [r for r in rows if r["date"] < today and daily.confirmed(r, now)]
         if not history:
             continue
+        settled_history.extend(history)
         late = sum(
             r["h"] == None
             and r["date"] < str(date.fromisoformat(today) - timedelta(days=2))
             for r in rows
-            if r["date"][:4] >= str(now.year)
         )
         stale = (
-            late > 0 or (now.date() - date.fromisoformat(history[-1]["date"])).days > 30
+            by_league[league]["stale"]
+            or late > 0
+            or (now.date() - date.fromisoformat(history[-1]["date"])).days > 30
         )
         coverage[league] = dict(
             last=history[-1]["date"],
@@ -290,26 +320,34 @@ def run(refresh):
                 current = snapshot(row, history, live, datetime.now(UTC).isoformat())
                 current["stale"] = stale
                 if refresh and current["recorded"] < current["kickoff"]:
-                    record(ledger, current)
-            if uid in ledger:
-                valid = [
-                    v
-                    for v in ledger[uid]
-                    if v["kickoff"] == row["kickoff"] and v["recorded"] < row["kickoff"]
-                ]
-                if not valid:
-                    continue
-                item = valid[-1].copy()
-            elif (
+                    record(
+                        ledger, current, rescheduled=uid not in verified and not stale
+                    )
+            past = None
+            if (
                 row["date"] >= ("2026-01-01" if code in domestic else "2025-07-01")
                 and row["date"] < today
-                and row["h"] != None
+                and daily.confirmed(row, now)
             ):
                 month = row["date"][:7]
                 if month not in monthly:
                     prior = [r for r in history if r["date"][:7] < month]
+                    if not prior:
+                        continue
                     monthly[month] = prior, fit(prior)
-                item = snapshot(row, *monthly[month])
+                past = snapshot(row, *monthly[month])
+                past["result"] = f"{row['h']} × {row['a']}"
+                replay.append(past)
+                score_sample(samples, past)
+            valid = [
+                v
+                for v in ledger.get(uid, [])
+                if v["kickoff"] == row["kickoff"] and v["recorded"] < row["kickoff"]
+            ]
+            if valid:
+                item = valid[-1].copy()
+            elif past:
+                item = past
             else:
                 continue
             if item["kind"] == "live" and row["date"] >= today:
@@ -319,12 +357,8 @@ def run(refresh):
                 item["standings"] = [table.get(row[t]) for t in ("home", "away")]
             if daily.confirmed(row, now):
                 item["result"] = f"{row['h']} × {row['a']}"
-                y = 0 if row["h"] > row["a"] else 1 if row["h"] == row["a"] else 2
-                if not item.get("stale"):
-                    for model, p in item["models"].items():
-                        samples[league, model, item["kind"], item["version"]].append(
-                            (p, y)
-                        )
+                if item["kind"] == "live" and not item.get("stale"):
+                    score_sample(samples, item)
             matches.append(item)
     metrics = [
         dict(league=l, model=m, kind=k, version=v, **evaluate(s))
@@ -384,8 +418,11 @@ def run(refresh):
     result = dict(
         agenda=agenda,
         details=details,
+        integrity=quality,
         updated=max(x["collected"] for x in meta.values()),
         stale=not refresh
+        or any(x["stale"] for x in quality["leagues"])
+        or bool(changes["conflicts"] or changes["missing"])
         or any(c["late"] for c in coverage.values())
         or any(x.get("stale") for x in meta.values())
         or any(m.get("stale") and not m["result"] for m in matches),
@@ -396,7 +433,25 @@ def run(refresh):
         matches=sorted(matches, key=lambda m: m["kickoff"]),
         metrics=metrics,
     )
-    daily.optimize(result, refresh)
+    replay.sort(key=lambda m: m["kickoff"])
+    production = [m for m in matches if m["kind"] == "live"]
+    combined = replay + production
+    daily.optimize(result, refresh, replay)
+    result["shadow"] = shadow.evaluate(
+        combined, datetime.now(UTC), history=settled_history
+    )
+    result["prospective"] = prospective.evaluate(result, datetime.now(UTC), refresh)
+    result["signals"] = signals.evaluate(result, datetime.now(UTC), refresh)
+    result["multipleChecks"] = multiple_checks.evaluate({"matches": replay})
+    result["inplay"] = inplay.evaluate(combined, datetime.now(UTC), refresh)
+    print(
+        "Validação",
+        len(replay),
+        len(production),
+        changes["applied"],
+        len(result["shadow"]["forecasts"]),
+        result["prospective"]["counts"],
+    )
     if refresh:
         save(LEDGER, ledger)
     save(PUBLIC, result)
@@ -439,12 +494,31 @@ def report(data, samples):
     lines += ["", "## Cobertura", ""]
     for l, c in data["coverage"].items():
         lines.append(
-            f"- {l} — {c['n']} placares até {c['last']}. {c['missingTime']} jogos sem hora no arquivo e {c['late']} sem placar há mais de dois dias no ano corrente."
+            f"- {l} — {c['n']} placares até {c['last']}. {c['missingTime']} jogos sem hora no arquivo e {c['late']} sem placar há mais de dois dias em todas as temporadas."
         )
     lines += [
         "",
         "O corte considera a data do jogo. Os arquivos atuais podem conter correções retroativas e não permitem reconstruir o instante original de publicação. Não há evidência prospectiva de superioridade. Jogos sem hora ou resultado não entram no teste. A ausência de odds impede comparação com o mercado. Nenhum ensemble foi promovido.",
     ]
+    lines += [
+        "",
+        "## Candidatos em paralelo",
+        "",
+        "Amostra comum após aquecimento. Nenhum candidato altera as probabilidades de produção.",
+        "",
+        "| Modelo | N | Log Loss | Brier | RPS | Δ Log Loss |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for row in data["shadow"]["metrics"]:
+        if row["league"] == "Todas":
+            lines.append(
+                f"| {row['model']} | {row['n']} | {row['loss']:.5f} | {row['brier']:.5f} | {row['rps']:.5f} | {row['delta']:+.5f} |"
+            )
+    lines += ["", "## Previsões prospectivas", ""]
+    for k, c in data["prospective"]["counts"].items():
+        lines.append(
+            f"- {k} · {c['recorded']} partidas registradas e {c['settled']} conferidas."
+        )
     Path("VALIDATION.md").write_text("\n".join(lines) + "\n")
 
 

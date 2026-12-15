@@ -186,7 +186,7 @@ def enrich(matches, now, refresh):
             continue
         start = stamp(m["kickoff"])
         if (
-            not now < start <= now + timedelta(days=1)
+            not now < start <= now + timedelta(hours=26)
             or m.get("result")
             or m["league"] not in SPORT
         ):

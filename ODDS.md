@@ -30,7 +30,7 @@ Outras fontes foram avaliadas. [Football-Data.co.uk](https://football-data.co.uk
 
 ## Regras dos dados
 
-- Somente jogos futuros com início em até 24 horas da análise, uma requisição por liga ativa, uma casa por consulta e apenas o mercado decimal `h2h`. Exige três resultados incluindo empate. Não usa prorrogação, pênaltis, handicaps, mercado ao vivo ou mercados de classificação.
+- Somente jogos futuros com início em até 26 horas da análise, uma requisição por liga ativa, uma casa por consulta e apenas o mercado decimal `h2h`. Exige três resultados incluindo empate. Não usa prorrogação, pênaltis, handicaps, mercado ao vivo ou mercados de classificação.
 - A associação de liga, instante UTC e times na ordem casa/fora é estrita após normalização e aliases explícitos. Grafias desconhecidas e remarcações podem diminuir a cobertura. Preços precisam ser finitos, maiores que 1 e até 10.000. Empates de horário com preços conflitantes invalidam a amostra. Nenhuma estimativa do modelo é usada para preencher lacunas.
 - A hora da fonte usa a atualização do mercado ou, na ausência, da casa. São aceitos registros anteriores ou iguais ao corte e com menos de 60 minutos. O JSON da publicação anterior serve como cache, com os mesmos critérios. Uma cotação exibida em uma fotografia passada pode estar vencida hoje. Não há atualização em tempo real.
 - `market` normaliza os inversos das três odds pela soma. `movement` é a diferença decimal desde a última observação disponível no painel anterior, para o mesmo jogo, casa e início. Não é uma série contínua nem necessariamente a variação desde a abertura. Alterações intermediárias podem passar despercebidas.

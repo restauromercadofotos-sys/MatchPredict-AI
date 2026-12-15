@@ -1,3 +1,5 @@
+import Validation from './Validation'
+import InPlay from './InPlay'
 import {Personal,usePersonal} from './Personal'
 import Multiples from './Multiples'
 import Lab from './Lab'
@@ -173,7 +175,7 @@ function App({data}){
       {!view&&<button className="primary" onClick={()=>V(1)}><Layers/>Simular {selected.length||''} {selected.length===1?'jogo':'jogos'}</button>}</div>
       {view===0&&<Personal feed={feed}/>}
       {stale&&<p className="warning">Dados incompletos ou desatualizados. Última coleta em {br.format(new Date(data.updated))}. Projeções com histórico incompleto ficam fora das métricas ao vivo. Horários sujeitos a alteração.</p>}
-      {!view?<><div className="tools">
+      {!view?<><InPlay data={data}/><div className="tools">
         <div className="calendar"><button aria-label="Data anterior com jogos" disabled={!prev} onClick={()=>D(prev)}><ChevronLeft/></button><label className="day">{day(date)}<CalendarDays/><input aria-label="Data" type="date" value={date} onChange={e=>D(e.target.value||today)}/></label><button aria-label="Próxima data com jogos" disabled={!next} onClick={()=>D(next)}><ChevronRight/></button></div>
         <button className="outline" onClick={()=>{D(today);L('');O(false)}}>Hoje</button>
         <select aria-label="Campeonato" value={league} onChange={e=>L(e.target.value)}><option value="">Todos os campeonatos</option>{uniq(all.map(m=>m.league)).sort().map(x=><option key={x}>{x}</option>)}</select>
@@ -198,7 +200,7 @@ function App({data}){
           </div>)}
         </div>
         {focus&&<Details feed={feed} data={data} m={focus} selected={selected.includes(focus)} toggle={toggle} close={()=>O(false)}/>}
-      </div></>:view===1?<Scenarios matches={selected} toggle={toggle} back={()=>V(0)}/>:view===2?<Performance data={data}/>:view===4?<Multiples feed={feed} data={data}/>:view===5?<Lab data={data}/>:<Updates data={data}/>}
+      </div></>:view===1?<Scenarios matches={selected} toggle={toggle} back={()=>V(0)}/>:view===2?<><Validation data={data}/><h2>Modelos individuais · histórico completo</h2><Performance data={data}/></>:view===4?<Multiples feed={feed} data={data}/>:view===5?<Lab data={data}/>:<Updates data={data}/>}
       <footer><Credits data={data}/> Coleta · {br.format(new Date(data.updated))} · Análise estatística 1X2. Placares históricos exibidos junto a simulações retrospectivas.</footer>
     </main>
   </>

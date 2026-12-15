@@ -225,7 +225,7 @@ def evaluate(c, games, strategy, results):
 _history_cache = {}
 
 
-def _backtest(matches):
+def _history(matches):
     from multiples import analyze
 
     historical = [
@@ -258,10 +258,27 @@ def _backtest(matches):
             rows.append(r)
             if size == 2:
                 past[strategy][day] = int(r["hit"])
-    value = (summarize(rows), adaptive_choice(past))
+    value = (summarize(rows), adaptive_choice(past), rows)
     _history_cache.clear()
     _history_cache[key] = value
     return value
+
+
+def _backtest(matches):
+    return _history(matches)[:2]
+
+
+def retrospective_rows(matches):
+    """Read-only view of the first card per day, strategy and size."""
+    return _history(matches)[2]
+
+
+def settled_rows(path=None):
+    """Read settled leader cards without updating journals."""
+    rows = []
+    for file in sorted((path or LOG).glob("*.jsonl")):
+        rows.extend(_day({}, [], None, False, file)[0])
+    return rows
 
 
 def adaptive(matches):
