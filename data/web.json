@@ -1,0 +1,698 @@
+{
+  "FC_Barcelona": {
+    "at": "2026-12-15T19:47:32.632377+00:00",
+    "rows": [
+      {
+        "date": "2026-11-29",
+        "detail": "Sem retorno informado na tabela. Não confirma ausência na próxima partida.",
+        "player": "Frenkie de Jong",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_FC_Barcelona_season",
+        "stale": false,
+        "status": "Contexto",
+        "team": "FC Barcelona",
+        "type": "Lesão registrada"
+      },
+      {
+        "date": "2026-12-02",
+        "detail": "Sem retorno informado na tabela. Não confirma ausência na próxima partida.",
+        "player": "Lamine Yamal",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_FC_Barcelona_season",
+        "stale": false,
+        "status": "Contexto",
+        "team": "FC Barcelona",
+        "type": "Lesão registrada"
+      },
+      {
+        "date": "2026-12-02",
+        "detail": "Sem retorno informado na tabela. Não confirma ausência na próxima partida.",
+        "player": "Andreas Christensen",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_FC_Barcelona_season",
+        "stale": false,
+        "status": "Contexto",
+        "team": "FC Barcelona",
+        "type": "Lesão registrada"
+      },
+      {
+        "date": "2026-12-05",
+        "detail": "Sem retorno informado na tabela. Não confirma ausência na próxima partida.",
+        "player": "Pedri",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_FC_Barcelona_season",
+        "stale": false,
+        "status": "Contexto",
+        "team": "FC Barcelona",
+        "type": "Lesão registrada"
+      }
+    ],
+    "stale": false,
+    "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_FC_Barcelona_season",
+    "via": "HTML"
+  },
+  "fla": {
+    "at": "2026-12-15T19:47:34.828261+00:00",
+    "rows": [
+      {
+        "date": "2026-12-15",
+        "detail": "Publicação oficial do clube. Consulte o comunicado.",
+        "player": null,
+        "source": "https://www.flamengo.com.br/noticias/futebol/joaquin-papa-e-eduardo-barroca-se-reunirao-no-ninho",
+        "stale": false,
+        "status": "Contexto",
+        "team": "Flamengo",
+        "type": "Notícia do clube"
+      },
+      {
+        "date": "2026-12-11",
+        "detail": "Publicação oficial do clube. Consulte o comunicado.",
+        "player": null,
+        "source": "https://www.flamengo.com.br/noticias/futebol/joaquin-papa-e-o-novo-tecnico-do-flamengo",
+        "stale": false,
+        "status": "Contexto",
+        "team": "Flamengo",
+        "type": "Mudança técnica"
+      }
+    ],
+    "stale": false,
+    "url": "https://www.flamengo.com.br/noticias/futebol",
+    "via": "HTML"
+  },
+  "flu": {
+    "at": "2026-12-15T19:47:37.577270+00:00",
+    "rows": [],
+    "stale": false,
+    "url": "https://www.fluminense.com.br/noticias",
+    "via": "HTML"
+  },
+  "inter": {
+    "at": "2026-12-15T19:47:36.305619+00:00",
+    "rows": [
+      {
+        "date": "2026-12-15",
+        "detail": "Publicação oficial do clube. Consulte o comunicado.",
+        "player": null,
+        "source": "https://internacional.com.br/noticias/masculino/jair-ventura-e-o-novo-tecnico-do-internacional",
+        "stale": false,
+        "status": "Contexto",
+        "team": "Internacional",
+        "type": "Mudança técnica"
+      },
+      {
+        "date": "2026-12-09",
+        "detail": "Publicação oficial do clube. Consulte o comunicado.",
+        "player": null,
+        "source": "https://internacional.com.br/noticias/masculino/inter-conhece-tabela-basica-do-gauchao-de-2027",
+        "stale": false,
+        "status": "Contexto",
+        "team": "Internacional",
+        "type": "Notícia do clube"
+      }
+    ],
+    "stale": false,
+    "url": "https://internacional.com.br/noticias",
+    "via": "HTML"
+  },
+  "wbb": {
+    "at": "2026-12-15T19:47:32.356680+00:00",
+    "rows": {
+      "América Mineiro": {
+        "ground": "Independência"
+      },
+      "Athletic": {
+        "ground": "Arena Sicredi"
+      },
+      "Atlético Goianiense": {
+        "ground": "Antônio Accioly"
+      },
+      "Avaí": {
+        "ground": "Ressacada"
+      },
+      "Botafogo-SP": {
+        "ground": "Santa Cruz"
+      },
+      "CRB": {
+        "ground": "Rei Pelé"
+      },
+      "Ceará": {
+        "ground": "Arena Castelão"
+      },
+      "Criciúma": {
+        "ground": "Heriberto Hülse"
+      },
+      "Cuiabá": {
+        "ground": "Arena Pantanal"
+      },
+      "Fortaleza": {
+        "ground": "Arena Castelão"
+      },
+      "Goiás": {
+        "ground": "Serrinha"
+      },
+      "Juventude": {
+        "ground": "Alfredo Jaconi"
+      },
+      "Londrina": {
+        "ground": "VGD"
+      },
+      "Novorizontino": {
+        "ground": "Jorjão"
+      },
+      "Náutico": {
+        "ground": "Aflitos"
+      },
+      "Operário Ferroviário": {
+        "ground": "Germano Krüger"
+      },
+      "Ponte Preta": {
+        "ground": "Moisés Lucarelli"
+      },
+      "Sport Recife": {
+        "ground": "Ilha do Retiro"
+      },
+      "São Bernardo": {
+        "ground": "1º de Maio"
+      },
+      "Vila Nova": {
+        "ground": "OBA"
+      }
+    },
+    "stale": false,
+    "url": "https://pt.wikipedia.org/wiki/Campeonato_Brasileiro_de_Futebol_de_2026_-_S%C3%A9rie_B",
+    "via": "HTML"
+  },
+  "wbr": {
+    "at": "2026-12-15T19:47:31.107039+00:00",
+    "rows": {
+      "Athletico Paranaense": {
+        "ground": "Arena da Baixada"
+      },
+      "Atlético Mineiro": {
+        "ground": "Arena MRV"
+      },
+      "Bahia": {
+        "ground": "Arena Fonte Nova"
+      },
+      "Botafogo": {
+        "ground": "Nilton Santos"
+      },
+      "Bragantino": {
+        "ground": "Cícero de Souza Marques"
+      },
+      "Chapecoense": {
+        "ground": "Arena Condá"
+      },
+      "Corinthians": {
+        "ground": "Neo Química Arena"
+      },
+      "Coritiba": {
+        "ground": "Couto Pereira"
+      },
+      "Cruzeiro": {
+        "ground": "Mineirão"
+      },
+      "Flamengo": {
+        "ground": "Maracanã"
+      },
+      "Fluminense": {
+        "ground": "Maracanã"
+      },
+      "Grêmio": {
+        "ground": "Arena do Grêmio"
+      },
+      "Internacional": {
+        "ground": "Beira-Rio"
+      },
+      "Mirassol": {
+        "ground": "Maião"
+      },
+      "Palmeiras": {
+        "ground": "Nubank Parque"
+      },
+      "Remo": {
+        "ground": "Mangueirão"
+      },
+      "Santos": {
+        "ground": "Vila Belmiro"
+      },
+      "São Paulo": {
+        "ground": "Morumbis"
+      },
+      "Vasco da Gama": {
+        "ground": "São Januário"
+      },
+      "Vitória": {
+        "ground": "Barradão"
+      }
+    },
+    "stale": false,
+    "url": "https://pt.wikipedia.org/wiki/Campeonato_Brasileiro_de_Futebol_de_2026_-_S%C3%A9rie_A",
+    "via": "HTML"
+  },
+  "wde": {
+    "at": "2026-12-15T19:47:27.365565+00:00",
+    "rows": {
+      "1. FC Köln": {
+        "captain": "Marvin Schwäbe",
+        "coach": "René Wagner",
+        "ground": "RheinEnergieStadion"
+      },
+      "1. FC Union Berlin": {
+        "captain": "Christopher Trimmel",
+        "coach": "Jess Thorup",
+        "ground": "Stadion An der Alten Försterei"
+      },
+      "1. FSV Mainz 05": {
+        "captain": "Silvan Widmer",
+        "coach": "Urs Fischer",
+        "ground": "MEWA Arena"
+      },
+      "Bayer 04 Leverkusen": {
+        "captain": "Robert Andrich",
+        "coach": "Carles Martínez Novell",
+        "ground": "BayArena"
+      },
+      "Borussia Dortmund": {
+        "captain": "Emre Can",
+        "coach": "Niko Kovač",
+        "ground": "Signal Iduna Park"
+      },
+      "Borussia Mönchengladbach": {
+        "captain": "Tim Kleindienst",
+        "coach": "Alexander Blessin",
+        "ground": "Borussia-Park"
+      },
+      "Eintracht Frankfurt": {
+        "captain": "Robin Koch",
+        "coach": "Adi Hütter",
+        "ground": "Deutsche Bank Park"
+      },
+      "FC Augsburg": {
+        "captain": "Jeffrey Gouweleeuw",
+        "coach": "Manuel Baum",
+        "ground": "WWK Arena"
+      },
+      "FC Bayern München": {
+        "captain": "Manuel Neuer",
+        "coach": "Vincent Kompany",
+        "ground": "Allianz Arena"
+      },
+      "FC Schalke 04": {
+        "captain": "Kenan Karaman",
+        "coach": "Miron Muslić",
+        "ground": "Veltins-Arena"
+      },
+      "Hamburger SV": {
+        "captain": "Nicolai Remberg",
+        "coach": "Merlin Polzin",
+        "ground": "Volksparkstadion"
+      },
+      "RB Leipzig": {
+        "captain": "David Raum",
+        "coach": "Martín Demichelis",
+        "ground": "Red Bull Arena"
+      },
+      "SC Freiburg": {
+        "captain": "Christian Günter",
+        "coach": "Julian Schuster",
+        "ground": "Europa-Park Stadion"
+      },
+      "SC Paderborn 07": {
+        "captain": "Felix Götze",
+        "coach": "Ralf Kettemann",
+        "ground": "Home Deluxe Arena"
+      },
+      "SV 07 Elversberg": {
+        "captain": "Lukas Pinckert",
+        "coach": "Vincent Wagner",
+        "ground": "Waldstadion an der Kaiserlinde"
+      },
+      "SV Werder Bremen": {
+        "captain": "Marco Friedl",
+        "coach": "Daniel Thioune",
+        "ground": "Weserstadion"
+      },
+      "TSG 1899 Hoffenheim": {
+        "captain": "Oliver Baumann",
+        "coach": "Christian Ilzer",
+        "ground": "PreZero Arena"
+      },
+      "VfB Stuttgart": {
+        "captain": "Deniz Undav",
+        "coach": "Sebastian Hoeneß",
+        "ground": "MHPArena"
+      }
+    },
+    "stale": false,
+    "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Bundesliga",
+    "via": "HTML"
+  },
+  "wes": {
+    "at": "2026-12-15T19:47:29.829480+00:00",
+    "rows": {
+      "Athletic Club": {
+        "captain": "Iñaki Williams",
+        "coach": "Edin Terzić",
+        "ground": "Estadio San Mamés"
+      },
+      "CA Osasuna": {
+        "appointed": "2026-10-12",
+        "captain": "Kike Barja",
+        "coach": "Jagoba Arrasate",
+        "ground": "Estadio El Sadar"
+      },
+      "Club Atlético de Madrid": {
+        "captain": "Koke",
+        "coach": "Diego Simeone",
+        "ground": "Estadio Riyadh Air Metropolitano"
+      },
+      "Deportivo Alavés": {
+        "captain": "Antonio Sivera",
+        "coach": "Quique Sánchez Flores",
+        "ground": "Campo de Fútbol de Mendizorrotza"
+      },
+      "Elche CF": {
+        "appointed": "2026-12-06",
+        "captain": "Pedro Bigas",
+        "coach": "José Antonio Contreras (caretaker)",
+        "ground": "Estadio Martínez Valero"
+      },
+      "FC Barcelona": {
+        "captain": "Raphinha",
+        "coach": "Hansi Flick",
+        "ground": "Spotify Camp Nou"
+      },
+      "Getafe CF": {
+        "captain": "Djené",
+        "coach": "José Bordalás",
+        "ground": "Estadio Coliseum"
+      },
+      "Levante UD": {
+        "captain": "Pablo Martínez",
+        "coach": "Luís Castro",
+        "ground": "Estadi Ciutat de València"
+      },
+      "Málaga CF": {
+        "appointed": "2026-12-15",
+        "captain": "Ramón Enríquez",
+        "coach": "Paco López",
+        "ground": "Estadio La Rosaleda"
+      },
+      "RC Celta de Vigo": {
+        "captain": "Iago Aspas",
+        "coach": "Claudio Giráldez",
+        "ground": "Estadio ABANCA Balaídos"
+      },
+      "RC Deportivo La Coruña": {
+        "captain": "Diego Villares",
+        "coach": "Antonio Hidalgo",
+        "ground": "Estadio ABANCA-Riazor"
+      },
+      "RCD Espanyol de Barcelona": {
+        "appointed": "2026-10-28",
+        "captain": "Javi Puado",
+        "coach": "Eder Sarabia",
+        "ground": "Estadi Cornellà-El Prat"
+      },
+      "Rayo Vallecano de Madrid": {
+        "captain": "Óscar Valentín",
+        "coach": "Beñat San José",
+        "ground": "Estadio Ontime Butarque Campo de Fútbol de Vallecas"
+      },
+      "Real Betis Balompié": {
+        "captain": "Isco",
+        "coach": "Manuel Pellegrini",
+        "ground": "Estadio La Cartuja de Sevilla"
+      },
+      "Real Madrid CF": {
+        "captain": "Federico Valverde",
+        "coach": "José Mourinho",
+        "ground": "Bernabéu"
+      },
+      "Real Racing Club de Santander": {
+        "captain": "Íñigo Sainz-Maza",
+        "coach": "José Alberto",
+        "ground": "Campos de Sport de El Sardinero"
+      },
+      "Real Sociedad de Fútbol": {
+        "captain": "Mikel Oyarzabal",
+        "coach": "Pellegrino Matarazzo",
+        "ground": "Reale Arena"
+      },
+      "Sevilla FC": {
+        "captain": "Gabriel Suazo",
+        "coach": "Luis García",
+        "ground": "Estadio Ramón Sánchez-Pizjuán"
+      },
+      "Valencia CF": {
+        "appointed": "2026-09-23",
+        "captain": "José Gayà",
+        "coach": "Javier Aguirre",
+        "ground": "Camp de Mestalla"
+      },
+      "Villarreal CF": {
+        "captain": "Gerard Moreno",
+        "coach": "Iñigo Pérez",
+        "ground": "Estadio de la Cerámica"
+      }
+    },
+    "stale": false,
+    "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_La_Liga",
+    "via": "HTML"
+  },
+  "wit": {
+    "at": "2026-12-15T19:47:28.594082+00:00",
+    "rows": {
+      "AC Milan": {
+        "appointed": "2026-06-16",
+        "captain": "Mike Maignan",
+        "coach": "Ruben Amorim",
+        "ground": "San Siro"
+      },
+      "AC Monza": {
+        "appointed": "2026-06-29",
+        "captain": "Matteo Pessina",
+        "coach": "Ivan Jurić",
+        "ground": "Stadio Brianteo"
+      },
+      "ACF Fiorentina": {
+        "appointed": "2026-09-07",
+        "captain": "David De Gea",
+        "coach": "Paolo Vanoli",
+        "ground": "Stadio Artemio Franchi"
+      },
+      "AS Roma": {
+        "captain": "Bryan Cristante",
+        "coach": "Gian Piero Gasperini",
+        "ground": "Stadio Olimpico"
+      },
+      "Atalanta BC": {
+        "appointed": "2026-06-15",
+        "captain": "Éderson",
+        "coach": "Maurizio Sarri",
+        "ground": "New Balance Arena"
+      },
+      "Bologna FC 1909": {
+        "appointed": "2026-09-16",
+        "captain": "Lorenzo De Silvestri",
+        "coach": "Raffaele Palladino",
+        "ground": "Stadio Renato Dall'Ara"
+      },
+      "Cagliari Calcio": {
+        "captain": "Alessandro Deiola",
+        "coach": "Fabio Pisacane",
+        "ground": "Unipol Domus"
+      },
+      "Como 1907": {
+        "captain": "Lucas Da Cunha",
+        "coach": "Cesc Fàbregas",
+        "ground": "Stadio Giuseppe Sinigaglia"
+      },
+      "FC Internazionale Milano": {
+        "captain": "Lautaro Martínez",
+        "coach": "Cristian Chivu",
+        "ground": "Stadio Giuseppe Meazza"
+      },
+      "Frosinone Calcio": {
+        "captain": "Ilario Monterisi",
+        "coach": "Massimiliano Alvini",
+        "ground": "Stadio Benito Stirpe"
+      },
+      "Genoa CFC": {
+        "captain": "Johan Vásquez",
+        "coach": "Daniele De Rossi",
+        "ground": "Stadio Luigi Ferraris"
+      },
+      "Juventus FC": {
+        "captain": "Manuel Locatelli",
+        "coach": "Luciano Spalletti",
+        "ground": "Allianz Stadium"
+      },
+      "Parma Calcio 1913": {
+        "appointed": "2026-09-29",
+        "captain": "Enrico Delprato",
+        "coach": "Alberto Gilardino",
+        "ground": "Stadio Ennio Tardini"
+      },
+      "SS Lazio": {
+        "appointed": "2026-06-23",
+        "captain": "Mattia Zaccagni",
+        "coach": "Gennaro Gattuso",
+        "ground": "Stadio Olimpico"
+      },
+      "SSC Napoli": {
+        "appointed": "2026-07-03",
+        "captain": "Giovanni Di Lorenzo",
+        "coach": "Massimiliano Allegri",
+        "ground": "Stadio Diego Armando Maradona"
+      },
+      "Torino FC": {
+        "appointed": "2026-06-12",
+        "captain": "Duván Zapata",
+        "coach": "Ignazio Abate",
+        "ground": "Stadio Olimpico Grande Torino"
+      },
+      "US Lecce": {
+        "captain": "Wladimiro Falcone",
+        "coach": "Eusebio Di Francesco",
+        "ground": "Stadio Via del Mare-Ettore Giardiniero"
+      },
+      "US Sassuolo Calcio": {
+        "appointed": "2026-11-10",
+        "captain": "Domenico Berardi",
+        "coach": "Roberto D'Aversa",
+        "ground": "Mapei Stadium – Città del Tricolore"
+      },
+      "Udinese Calcio": {
+        "appointed": "2026-11-02",
+        "captain": "Jesper Karlström",
+        "coach": "Paolo Zanetti",
+        "ground": "Bluenergy Stadium"
+      },
+      "Venezia FC": {
+        "appointed": "2026-10-14",
+        "captain": "Gianluca Busio",
+        "coach": "Davide Nicola",
+        "ground": "Stadio Pier Luigi Penzo"
+      }
+    },
+    "stale": false,
+    "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_A",
+    "via": "HTML"
+  },
+  "wpl": {
+    "at": "2026-12-15T19:47:26.141474+00:00",
+    "rows": {
+      "AFC Bournemouth": {
+        "appointed": "2026-06-01",
+        "captain": "Adam Smith",
+        "coach": "Marco Rose",
+        "ground": "Dean Court"
+      },
+      "Arsenal FC": {
+        "captain": "Martin Ødegaard",
+        "coach": "Mikel Arteta",
+        "ground": "Emirates Stadium"
+      },
+      "Aston Villa FC": {
+        "captain": "John McGinn",
+        "coach": "Unai Emery",
+        "ground": "Villa Park"
+      },
+      "Brentford FC": {
+        "captain": "Nathan Collins",
+        "coach": "Keith Andrews",
+        "ground": "Brentford Community Stadium"
+      },
+      "Brighton & Hove Albion FC": {
+        "captain": "Lewis Dunk",
+        "coach": "Fabian Hürzeler",
+        "ground": "Falmer Stadium"
+      },
+      "Chelsea FC": {
+        "appointed": "2026-07-01",
+        "captain": "Reece James",
+        "coach": "Xabi Alonso",
+        "ground": "Stamford Bridge"
+      },
+      "Coventry City FC": {
+        "captain": "Matt Grimes",
+        "coach": "Frank Lampard",
+        "ground": "Coventry Building Society Arena"
+      },
+      "Crystal Palace FC": {
+        "appointed": "2026-11-16",
+        "captain": "Dean Henderson",
+        "coach": "Thomas Frank",
+        "ground": "Selhurst Park"
+      },
+      "Everton FC": {
+        "captain": "James Tarkowski",
+        "coach": "David Moyes",
+        "ground": "Hill Dickinson Stadium"
+      },
+      "Fulham FC": {
+        "appointed": "2026-07-07",
+        "captain": "Tom Cairney",
+        "coach": "Álvaro Arbeloa",
+        "ground": "Craven Cottage"
+      },
+      "Hull City AFC": {
+        "captain": "Lewie Coyle",
+        "coach": "Sergej Jakirović",
+        "ground": "MKM Stadium"
+      },
+      "Ipswich Town FC": {
+        "appointed": "2026-06-23",
+        "captain": "Dara O'Shea",
+        "coach": "Gary O'Neil",
+        "ground": "Portman Road"
+      },
+      "Leeds United FC": {
+        "captain": "Ethan Ampadu",
+        "coach": "Daniel Farke",
+        "ground": "Elland Road"
+      },
+      "Liverpool FC": {
+        "appointed": "2026-06-04",
+        "captain": "Virgil van Dijk",
+        "coach": "Andoni Iraola",
+        "ground": "Anfield"
+      },
+      "Manchester City FC": {
+        "appointed": "2026-06-29",
+        "captain": "Rúben Dias",
+        "coach": "Enzo Maresca",
+        "ground": "City of Manchester Stadium"
+      },
+      "Manchester United FC": {
+        "appointed": "2026-11-18",
+        "captain": "Bruno Fernandes",
+        "coach": "Mauricio Pochettino",
+        "ground": "Old Trafford"
+      },
+      "Newcastle United FC": {
+        "appointed": "2026-08-05",
+        "captain": "Dan Burn",
+        "coach": "Matthias Jaissle",
+        "ground": "St James' Park"
+      },
+      "Nottingham Forest FC": {
+        "appointed": "2026-07-06",
+        "captain": "Ryan Yates",
+        "coach": "Oliver Glasner",
+        "ground": "City Ground"
+      },
+      "Sunderland AFC": {
+        "captain": "Granit Xhaka",
+        "coach": "Régis Le Bris",
+        "ground": "Stadium of Light"
+      },
+      "Tottenham Hotspur FC": {
+        "captain": "Micky van de Ven",
+        "coach": "Roberto De Zerbi",
+        "ground": "Tottenham Hotspur Stadium"
+      }
+    },
+    "stale": false,
+    "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League",
+    "via": "HTML"
+  }
+}
