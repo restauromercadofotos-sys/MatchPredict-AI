@@ -6,7 +6,7 @@ const pct=n=>n==null?'—':num(n*100,2)+'%'
 const names={A:'Maior probabilidade',B:'Valor esperado',C:'Equilíbrio',D:'Favoritos',E:'Com empate',F:'Subestimados',G:'Diversificação',H:'Dados robustos',I:'Adaptativa'}
 const dimensions={strategy:'Estratégia',size:'Quantidade de jogos',models:'Modelo',league:'Campeonato',band:'Faixa de odds'}
 function label(field,value){
-  return field==='strategy'?value+' · '+names[value]:field==='size'?value+' jogos':value
+  return field==='strategy'?names[value]||value:field==='size'?value+' jogos':value
 }
 
 function Plot({item}){
@@ -39,19 +39,19 @@ export function Lab({data}){
   const dates=report.date.slice(-30)
   return <div className="lab">
     <div className="tools">
-      <select aria-label="Histórico de múltiplas" value={sample} onChange={e=>{S(e.target.value);R(null)}}><option value="backtest">Simulação retrospectiva</option><option value="live">Registradas antes dos jogos</option></select>
+      <select aria-label="Histórico de múltiplas" value={sample} onChange={e=>{S(e.target.value);R(null)}}><option value="backtest">Simulação histórica</option><option value="live">Registradas antes dos jogos</option></select>
       <select aria-label="Agrupar por" value={field} onChange={e=>{F(e.target.value);R(null)}}>{Object.entries(dimensions).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>
       <small>{num(lab.recorded)} registros pré-jogo · {num(lab.settled)} conferidos</small>
     </div>
     {s?<><div className="labStats">
-      {[['Múltiplas distintas',num(s.n)],['Acertos',num(s.hits)+' · '+pct(s.accuracy)],['Brier binário',num(s.brier,4)],['Log Loss',num(s.loss,4)],['ROI hipotético',pct(s.roi)],['Queda máxima',s.drawdown==null?'—':num(s.drawdown,2)+' un.']].map(([l,v])=><div key={l}><small>{l}</small><b>{v}</b></div>)}
+      {[['Múltiplas distintas',num(s.n)],['Acertos',num(s.hits)+' · '+pct(s.accuracy)],['Erro de Brier',num(s.brier,4)],['Log Loss',num(s.loss,4)],...(s.priced?[['ROI hipotético',pct(s.roi)],['Queda máxima',s.drawdown==null?'—':num(s.drawdown,2)+' un.']]:[])].map(([l,v])=><div key={l}><small>{l}</small><b>{v}</b></div>)}
     </div>
-    <p>{sample==='backtest'?'Simulações com resultados históricos e previsões calculadas apenas com meses anteriores. Sem cotações históricas.':'A primeira seleção de cada estratégia e tamanho por dia é avaliada quando todos os placares chegam.'} Uma mesma múltipla pode pertencer a várias estratégias. O total elimina repetições. Há {s.priced} com cotação real. Retorno e queda usam uma unidade fixa por múltipla com preço.</p>
+    <p>{sample==='backtest'?'Simulações com resultados históricos e previsões calculadas apenas com meses anteriores. Sem cotações históricas.':'A primeira seleção de cada estratégia e tamanho por dia é avaliada quando todos os placares chegam.'} Uma mesma múltipla pode pertencer a várias estratégias. O total elimina repetições. {s.priced>0&&<>Há {s.priced} com cotação real. Retorno e queda usam uma unidade fixa por múltipla com preço.</>}</p>
     <div className="labSplit">
     <section className="card"><strong>Comparação por {dimensions[field].toLowerCase()}</strong>
       <p>Selecione uma linha para explorar a calibração. Menor Brier e Log Loss indicam menor erro. Amostras e dificuldades podem diferir.</p>
-      <div className="table"><table><thead><tr><th>{dimensions[field]}</th><th>N</th><th>Acerto</th><th>Brier</th><th>Log Loss</th>{field!=='models'&&<><th>ROI</th><th>Queda (un.)</th></>}</tr></thead>
-      <tbody>{report[field].map(x=><tr key={x.key} className={x===current?'active':''}><td><button aria-pressed={current===x} onClick={()=>R(x===current?null:x.key)}>{label(field,x.key)}</button></td><td>{num(x.n)}</td><td>{pct(x.accuracy)}</td><td>{num(x.brier,4)}</td><td>{num(x.loss,4)}</td>{field!=='models'&&<><td>{pct(x.roi)}</td><td>{num(x.drawdown,2)}</td></>}</tr>)}</tbody></table></div>
+      <div className="table"><table><thead><tr><th>{dimensions[field]}</th><th>Amostra</th><th>Acerto</th><th>Brier</th><th>Log Loss</th>{s.priced>0&&field!=='models'&&<><th>ROI</th><th>Queda (un.)</th></>}</tr></thead>
+      <tbody>{report[field].map(x=><tr key={x.key} className={x===current?'active':''}><td><button aria-pressed={current===x} onClick={()=>R(x===current?null:x.key)}>{label(field,x.key)}</button></td><td>{num(x.n)}</td><td>{pct(x.accuracy)}</td><td>{num(x.brier,4)}</td><td>{num(x.loss,4)}</td>{s.priced>0&&field!=='models'&&<><td>{pct(x.roi)}</td><td>{num(x.drawdown,2)}</td></>}</tr>)}</tbody></table></div>
       {field==='models'&&<p>Probabilidades de cada modelo para as mesmas escolhas. A taxa de acerto depende das escolhas, enquanto os erros medem a qualidade das probabilidades.</p>}
     </section>
     <section className="card"><Plot item={{...(current||s),title:current?label(field,current.key):'geral'}}/></section>

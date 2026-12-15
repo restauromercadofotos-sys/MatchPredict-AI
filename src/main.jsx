@@ -7,9 +7,21 @@ import { createRoot } from 'react-dom/client'
 import { Activity,CalendarDays,ChartNoAxesCombined,Layers,ChevronLeft,ChevronRight,ChartColumn,ArrowUpRight,X,Trophy,Clock3,Info,Trash2,Plus,Check,ArrowRight } from 'lucide-react'
 import '@fontsource-variable/manrope'
 import './style.css'
+import './dashboard.css'
+import {Newspaper,FlaskConical,ChartSpline,Blend,CalendarRange} from 'lucide-react'
 import { combinations, uncertainty } from '../combos.js'
 
 const views=['Partidas','Combinações','Desempenho','Notícias','Múltiplas Inteligentes','Laboratório de Estratégias']
+const sections=['Partidas','Simulador','Modelos','Notícias','Múltiplas','Estratégias']
+const icons=[CalendarRange,Blend,ChartSpline,Newspaper,Layers,FlaskConical]
+const intro=[
+  'Selecione uma partida para ver as chances de cada time ou marque jogos para simular uma combinação.',
+  'Escolha os resultados que quer incluir e compare a chance de cada cenário.',
+  'Compare os modelos que estimam o resultado de cada partida. Acurácia é a porcentagem de previsões que acertaram o resultado mais provável.',
+  'Acompanhe o que mudou nas equipes. As notícias servem de contexto e não alteram as probabilidades.',
+  'Uma múltipla só acerta quando todos os resultados escolhidos acontecem.',
+  'Veja quantas combinações acertaram todos os jogos e compare os resultados de cada estratégia.'
+]
 const outcomes=['1','X','2']
 const labels=['Mandante','Empate','Visitante']
 const br=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'})
@@ -55,12 +67,13 @@ function Details({data,feed,m,selected,toggle,close}){
       <div className="flex"><strong>Probabilidades</strong><small>{data.model} · v1.0</small></div>
       <Bar p={m.p}/>
       <div className="flex figures">{percentages(m.p).map((n,i)=><div key={i}><small>{labels[i]}</small>{n}</div>)}</div>
-      <div className="table individual"><table><thead><tr><th>1X2</th><th>Justa</th><th>Mercado</th><th>Sem margem</th><th>EV</th></tr></thead>
+      <details className="quoteDetails"><summary>Odds e comparação com o mercado</summary><div className="table individual"><table><thead><tr><th>1X2</th><th>Justa</th><th>Mercado</th><th>Sem margem</th><th>EV</th></tr></thead>
       <tbody>{m.p.map((p,i)=><tr key={i}><td>{outcomes[i]}</td><td>{round(1/p)}</td><td>{priced?round(m.odds[i]):'—'}</td><td>{priced?pct(m.market[i]):'—'}</td><td>{priced?pct(m.ev[i]):'—'}</td></tr>)}</tbody></table></div>
       <small>{priced?m.book+' · '+br.format(new Date(m.quotedAt)):'Sem cotação válida para este horário.'} Incerteza por entropia · {pct(uncertainty(m))}</small>
       {snapshot&&<section><strong>Bet365 · Lote pessoal</strong>
         <p>{feed.auto?'Arquivo na fonte':'Arquivo local'} · {br.format(new Date(feed.batch.modified))} · Pode ter mudado</p>
         {snapshot.odds.map((q,i)=><p key={i}>{outcomes[i]} · {round(q)} · Sem margem {pct(snapshot.market[i])} · EV {pct(snapshot.ev[i])}</p>)}</section>}
+      </details>
       <button className={selected?'outline':'primary'} onClick={()=>toggle(m)}>{selected?<Check/>:<Plus/>}{selected?'Remover da combinação':'Adicionar à combinação'}</button>
       {uncertainty(m)>=.95&&<p title="Entropia normalizada a partir de 0,95"><Info/> Alta incerteza entre os resultados</p>}
     </section>
@@ -91,14 +104,14 @@ function Scenarios({matches,toggle,back}){
   return <div className="grid scenarios">
     <div className="card">
       <section><div className="flex"><strong>Resultados permitidos</strong><button className="outline" onClick={back}><Plus/> Partidas</button></div>
-        <p>1 mandante · X empate · 2 visitante. Desmarque as opções que deseja excluir.</p>
+        <p>Cada botão ativo permite aquele resultado. Desmarque os que deseja excluir.</p>
         {matches.some(m=>m.kind==='backtest')&&<p><Info/> Inclui simulações retrospectivas.</p>}
         {input.map(m=><div key={m.id} className="pick">
           <div className="flex"><strong>{m.home} × {m.away}</strong><button aria-label="Remover partida" onClick={()=>toggle(m)}><Trash2/></button></div>
           <small>{day(m.date)} · {tag(m)} {uncertainty(m)>=.95?' · Alta incerteza':''}</small>
           <div className="flex">{outcomes.map((v,i)=>{
             const on=m.allowed.includes(i)
-            return <button key={i} aria-pressed={on} disabled={on&&m.allowed.length===1} onClick={()=>set({...allowed,[m.id]:on?m.allowed.filter(x=>x!==i):[...m.allowed,i]})}>{v} · {percentages(m.p)[i]}</button>
+            return <button key={i} aria-pressed={on} disabled={on&&m.allowed.length===1} onClick={()=>set({...allowed,[m.id]:on?m.allowed.filter(x=>x!==i):[...m.allowed,i]})}>{labels[i]} · {percentages(m.p)[i]}</button>
           })}</div>
         </div>)}
       </section>
@@ -106,7 +119,7 @@ function Scenarios({matches,toggle,back}){
     <div className="card"><section><div className="flex"><strong>Jogos por cenário</strong><select aria-label="Jogos por cenário" value={k} onChange={e=>resize(+e.target.value)}>{input.map((m,i)=><option key={i}>{i+1}</option>)}</select></div>
       <p>{method==='exact'?'Enumeração exata':'Busca em feixe'} · {scenarios.length} de {total.toLocaleString('pt-BR')} cenários. Hipótese de independência entre jogos. Risco indica ao menos um erro.</p>
       {scenarios.map((s,i)=><div key={i} className="pick"><div className="flex"><strong>#{i+1} · {s.p<.0001?'< 0,01%':pct(s.p)}</strong><small>Risco {s.risk>.9999?'> 99,99%':pct(s.risk)}</small></div>
-        {s.picks.map(({match:m,outcome:o})=><div key={m.id}>{m.home} × {m.away} · <b>{labels[o]}</b></div>)}</div>)}
+        {s.picks.map(({match:m,outcome:o})=><div key={m.id}>{m.home} × {m.away} · <b>{o===1?'Empate':(o===0?m.home:m.away)+' vence'}</b></div>)}</div>)}
     </section></div>
   </div>
 }
@@ -117,10 +130,10 @@ function Performance({data}){
   const list=rows.filter(r=>r.league===(leagues.includes(league)?league:leagues[0]))
   const row=list.find(r=>r.model===model)||list[0]
   return <>
-    <div className="tools"><select aria-label="Amostra" value={kind} onChange={e=>set(e.target.value)}><option value="backtest">Backtest mensal</option><option value="live">Previsões registradas</option></select>
+    <div className="tools"><select aria-label="Amostra" value={kind} onChange={e=>set(e.target.value)}><option value="backtest">Simulação histórica</option><option value="live">Previsões registradas</option></select>
     {row&&<select aria-label="Campeonato" value={row.league} onChange={e=>L(e.target.value)}>{leagues.map(x=><option key={x}>{x}</option>)}</select>}</div>
     {row?<div className="grid"><section className="card"><strong>Comparação de modelos · v1.0</strong>
-      <p>{row.n} jogos · {kind==='live'?'Previsões anteriores ao início.':'Treino expansivo com jogos anteriores ao mês do teste.'} Menor Brier e Log Loss indicam melhor desempenho. Selecione o modelo para ver a calibração.</p>
+      <p>{row.n} jogos · {kind==='live'?'Previsões anteriores ao início.':'Treino expansivo com jogos anteriores ao mês do teste.'} Brier e Log Loss medem o erro das probabilidades. Quanto menores, melhor. Selecione o modelo para ver a calibração.</p>
       <div className="table"><table><thead><tr><th>Modelo</th><th>Acurácia</th><th>Brier</th><th>Log Loss</th></tr></thead>
       <tbody>{list.map(r=><tr key={r.model} className={row===r?'active':''}><td><button onClick={()=>M(r.model)}>{r.model}</button></td><td>{pct(r.accuracy)}</td><td>{round(r.brier)}</td><td>{round(r.loss)}</td></tr>)}</tbody></table></div></section>
       <section className="card"><strong>Calibração · {row.model}</strong>
@@ -141,7 +154,7 @@ function App({data}){
   const extra=(data.agenda||[]).filter(a=>!data.matches.some(m=>m.id===a.id))
   const all=[...data.matches,...extra]
   const dates=uniq(all.map(m=>m.date)).sort()
-  const [date,D]=useState(today)
+  const [date,D]=useState(dates.includes(today)?today:dates.find(d=>d>today)||dates.at(-1)||today)
   const [league,L]=useState(''),[view,V]=useState(4),[active,A]=useState(null),[open,O]=useState(false),[selected,S]=useState([])
   const list=data.matches.filter(m=>m.date===date&&(!league||m.league===league)).sort((a,b)=>a.time.localeCompare(b.time))
   const without=extra.filter(m=>m.date===date&&(!league||m.league===league))
@@ -151,11 +164,14 @@ function App({data}){
   const prev=available.filter(d=>d<date).at(-1),next=available.find(d=>d>date)
   return <>
     <header><div className="wrap"><div className="logo"><ChartNoAxesCombined/>MatchPredict <em>AI</em></div>
-      <nav>{[4,5,0,1,2,3].map(i=><button key={i} aria-label={views[i]} aria-pressed={i===view} onClick={()=>{O(false);V(i)}}>{['Partidas','Manual','Modelos','Notícias','Múltiplas','Laboratório'][i]}{i===1&&selected.length?' ('+selected.length+')':''}</button>)}</nav>
+      <nav aria-label="Seções">{[4,0,1,3,5,2].map(i=>{
+        const Icon=icons[i]
+        return <button key={i} aria-pressed={i===view} onClick={()=>{O(false);V(i)}}><Icon/>{sections[i]}{i===1&&selected.length?' ('+selected.length+')':''}</button>
+      })}</nav>
       <small className="status"><i className={stale?'late':''}/>{stale?'Desatualizado':'Atualizado'} · {br.format(new Date(data.updated))}</small></div></header>
-    <main className="wrap"><div className="flex title"><h1>{views[view]}</h1>
-      {!view&&<button className="primary" onClick={()=>V(1)}><Layers/>Combinar {selected.length||''} {selected.length===1?'jogo':'jogos'}</button>}</div>
-      {(view===0||view===4)&&<Personal feed={feed}/>}
+    <main className="wrap"><div className="flex title"><div><h1>{views[view]}</h1><p>{intro[view]}</p></div>
+      {!view&&<button className="primary" onClick={()=>V(1)}><Layers/>Simular {selected.length||''} {selected.length===1?'jogo':'jogos'}</button>}</div>
+      {view===0&&<Personal feed={feed}/>}
       {stale&&<p className="warning">Dados incompletos ou desatualizados. Última coleta em {br.format(new Date(data.updated))}. Projeções com histórico incompleto ficam fora das métricas ao vivo. Horários sujeitos a alteração.</p>}
       {!view?<><div className="tools">
         <div className="calendar"><button aria-label="Data anterior com jogos" disabled={!prev} onClick={()=>D(prev)}><ChevronLeft/></button><label className="day">{day(date)}<CalendarDays/><input aria-label="Data" type="date" value={date} onChange={e=>D(e.target.value||today)}/></label><button aria-label="Próxima data com jogos" disabled={!next} onClick={()=>D(next)}><ChevronRight/></button></div>
