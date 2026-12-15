@@ -10,6 +10,7 @@ import { Activity,CalendarDays,ChartNoAxesCombined,Layers,ChevronLeft,ChevronRig
 import '@fontsource-variable/manrope'
 import './style.css'
 import './dashboard.css'
+import './direct.css'
 import {Newspaper,FlaskConical,ChartSpline,Blend,CalendarRange} from 'lucide-react'
 import { combinations, uncertainty } from '../combos.js'
 
@@ -17,7 +18,7 @@ const views=['Partidas','Combinações','Desempenho','Notícias','Múltiplas Int
 const sections=['Partidas','Simulador','Modelos','Notícias','Múltiplas','Estratégias']
 const icons=[CalendarRange,Blend,ChartSpline,Newspaper,Layers,FlaskConical]
 const intro=[
-  'Selecione uma partida para ver as chances de cada time ou marque jogos para simular uma combinação.',
+  'Clique em um jogo para analisar ou marque vários para combinar.',
   'Escolha os resultados que quer incluir e compare a chance de cada cenário.',
   'Compare os modelos que estimam o resultado de cada partida. Acurácia é a porcentagem de previsões que acertaram o resultado mais provável.',
   'Acompanhe o que mudou nas equipes. As notícias servem de contexto e não alteram as probabilidades.',
@@ -60,15 +61,16 @@ function Details({data,feed,m,selected,toggle,close}){
   ]
   return <aside className="card">
     <div className="pitch">
-      <div className="flex"><strong>Análise da partida</strong><button aria-label="Fechar" className="close" onClick={close}><X/></button></div>
+      <div className="flex"><strong>{m.league}</strong><button aria-label="Fechar" className="close" onClick={close}><X/></button></div>
       <div className="versus">{teams.map((t,i)=><React.Fragment key={t}>
         {i===1&&<div><b>{m.result||m.time||'×'}</b><small>{day(m.date).slice(0,5)}</small></div>}
         <div><Badge team={t}/>{t.replace(/ FC$| AFC$/,'')}</div></React.Fragment>)}</div>
     </div>
     <section>
-      <div className="flex"><strong>Probabilidades</strong><small>{data.model} · v1.0</small></div>
+      <div className="flex"><strong>{m.p.indexOf(Math.max(...m.p))===1?'Empate é o cenário mais provável': 'Maior chance · '+teams[m.p[0]>m.p[2]?0:1]}</strong></div>
       <Bar p={m.p}/>
       <div className="flex figures">{percentages(m.p).map((n,i)=><div key={i}><small>{labels[i]}</small>{n}</div>)}</div>
+      {data.web?.profiles?.[m.home]&&m.kind==='live'&&Date.parse(m.kickoff)>Date.now()&&<p className="ground">{data.web.profiles[m.home].ground} · estádio habitual</p>}
       <details className="quoteDetails"><summary>Odds e comparação com o mercado</summary><div className="table individual"><table><thead><tr><th>1X2</th><th>Justa</th><th>Mercado</th><th>Sem margem</th><th>EV</th></tr></thead>
       <tbody>{m.p.map((p,i)=><tr key={i}><td>{outcomes[i]}</td><td>{round(1/p)}</td><td>{priced?round(m.odds[i]):'—'}</td><td>{priced?pct(m.market[i]):'—'}</td><td>{priced?pct(m.ev[i]):'—'}</td></tr>)}</tbody></table></div>
       <small>{priced?m.book+' · '+br.format(new Date(m.quotedAt)):'Sem cotação válida para este horário.'} Incerteza por entropia · {pct(uncertainty(m))}</small>
@@ -79,8 +81,7 @@ function Details({data,feed,m,selected,toggle,close}){
       <button className={selected?'outline':'primary'} onClick={()=>toggle(m)}>{selected?<Check/>:<Plus/>}{selected?'Remover da combinação':'Adicionar à combinação'}</button>
       {uncertainty(m)>=.95&&<p title="Entropia normalizada a partir de 0,95"><Info/> Alta incerteza entre os resultados</p>}
     </section>
-    <section>
-      <strong>Comparativo das equipes</strong>
+    <details className="drill"><summary>Forma, gols e confrontos</summary><section>
       {rows.map(([label,fn])=><div className="flex compare" key={label}><b>{fn(stats[0])}</b><small>{label}</small><b>{fn(stats[1])}</b></div>)}
       <p>Forma da mais antiga à recente. V = vitória, E = empate, D = derrota. Jogos na liga até {day(m.trainedThrough)}. Intervalo calculado a partir do último jogo conhecido no corte.</p>
       {m.windows&&<><strong>Últimos jogos · pontos e gols pró/contra</strong>
@@ -89,12 +90,12 @@ function Details({data,feed,m,selected,toggle,close}){
       {m.weather&&<p>{m.weather.city} · Cidade do mandante, referência aproximada. {m.weather.temp} °C · Chuva {m.weather.rain}% · Vento {m.weather.wind} km/h. Previsão <a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>}
       <strong>Confrontos diretos</strong>
       {m.h2h.length?m.h2h.map((s,i)=><p key={i}>{s}</p>):<p>Sem encontros na amostra.</p>}
-    </section>
-    <MatchNews m={m} data={data}/>
-    <section>
+    </section></details>
+    <details className="drill"><summary>Elencos e notícias</summary><MatchNews m={m} data={data}/></details>
+    <details className="drill"><summary>Como calculamos</summary><section>
       <strong>{tag(m)} · {data.model}</strong>
       <p>{m.recorded?'Registrada em '+br.format(new Date(m.recorded)):'Simulação histórica com treino anterior ao mês avaliado.'} Apenas os 90 minutos e acréscimos. O modelo de Poisson estima gols de cada equipe e combina os placares. Notícias são apenas informativas.</p>
-    </section>
+    </section></details>
   </aside>
 }
 function Scenarios({matches,toggle,back}){
@@ -133,7 +134,7 @@ function Performance({data}){
   const row=list.find(r=>r.model===model)||list[0]
   return <>
     <div className="tools"><select aria-label="Amostra" value={kind} onChange={e=>set(e.target.value)}><option value="backtest">Simulação histórica</option><option value="live">Previsões registradas</option></select>
-    {row&&<select aria-label="Campeonato" value={row.league} onChange={e=>L(e.target.value)}>{leagues.map(x=><option key={x}>{x}</option>)}</select>}</div>
+    {row&&<select aria-label="Campeonato" value={row.league} onChange={e=>{L(e.target.value);O(false);A(null)}}>{leagues.map(x=><option key={x}>{x}</option>)}</select>}</div>
     {row?<div className="grid"><section className="card"><strong>Comparação de modelos · v1.0</strong>
       <p>{row.n} jogos · {kind==='live'?'Previsões anteriores ao início.':'Treino expansivo com jogos anteriores ao mês do teste.'} Brier e Log Loss medem o erro das probabilidades. Quanto menores, melhor. Selecione o modelo para ver a calibração.</p>
       <div className="table"><table><thead><tr><th>Modelo</th><th>Acurácia</th><th>Brier</th><th>Log Loss</th></tr></thead>
@@ -157,50 +158,54 @@ function App({data}){
   const all=[...data.matches,...extra]
   const dates=uniq(all.map(m=>m.date)).sort()
   const [date,D]=useState(dates.includes(today)?today:dates.find(d=>d>today)||dates.at(-1)||today)
-  const [league,L]=useState(''),[view,V]=useState(4),[active,A]=useState(null),[open,O]=useState(false),[selected,S]=useState([])
+  const [league,L]=useState(''),[view,V]=useState(0),[active,A]=useState(null),[open,O]=useState(false),[selected,S]=useState([])
+  const changeDate=d=>{D(d);O(false);A(null)}
   const list=data.matches.filter(m=>m.date===date&&(!league||m.league===league)).sort((a,b)=>a.time.localeCompare(b.time))
   const without=extra.filter(m=>m.date===date&&(!league||m.league===league))
   const focus=list.find(m=>m.id===active)||list[0]
   const toggle=m=>S(selected.includes(m)?selected.filter(x=>x!==m):[...selected,m])
   const available=league?uniq(all.filter(m=>m.league===league).map(m=>m.date)).sort():dates
   const prev=available.filter(d=>d<date).at(-1),next=available.find(d=>d>date)
+  const total=list.length+without.length
+  const upcoming=!dates.includes(today)&&date===dates.find(d=>d>today)
+  const title=date===today?'Jogos de hoje':upcoming?'Próximos jogos':date<today?'Jogos anteriores':'Jogos do dia'
+  useEffect(()=>{const handle=e=>{if(e.key==='Escape')O(false)};window.addEventListener('keydown',handle);return ()=>window.removeEventListener('keydown',handle)},[])
   return <>
     <header><div className="wrap"><div className="logo"><ChartNoAxesCombined/>MatchPredict <em>AI</em></div>
-      <nav aria-label="Seções">{[4,0,1,3,5,2].map(i=>{
+      <nav aria-label="Seções">{[0,4,1,3,2,5].map(i=>{
         const Icon=icons[i]
         return <button key={i} aria-pressed={i===view} onClick={()=>{O(false);V(i)}}><Icon/>{sections[i]}{i===1&&selected.length?' ('+selected.length+')':''}</button>
       })}</nav>
       <small className="status"><i className={stale?'late':''}/>{stale?'Desatualizado':'Atualizado'} · {br.format(new Date(data.updated))}</small></div></header>
-    <main className="wrap"><div className="flex title"><div><h1>{views[view]}</h1><p>{intro[view]}</p></div>
-      {!view&&<button className="primary" onClick={()=>V(1)}><Layers/>Simular {selected.length||''} {selected.length===1?'jogo':'jogos'}</button>}</div>
-      {view===0&&<Personal feed={feed}/>}
+    <main className="wrap"><div className="flex title"><div><h1>{view?views[view]:title}</h1><p>{!view&&upcoming?'Sem partidas hoje nas ligas acompanhadas. Exibindo '+day(date)+'.':intro[view]}</p></div>
+      {!view&&selected.length>0&&<button className="primary" onClick={()=>V(1)}><Layers/>Simular ({selected.length})</button>}</div>
+
       {stale&&<p className="warning">Dados incompletos ou desatualizados. Última coleta em {br.format(new Date(data.updated))}. Projeções com histórico incompleto ficam fora das métricas ao vivo. Horários sujeitos a alteração.</p>}
-      {!view?<><InPlay data={data}/><div className="tools">
-        <div className="calendar"><button aria-label="Data anterior com jogos" disabled={!prev} onClick={()=>D(prev)}><ChevronLeft/></button><label className="day">{day(date)}<CalendarDays/><input aria-label="Data" type="date" value={date} onChange={e=>D(e.target.value||today)}/></label><button aria-label="Próxima data com jogos" disabled={!next} onClick={()=>D(next)}><ChevronRight/></button></div>
+      {!view?<>{data.inplay?.states?.length>0&&<InPlay data={data}/>}<div className="tools directTools">
+        <div className="calendar"><button aria-label="Data anterior com jogos" disabled={!prev} onClick={()=>changeDate(prev)}><ChevronLeft/></button><label className="day">{day(date)}<CalendarDays/><input aria-label="Data" type="date" value={date} onChange={e=>changeDate(e.target.value||today)}/></label><button aria-label="Próxima data com jogos" disabled={!next} onClick={()=>changeDate(next)}><ChevronRight/></button></div>
         <button className="outline" onClick={()=>{D(today);L('');O(false)}}>Hoje</button>
-        <select aria-label="Campeonato" value={league} onChange={e=>L(e.target.value)}><option value="">Todos os campeonatos</option>{uniq(all.map(m=>m.league)).sort().map(x=><option key={x}>{x}</option>)}</select>
-        <small><Clock3/> Horário de Brasília</small>
+        <select aria-label="Campeonato" value={league} onChange={e=>{L(e.target.value);O(false);A(null)}}><option value="">Todos os campeonatos</option>{uniq(all.map(m=>m.league)).sort().map(x=><option key={x}>{x}</option>)}</select>
+        <small><Clock3/>{total} {total===1?'jogo':'jogos'} · Brasília</small>
       </div>
-      {date===today&&!league&&<p className="daynote">Hoje · {list.length+without.length} jogos nas ligas cobertas. {!(list.concat(without)).some(m=>m.league.startsWith('Brasileirão'))?'Sem jogos das Séries A e B na agenda disponível.':''}</p>}
       <div className={'grid '+(open?'open':'')}>
         <div className="games">
           {without.map(m=><section key={m.id} className="card"><small>{m.league} · {m.time||'A definir'}</small><p>{m.home} {m.result||'×'} {m.away}</p><small>Sem previsão pré-jogo registrada.</small><MatchNews m={m} data={data}/></section>)}
-          {!focus&&!without.length&&<section className="card empty">Nenhuma partida disponível nesta data e filtro. Use as setas para navegar entre dias com jogos.{prev&&<button className="outline" onClick={()=>D(prev)}>Última data · {day(prev)}</button>}{next&&<button className="primary" onClick={()=>D(next)}>Próxima data · {day(next)}</button>}</section>}
+          {!focus&&!without.length&&<section className="card empty">Nenhuma partida disponível nesta data e filtro. Use as setas para navegar entre dias com jogos.{prev&&<button className="outline" onClick={()=>changeDate(prev)}>Última data · {day(prev)}</button>}{next&&<button className="primary" onClick={()=>changeDate(next)}>Próxima data · {day(next)}</button>}</section>}
           {uniq(list.map(m=>m.league)).map(x=><div key={x} className="card league">
-            <div className="line group"><strong>{flags[x]||<Trophy/>} {x} <small>Placares até {day(data.coverage[x].last)}</small></strong><div className="odds">{labels.map((l,i)=><span key={l}>{outcomes[i]}<small>{l}</small></span>)}</div></div>
+            <div className="line group"><strong>{flags[x]||<Trophy/>} {x} </strong><div className="odds">{labels.map((l,i)=><span key={l}>{l}</span>)}</div></div>
             {list.filter(m=>m.league===x).map(m=><div key={m.id} className={'line '+(m===focus?'active':'')}>
               <input type="checkbox" aria-label={'Combinar '+m.home+' e '+m.away} checked={selected.includes(m)} onChange={()=>toggle(m)}/>
               <button className="fixture" onClick={()=>{A(m.id);O(true)}}>
                 <span className="time">{m.time}<small>{m.result||tag(m)}</small></span>
                 <span className="teams">{[m.home,m.away].map(t=><span key={t}><Badge team={t}/>{t}</span>)}</span>
-                <span><span className="odds">{percentages(m.p).map((n,i)=><span key={i}>{n}</span>)}</span><Bar p={m.p}/></span>
+                <span className="chanceRow"><span className="odds">{percentages(m.p).map((n,i)=><span className={m.p[i]===Math.max(...m.p)?'leading':''} key={i}><small>{labels[i]}</small>{n}</span>)}</span></span>
                 <ChevronRight/>
               </button>
             </div>)}
           </div>)}
         </div>
         {focus&&<Details feed={feed} data={data} m={focus} selected={selected.includes(focus)} toggle={toggle} close={()=>O(false)}/>}
-      </div></>:view===1?<Scenarios matches={selected} toggle={toggle} back={()=>V(0)}/>:view===2?<><Validation data={data}/><h2>Modelos individuais · histórico completo</h2><Performance data={data}/></>:view===4?<Multiples feed={feed} data={data}/>:view===5?<Lab data={data}/>:<Updates data={data}/>}
+      </div><div className="extraTools">{!data.inplay?.states?.length&&<InPlay data={data}/>}<Personal feed={feed}/></div></>:view===1?<Scenarios matches={selected} toggle={toggle} back={()=>V(0)}/>:view===2?<><Validation data={data}/><h2>Modelos individuais · histórico completo</h2><Performance data={data}/></>:view===4?<Multiples feed={feed} data={data}/>:view===5?<Lab data={data}/>:<Updates data={data}/>}
       <footer><Credits data={data}/> Coleta · {br.format(new Date(data.updated))} · Análise estatística 1X2. Placares históricos exibidos junto a simulações retrospectivas.</footer>
     </main>
   </>

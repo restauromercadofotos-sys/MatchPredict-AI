@@ -15,12 +15,16 @@ function Story({e}){
 export function MatchNews({m,data}){
   if(m.kind==='backtest')return null
   const items=Object.values(data.details?.[m.id]||{}).flat()
-  const articles=[m.home,m.away].flatMap(team=>data.events?.[team]||[])
+  const articles=[m.home,m.away].flatMap(team=>data.events?.[team]||[]).sort((a,b)=>b.date.localeCompare(a.date))
+  const profiles=data.web?.profiles||{}
   return <section><strong>Informações da partida</strong>
-    {[1,2].map(k=><div className="squad" key={k}><b>{groups[k]}</b>
-      {items.some(e=>group(e)===k)?items.filter(e=>group(e)===k).map((e,i)=><Story key={i} e={e}/>):<p>Sem informação verificada para este jogo.</p>}</div>)}
-    <strong>Publicações dos clubes</strong>
-    <p>Os links podem se referir a outros jogos. Não alteram as probabilidades.</p>
+    {items.length?items.map((e,i)=><Story key={i} e={e}/>):<p>Sem escalações ou desfalques confirmados para este jogo.</p>}
+    {Date.parse(m.kickoff)>Date.now()&&[m.home,m.away].map(team=>{
+      const p=profiles[team]
+      return p&&<p key={team}><b>{team}</b>{p.coach&&<> · Técnico {p.coach} {p.appointed&&'desde '+date(p.appointed)}</>}{p.captain&&<> · Capitão {p.captain}</>} · <a href={p.url} target="_blank" rel="noreferrer">Fonte</a>{p.stale?' · Cache desatualizado':''}</p>
+    })}
+    <strong>Notícias dos clubes</strong>
+    <p>Podem se referir a outros jogos.</p>
     {articles.length?articles.map((e,i)=><Story e={e} key={i}/>):<small>Nenhuma publicação recente coletada.</small>}
   </section>
 }
@@ -41,6 +45,7 @@ export function Credits({data}){
   return <details className="credits"><summary>Fontes e licenças dos jogos</summary>
   <p><a href="https://github.com/openfootball/football.json">OpenFootball · CC0</a> · Dados adaptados de <a href="https://www.openligadb.de/">OpenLigaDB</a> sob <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</p>
   <p>Dados adaptados dos colaboradores da Wikipédia sob <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  {data.web?.sources?.map(x=><p key={x.url}><a href={x.url}>{decodeURIComponent(x.url).split('/').pop().replaceAll('_',' ')}</a> · {x.via} · {date(x.at)}{x.stale?' · Cache desatualizado':''}</p>)}
   {wiki.map(({url,collected},i)=><p key={i}><a href={url}>{decodeURIComponent(url.split('/').pop()).replaceAll('_',' ')}</a> · {date(collected)}</p>)}
   <a href="https://github.com/restauromercadofotos-sys/MatchPredict-AI/tree/main/data">Bases e histórico de alterações</a></details>
 }

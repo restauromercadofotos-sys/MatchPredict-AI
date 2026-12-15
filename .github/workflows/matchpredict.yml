@@ -56,11 +56,11 @@ jobs:
         id: freshness
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
-          import datetime as d, json, pathlib
+          import datetime as d, json, pathlib, os
           path=pathlib.Path('data/web.json')
           rows=json.loads(path.read_text()) if path.exists() else {}
           now=d.datetime.now(d.UTC)
-          if not rows or any(now-d.datetime.fromisoformat(row['at'])>=d.timedelta(hours=6) for row in rows.values()):
+          if os.getenv("GITHUB_EVENT_NAME") in ("push","workflow_dispatch") or not rows or any(now-d.datetime.fromisoformat(row['at'])>=d.timedelta(hours=6) for row in rows.values()):
               print('due=yes')
           PY
       - uses: actions/setup-python@v6

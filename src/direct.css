@@ -1,0 +1,35 @@
+.directTools{padding:14px;background:#fff;border:1px solid var(--line);border-radius:15px;gap:10px}
+.directTools .calendar{background:#f4f8f8;border-color:transparent}
+.directTools .day{min-width:109px;justify-content:center}
+.directTools .day input{cursor:pointer}
+.league .group{background:#f9fbfb}
+.league .fixture{min-width:0}
+.league .active,.league .line:not(.group):hover{background:#f3fbf8}
+.chanceRow .odds{gap:7px}
+.chanceRow .odds span{border-radius:9px;padding:11px 1px;background:#f1f4f6;font-weight:700;color:#394f5a}
+.chanceRow .odds .leading{background:#d8f5e9;color:#006749;font-weight:850}
+.chanceRow small{display:none}
+.pitch{background:linear-gradient(125deg,#0a2934,#105951)}
+.pitch .flex{color:#c3ece3;font-size:13px}
+.drill{border-top:1px solid var(--line)}
+.drill summary{padding:17px 22px;font-weight:750;font-size:14px;cursor:pointer}
+.drill[open] summary{color:#057559}
+.drill section{padding-top:0;font-size:14px}
+.extraTools{margin:18px 0;max-width:100%}
+.ground{font-size:12px}
+.open aside{z-index:20}
+@media(max-width:720px){
+ .chanceRow small{display:block;font-size:11px;font-weight:550;margin-bottom:2px;color:inherit}
+ .fixture .chanceRow .odds span:before{content:none}
+ .chanceRow .odds span{padding:7px 1px;font-size:14px}
+ .directTools{padding:10px;gap:8px}
+ .directTools .outline{padding:0 10px}
+ .directTools select{width:55%;font-size:12px}
+ .directTools small{font-size:10px}
+ .directTools small svg{display:none}
+ .league .teams{margin-bottom:3px}
+ .league .group{padding:10px 15px}
+ .league .group strong{font-size:14px}
+ .title p{font-size:13px}
+ header nav button[aria-pressed=true]{background:#e0f5ed}
+}

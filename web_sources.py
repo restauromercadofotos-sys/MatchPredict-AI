@@ -64,17 +64,19 @@ def get(url, local):
         payload = json.dumps(
             dict(
                 url=url,
-                formats=["html"],
+                formats=["rawHtml"],
                 onlyMainContent=False,
                 timeout=25000,
-                maxAge=0,
                 headers=headers,
             )
         ).encode()
         req = Request(
             "http://127.0.0.1:3002/v2/scrape",
             data=payload,
-            headers={"Content-Type": "application/json"},
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": "Bearer local",
+            },
         )
     else:
         req = Request(url, headers=headers)
@@ -94,7 +96,7 @@ def get(url, local):
         or urlsplit(meta.get("url") or url).hostname != urlsplit(url).hostname
     ):
         raise ValueError("Origem inválida")
-    return data["html"]
+    return data["rawHtml"]
 
 
 def text(node):
@@ -310,6 +312,10 @@ def batch(previous, teams, local=False):
             old
             and old.get("url") == url
             and timedelta() <= age < timedelta(hours=6)
+            and not (
+                local
+                and os.getenv("GITHUB_EVENT_NAME") in ("push", "workflow_dispatch")
+            )
             and not old.get("stale")
         ):
             result[code] = old
@@ -331,7 +337,21 @@ def batch(previous, teams, local=False):
             )
             print(code, result[code]["via"], len(rows), flush=True)
         except Exception as exc:
-            print(code, "coleta indisponível", type(exc).__name__, flush=True)
+            print(
+                code,
+                "coleta indisponível",
+                type(exc).__name__,
+                getattr(exc, "code", ""),
+                flush=True,
+            )
+            if local and getattr(exc, "code", 0) in (400, 401, 422):
+                print(
+                    re.sub(
+                        "[^A-Za-z0-9 .,_:-]", " ", exc.read(360).decode(errors="ignore")
+                    ),
+                    flush=True,
+                )
+                break
             if (
                 not local
                 and old
