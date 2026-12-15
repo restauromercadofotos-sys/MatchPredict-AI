@@ -1,3 +1,4 @@
+import {PersonalResults} from './Personal'
 import Compare from './Compare'
 import React,{useEffect,useRef,useState} from 'react'
 import {CalendarDays,ChartNoAxesCombined,Clock3,Layers,Trash2,SlidersHorizontal,RotateCcw,ChevronLeft,ChevronRight} from 'lucide-react'
@@ -107,7 +108,7 @@ function Summary({row,byId:original,fixtures,now}){
   </>
 }
 
-function Round({r,data,now}){
+function Round({r,data,now,feed}){
   const [f,F]=useState({}),[open,O]=useState(false),[page,P]=useState(0),[picked,S]=useState(null)
   const panel=useRef(null)
   const byId=Object.fromEntries(data.matches.map(m=>{
@@ -146,13 +147,14 @@ function Round({r,data,now}){
       <button className="outline" aria-expanded={open} onClick={()=>O(!open)}><SlidersHorizontal/>Mais filtros</button>
     </div>
     {open&&<div className="mp-fields">{[['min','Chance mín. (%)'],['lo','Odd mínima'],['hi','Odd máxima'],['ev','EV mín. (%)'],['from','A partir de'],['to','Até']].map(([key,label],i)=><label key={key}>{label}<input type={i>=4?'time':'number'} step={i>=4?60:'any'} {...bind(key)}/></label>)}</div>}
+    <PersonalResults fixtures={fixtures} feed={feed} now={now}/>
     <Compare fixtures={fixtures} now={now}/>
     <div className="mp-columns">
       <div className="mp-panel">
         <section>
           <div className="flex"><h2>Ranking de múltiplas</h2><button className="mp-reset" onClick={()=>{F({});P(0);S(null)}}><RotateCcw/>Limpar filtros</button></div>
           <p className="mp-note">{r.method==='exact'?'Busca exaustiva':'Busca aproximada'} · {BigInt(r.possible).toLocaleString('pt-BR')} possíveis. {list.length} no ranking filtrado{f.strategy?' por '+strategies[f.strategy].toLowerCase():' por chance'}.</p>
-          <small>{quotes?quotes+' jogos com odds na coleta.':'Sem odds de mercado. Rankings de valor indisponíveis.'} {expired&&'Cotações históricas ou vencidas foram excluídas. '}Probabilidades sob independência entre jogos.</small>
+          <small>{quotes?quotes+' jogos com odds na coleta.':'Sem odds públicas recentes. O ranking público de valor está indisponível.'} {expired&&'Cotações históricas ou vencidas foram excluídas. '}Probabilidades sob independência entre jogos.</small>
         </section>
         {visible.length?<><div className="mp-labels"><span>#</span><span>Resultados</span><span>Chance</span><span>Justa</span><span>Mercado</span><span>EV</span></div>
           {visible.map((row,i)=><button key={i} className="mp-row" aria-pressed={row===active} onClick={()=>choose(row)}>
@@ -171,7 +173,7 @@ function Round({r,data,now}){
   </>
 }
 
-export default function Multiples({data}){
+export default function Multiples({data,feed}){
   const [now,update]=useState(Date.now),[selected,D]=useState('')
   useEffect(()=>{const tick=setInterval(()=>update(Date.now()),30000);return ()=>clearInterval(tick)},[])
   const today=new Date(now-10800000).toISOString().slice(0,10)
@@ -185,6 +187,6 @@ export default function Multiples({data}){
       <select value={r.date} onChange={e=>D(e.target.value)} aria-label="Data da análise">{rounds.map(x=><option key={x.date} value={x.date}>{day(x.date)}{x.date===today?' · Hoje':''}</option>)}</select>
       {available?.date!==today&&<small>Sem múltiplas pendentes hoje. {available&&'Próxima rodada em '+day(available.date)+'.'}</small>}
     </div>
-    <Round key={r.date} r={r} data={data} now={now}/>
+    <Round feed={feed} key={r.date} r={r} data={data} now={now}/>
   </div>
 }

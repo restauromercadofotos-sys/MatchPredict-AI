@@ -1,13 +1,13 @@
 // Under independence the best joint multiplier at fixed k is the product
 // of the k largest per-match maxima. Never combine prices across books.
-export function comparePrices(fixtures,entries,now){
+export function comparePrices(fixtures,entries,now,ttl=3600000){
   const seen=new Set(),teams=new Set(),choices=[]
   for(const m of fixtures){
     if(seen.has(m.id)||m.stale||m.result||!(Date.parse(m.kickoff)>now))continue
     seen.add(m.id)
     const row=entries[m.id]||{}
     const values=[0,1,2].map(i=>Number(row[i]?.value?.replace(',','.')))
-    if(!values.every((v,i)=>v>1&&v<=1e6&&row[i].at<=now&&now-row[i].at<3600000))continue
+    if(!values.every((v,i)=>v>1&&v<=1e6&&row[i].at<=now&&now-row[i].at<ttl))continue
     for(const t of [m.home,m.away]){
       const key=t.trim().toLowerCase()
       if(teams.has(key))return {conflict:true,rows:[]}

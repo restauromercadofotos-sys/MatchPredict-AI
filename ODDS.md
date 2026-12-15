@@ -2,7 +2,20 @@
 
 A previsão probabilística funciona sem chave. Sem uma cotação válida, o painel pode calcular a odd justa a partir da probabilidade. Cotação de mercado, vantagem, EV e retorno realizado em simulação ficam indisponíveis para a seleção. Uma cotação de um único jogo não demonstra que a mesma casa aceitaria ou pagaria o produto das cotações de uma múltipla. Os cálculos são hipóteses analíticas.
 
-## Fonte e direitos
+## Coleta pessoal gratuita no navegador
+
+Em [Múltiplas Inteligentes](https://restauromercadofotos-sys.github.io/MatchPredict-AI/), abra **Odds pessoais**. Instale [Tampermonkey](https://www.tampermonkey.net/) e o [coletor do projeto](https://restauromercadofotos-sys.github.io/MatchPredict-AI/matchpredict.user.js). Habilite a execução de scripts do usuário no navegador e recarregue o painel. Confira se aparece “Automático”. O site também lê um arquivo CSV original escolhido manualmente, sem extensão. Não há cadastro nem chave.
+
+- A região padrão usa [fixtures.csv](https://football-data.co.uk/fixtures.csv) para Premier League, Bundesliga, La Liga e Serie A italiana. Para o Brasileirão Série A, escolha “Usar Brasileirão Série A” no menu do script. A troca de região respeita a mesma cota e pode exigir espera. O [arquivo internacional](https://football-data.co.uk/new_league_fixtures.csv) depende da temporada e do preenchimento dos campos Bet365. Série B não está incluída nessa fonte.
+- Conforme a [política de uso pessoal](https://football-data.co.uk/contact.php), use em um único navegador e perfil. A extensão registra inclusive tentativas com falha. Faz até duas consultas em sete dias, uma por janela, após terça às 14h UTC e sexta às 18h UTC, considerando o [calendário habitual](https://football-data.co.uk/matches.php). Com a aba aberta, verifica o cache a cada 30 minutos. Pode perder janelas se ficar fechada ou se o limite já tiver sido atingido. Não apague o cache para antecipar consultas.
+- O script lê somente um CSV por consulta e guarda o último lote no armazenamento do gerenciador. O painel processa os preços em memória. Nenhum lote é enviado ao GitHub, ao servidor do painel, ao laboratório ou ao treinamento. O GitHub Actions testa o código e publica o coletor. Não executa a coleta pessoal.
+- A data automática é Last-Modified do arquivo. A manual é a data local do arquivo e pode diferir da original. Ambas são distintas do instante de cotação individual, que a fonte não informa. O painel remove lotes a partir de 96 horas e partidas iniciadas na próxima atualização do relógio. Jogos cancelados ou preços suspensos entre publicações podem não ser detectados.
+- A leitura exige liga, par ordenado, data e minuto de Londres, com horário de verão, e três odds Bet365 válidas. Linhas com aspas, colunas divergentes ou preços conflitantes são descartadas. A análise individual mostra EV e probabilidade sem margem. A comparação pessoal escolhe o maior produto de probabilidades e preços por tamanho sob independência. Fica separada das estratégias com preços recentes.
+- Em 14/12/2026 o arquivo de 11/12 foi comparado retrospectivamente com a agenda de 11 a 14/12, simulando o corte no horário de modificação do arquivo e ignorando placares. Houve correspondência dos 39 jogos disponíveis na agenda e nenhum deles ainda era futuro na verificação atual. O arquivo internacional consultado não continha partidas brasileiras. Teste de integração de dados, sem inferência de desempenho.
+
+## Conector público opcional
+
+
 
 O conector usa [The Odds API v4](https://the-odds-api.com/liveapi/guides/v4/) e os [códigos publicados para os seis campeonatos](https://the-odds-api.com/sports-odds-data/sports-apis.html). O [plano gratuito](https://the-odds-api.com/) consultado em 14/12/2026 indica 500 créditos mensais. Pode haver restrições por casa, partida e liga. Os [termos de uso](https://the-odds-api.com/terms-and-conditions.html) permitem painéis analíticos e proíbem a redistribuição como fonte de dados brutos. O conector não arquiva o payload. Como este projeto armazena dados derivados e preços pontuais em JSON e Git públicos, a ativação depende de confirmação de permissão para esse uso. Se houver dúvida, mantenha a coleta desligada até obter autorização escrita.
 

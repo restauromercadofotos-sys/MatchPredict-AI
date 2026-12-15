@@ -1,3 +1,4 @@
+import {Personal,usePersonal} from './Personal'
 import Multiples from './Multiples'
 import Lab from './Lab'
 import {MatchNews,Updates,Credits} from './Updates'
@@ -32,7 +33,8 @@ function Badge({team}){
 function Bar({p}){
   return <div className="bar">{p.map((n,i)=><span key={i} style={{width:n*100+'%'}}/>)}</div>
 }
-function Details({data,m,selected,toggle,close}){
+function Details({data,feed,m,selected,toggle,close}){
+  const snapshot=feed.prices.get(m.id)
   const teams=[m.home,m.away], stats=m.stats
   const age=Date.now()-Date.parse(m.quotedAt)
   const priced=m.odds&&age>=0&&age<3600000&&Date.parse(m.kickoff)>Date.now()
@@ -56,6 +58,9 @@ function Details({data,m,selected,toggle,close}){
       <div className="table individual"><table><thead><tr><th>1X2</th><th>Justa</th><th>Mercado</th><th>Sem margem</th><th>EV</th></tr></thead>
       <tbody>{m.p.map((p,i)=><tr key={i}><td>{outcomes[i]}</td><td>{round(1/p)}</td><td>{priced?round(m.odds[i]):'—'}</td><td>{priced?pct(m.market[i]):'—'}</td><td>{priced?pct(m.ev[i]):'—'}</td></tr>)}</tbody></table></div>
       <small>{priced?m.book+' · '+br.format(new Date(m.quotedAt)):'Sem cotação válida para este horário.'} Incerteza por entropia · {pct(uncertainty(m))}</small>
+      {snapshot&&<section><strong>Bet365 · Lote pessoal</strong>
+        <p>{feed.auto?'Arquivo na fonte':'Arquivo local'} · {br.format(new Date(feed.batch.modified))} · Pode ter mudado</p>
+        {snapshot.odds.map((q,i)=><p key={i}>{outcomes[i]} · {round(q)} · Sem margem {pct(snapshot.market[i])} · EV {pct(snapshot.ev[i])}</p>)}</section>}
       <button className={selected?'outline':'primary'} onClick={()=>toggle(m)}>{selected?<Check/>:<Plus/>}{selected?'Remover da combinação':'Adicionar à combinação'}</button>
       {uncertainty(m)>=.95&&<p title="Entropia normalizada a partir de 0,95"><Info/> Alta incerteza entre os resultados</p>}
     </section>
@@ -130,6 +135,7 @@ const flags={'Brasileirão Série A':'🇧🇷','Brasileirão Série B':'🇧�
 function App({data}){
   const [now,tick]=useState(Date.now())
   useEffect(()=>{const id=setInterval(()=>tick(Date.now()),60000);return ()=>clearInterval(id)},[])
+  const feed=usePersonal(data.matches,now)
   const today=new Date(now-10800000).toISOString().slice(0,10)
   const stale=data.stale||now-Date.parse(data.updated)>21600000
   const extra=(data.agenda||[]).filter(a=>!data.matches.some(m=>m.id===a.id))
@@ -149,6 +155,7 @@ function App({data}){
       <small className="status"><i className={stale?'late':''}/>{stale?'Desatualizado':'Atualizado'} · {br.format(new Date(data.updated))}</small></div></header>
     <main className="wrap"><div className="flex title"><h1>{views[view]}</h1>
       {!view&&<button className="primary" onClick={()=>V(1)}><Layers/>Combinar {selected.length||''} {selected.length===1?'jogo':'jogos'}</button>}</div>
+      {(view===0||view===4)&&<Personal feed={feed}/>}
       {stale&&<p className="warning">Dados incompletos ou desatualizados. Última coleta em {br.format(new Date(data.updated))}. Projeções com histórico incompleto ficam fora das métricas ao vivo. Horários sujeitos a alteração.</p>}
       {!view?<><div className="tools">
         <div className="calendar"><button aria-label="Data anterior com jogos" disabled={!prev} onClick={()=>D(prev)}><ChevronLeft/></button><label className="day">{day(date)}<CalendarDays/><input aria-label="Data" type="date" value={date} onChange={e=>D(e.target.value||today)}/></label><button aria-label="Próxima data com jogos" disabled={!next} onClick={()=>D(next)}><ChevronRight/></button></div>
@@ -174,8 +181,8 @@ function App({data}){
             </div>)}
           </div>)}
         </div>
-        {focus&&<Details data={data} m={focus} selected={selected.includes(focus)} toggle={toggle} close={()=>O(false)}/>}
-      </div></>:view===1?<Scenarios matches={selected} toggle={toggle} back={()=>V(0)}/>:view===2?<Performance data={data}/>:view===4?<Multiples data={data}/>:view===5?<Lab data={data}/>:<Updates data={data}/>}
+        {focus&&<Details feed={feed} data={data} m={focus} selected={selected.includes(focus)} toggle={toggle} close={()=>O(false)}/>}
+      </div></>:view===1?<Scenarios matches={selected} toggle={toggle} back={()=>V(0)}/>:view===2?<Performance data={data}/>:view===4?<Multiples feed={feed} data={data}/>:view===5?<Lab data={data}/>:<Updates data={data}/>}
       <footer><Credits data={data}/> Coleta · {br.format(new Date(data.updated))} · Análise estatística 1X2. Placares históricos exibidos junto a simulações retrospectivas.</footer>
     </main>
   </>
