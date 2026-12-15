@@ -1,6 +1,6 @@
 {
   "FC_Barcelona": {
-    "at": "2026-12-15T19:47:32.632377+00:00",
+    "at": "2026-12-15T19:49:45.064726+00:00",
     "rows": [
       {
         "date": "2026-11-29",
@@ -45,10 +45,10 @@
     ],
     "stale": false,
     "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_FC_Barcelona_season",
-    "via": "HTML"
+    "via": "Firecrawl"
   },
   "fla": {
-    "at": "2026-12-15T19:47:34.828261+00:00",
+    "at": "2026-12-15T19:49:49.088368+00:00",
     "rows": [
       {
         "date": "2026-12-15",
@@ -73,17 +73,17 @@
     ],
     "stale": false,
     "url": "https://www.flamengo.com.br/noticias/futebol",
-    "via": "HTML"
+    "via": "Firecrawl"
   },
   "flu": {
-    "at": "2026-12-15T19:47:37.577270+00:00",
+    "at": "2026-12-15T19:49:52.818101+00:00",
     "rows": [],
     "stale": false,
     "url": "https://www.fluminense.com.br/noticias",
-    "via": "HTML"
+    "via": "Firecrawl"
   },
   "inter": {
-    "at": "2026-12-15T19:47:36.305619+00:00",
+    "at": "2026-12-15T19:49:50.922820+00:00",
     "rows": [
       {
         "date": "2026-12-15",
@@ -108,10 +108,10 @@
     ],
     "stale": false,
     "url": "https://internacional.com.br/noticias",
-    "via": "HTML"
+    "via": "Firecrawl"
   },
   "wbb": {
-    "at": "2026-12-15T19:47:32.356680+00:00",
+    "at": "2026-12-15T19:49:43.861002+00:00",
     "rows": {
       "América Mineiro": {
         "ground": "Independência"
@@ -176,10 +176,10 @@
     },
     "stale": false,
     "url": "https://pt.wikipedia.org/wiki/Campeonato_Brasileiro_de_Futebol_de_2026_-_S%C3%A9rie_B",
-    "via": "HTML"
+    "via": "Firecrawl"
   },
   "wbr": {
-    "at": "2026-12-15T19:47:31.107039+00:00",
+    "at": "2026-12-15T19:49:41.906401+00:00",
     "rows": {
       "Athletico Paranaense": {
         "ground": "Arena da Baixada"
@@ -244,10 +244,10 @@
     },
     "stale": false,
     "url": "https://pt.wikipedia.org/wiki/Campeonato_Brasileiro_de_Futebol_de_2026_-_S%C3%A9rie_A",
-    "via": "HTML"
+    "via": "Firecrawl"
   },
   "wde": {
-    "at": "2026-12-15T19:47:27.365565+00:00",
+    "at": "2026-12-15T19:49:36.155397+00:00",
     "rows": {
       "1. FC Köln": {
         "captain": "Marvin Schwäbe",
@@ -342,10 +342,10 @@
     },
     "stale": false,
     "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Bundesliga",
-    "via": "HTML"
+    "via": "Firecrawl"
   },
   "wes": {
-    "at": "2026-12-15T19:47:29.829480+00:00",
+    "at": "2026-12-15T19:49:39.949788+00:00",
     "rows": {
       "Athletic Club": {
         "captain": "Iñaki Williams",
@@ -455,10 +455,10 @@
     },
     "stale": false,
     "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_La_Liga",
-    "via": "HTML"
+    "via": "Firecrawl"
   },
   "wit": {
-    "at": "2026-12-15T19:47:28.594082+00:00",
+    "at": "2026-12-15T19:49:38.179581+00:00",
     "rows": {
       "AC Milan": {
         "appointed": "2026-06-16",
@@ -575,10 +575,10 @@
     },
     "stale": false,
     "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_A",
-    "via": "HTML"
+    "via": "Firecrawl"
   },
   "wpl": {
-    "at": "2026-12-15T19:47:26.141474+00:00",
+    "at": "2026-12-15T19:49:34.237525+00:00",
     "rows": {
       "AFC Bournemouth": {
         "appointed": "2026-06-01",
@@ -693,6 +693,6 @@
     },
     "stale": false,
     "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League",
-    "via": "HTML"
+    "via": "Firecrawl"
   }
 }
