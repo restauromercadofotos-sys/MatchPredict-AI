@@ -1,6 +1,6 @@
 {
   "FC_Barcelona": {
-    "at": "2026-12-15T19:53:09.491307+00:00",
+    "at": "2026-12-16T09:14:35.132076+00:00",
     "rows": [
       {
         "date": "2026-11-29",
@@ -48,7 +48,7 @@
     "via": "Firecrawl"
   },
   "fla": {
-    "at": "2026-12-15T19:53:18.608761+00:00",
+    "at": "2026-12-16T09:14:45.990971+00:00",
     "rows": [
       {
         "date": "2026-12-15",
@@ -76,14 +76,25 @@
     "via": "Firecrawl"
   },
   "flu": {
-    "at": "2026-12-15T19:53:24.530018+00:00",
-    "rows": [],
+    "at": "2026-12-16T09:14:52.161396+00:00",
+    "rows": [
+      {
+        "date": "2026-12-15",
+        "detail": "Publicação oficial do clube. Consulte o comunicado.",
+        "player": null,
+        "source": "https://www.fluminense.com.br/noticia/conselho-deliberativo-do-fluminense-aprova-orcamento-de-2027",
+        "stale": false,
+        "status": "Contexto",
+        "team": "Fluminense",
+        "type": "Notícia do clube"
+      }
+    ],
     "stale": false,
     "url": "https://www.fluminense.com.br/noticias",
     "via": "Firecrawl"
   },
   "inter": {
-    "at": "2026-12-15T19:53:22.862267+00:00",
+    "at": "2026-12-16T09:14:49.824502+00:00",
     "rows": [
       {
         "date": "2026-12-15",
@@ -111,7 +122,7 @@
     "via": "Firecrawl"
   },
   "wbb": {
-    "at": "2026-12-15T19:53:08.561959+00:00",
+    "at": "2026-12-16T09:14:33.965315+00:00",
     "rows": {
       "América Mineiro": {
         "change": {
@@ -254,7 +265,7 @@
     "via": "Firecrawl"
   },
   "wbr": {
-    "at": "2026-12-15T19:53:06.911892+00:00",
+    "at": "2026-12-16T09:14:32.042608+00:00",
     "rows": {
       "Athletico Paranaense": {
         "ground": "Arena da Baixada"
@@ -397,7 +408,7 @@
     "via": "Firecrawl"
   },
   "wde": {
-    "at": "2026-12-15T19:53:01.655610+00:00",
+    "at": "2026-12-16T09:14:26.521039+00:00",
     "rows": {
       "1. FC Köln": {
         "captain": "Marvin Schwäbe",
@@ -495,7 +506,7 @@
     "via": "Firecrawl"
   },
   "wes": {
-    "at": "2026-12-15T19:53:05.091299+00:00",
+    "at": "2026-12-16T09:14:30.137101+00:00",
     "rows": {
       "Athletic Club": {
         "captain": "Iñaki Williams",
@@ -608,7 +619,7 @@
     "via": "Firecrawl"
   },
   "wit": {
-    "at": "2026-12-15T19:53:03.300498+00:00",
+    "at": "2026-12-16T09:14:28.355507+00:00",
     "rows": {
       "AC Milan": {
         "appointed": "2026-06-16",
@@ -728,7 +739,7 @@
     "via": "Firecrawl"
   },
   "wpl": {
-    "at": "2026-12-15T19:53:00.142955+00:00",
+    "at": "2026-12-16T09:14:24.830474+00:00",
     "rows": {
       "AFC Bournemouth": {
         "appointed": "2026-06-01",
