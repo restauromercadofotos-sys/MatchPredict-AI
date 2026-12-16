@@ -1,6 +1,6 @@
 {
   "FC_Barcelona": {
-    "at": "2026-12-16T09:14:35.132076+00:00",
+    "at": "2026-12-16T19:30:58.928580+00:00",
     "rows": [
       {
         "date": "2026-11-29",
@@ -48,13 +48,13 @@
     "via": "Firecrawl"
   },
   "fla": {
-    "at": "2026-12-16T09:14:45.990971+00:00",
+    "at": "2026-12-16T19:31:10.524670+00:00",
     "rows": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "detail": "Publicação oficial do clube. Consulte o comunicado.",
         "player": null,
-        "source": "https://www.flamengo.com.br/noticias/futebol/joaquin-papa-e-eduardo-barroca-se-reunirao-no-ninho",
+        "source": "https://www.flamengo.com.br/noticias/futebol/ayrton-lucas-alcanca-quatro-anos-de-flamengo",
         "stale": false,
         "status": "Contexto",
         "team": "Flamengo",
@@ -76,8 +76,18 @@
     "via": "Firecrawl"
   },
   "flu": {
-    "at": "2026-12-16T09:14:52.161396+00:00",
+    "at": "2026-12-16T19:31:16.803135+00:00",
     "rows": [
+      {
+        "date": "2026-12-16",
+        "detail": "Publicação oficial do clube. Consulte o comunicado.",
+        "player": null,
+        "source": "https://www.fluminense.com.br/noticia/fluminense-renova-o-contrato-da-atacante-bruna-pele",
+        "stale": false,
+        "status": "Contexto",
+        "team": "Fluminense",
+        "type": "Elenco"
+      },
       {
         "date": "2026-12-15",
         "detail": "Publicação oficial do clube. Consulte o comunicado.",
@@ -94,8 +104,18 @@
     "via": "Firecrawl"
   },
   "inter": {
-    "at": "2026-12-16T09:14:49.824502+00:00",
+    "at": "2026-12-16T19:31:13.848654+00:00",
     "rows": [
+      {
+        "date": "2026-12-16",
+        "detail": "Publicação oficial do clube. Consulte o comunicado.",
+        "player": null,
+        "source": "https://internacional.com.br/noticias/masculino/abel-braga-sera-o-diretor-tecnico-do-internacional-em-2027",
+        "stale": false,
+        "status": "Contexto",
+        "team": "Internacional",
+        "type": "Notícia do clube"
+      },
       {
         "date": "2026-12-15",
         "detail": "Publicação oficial do clube. Consulte o comunicado.",
@@ -105,16 +125,6 @@
         "status": "Contexto",
         "team": "Internacional",
         "type": "Mudança técnica"
-      },
-      {
-        "date": "2026-12-09",
-        "detail": "Publicação oficial do clube. Consulte o comunicado.",
-        "player": null,
-        "source": "https://internacional.com.br/noticias/masculino/inter-conhece-tabela-basica-do-gauchao-de-2027",
-        "stale": false,
-        "status": "Contexto",
-        "team": "Internacional",
-        "type": "Notícia do clube"
       }
     ],
     "stale": false,
@@ -122,7 +132,7 @@
     "via": "Firecrawl"
   },
   "wbb": {
-    "at": "2026-12-16T09:14:33.965315+00:00",
+    "at": "2026-12-16T19:30:57.416948+00:00",
     "rows": {
       "América Mineiro": {
         "change": {
@@ -265,7 +275,7 @@
     "via": "Firecrawl"
   },
   "wbr": {
-    "at": "2026-12-16T09:14:32.042608+00:00",
+    "at": "2026-12-16T19:30:55.455751+00:00",
     "rows": {
       "Athletico Paranaense": {
         "ground": "Arena da Baixada"
@@ -408,7 +418,7 @@
     "via": "Firecrawl"
   },
   "wde": {
-    "at": "2026-12-16T09:14:26.521039+00:00",
+    "at": "2026-12-16T19:30:49.815232+00:00",
     "rows": {
       "1. FC Köln": {
         "captain": "Marvin Schwäbe",
@@ -506,7 +516,7 @@
     "via": "Firecrawl"
   },
   "wes": {
-    "at": "2026-12-16T09:14:30.137101+00:00",
+    "at": "2026-12-16T19:30:53.362223+00:00",
     "rows": {
       "Athletic Club": {
         "captain": "Iñaki Williams",
@@ -619,7 +629,7 @@
     "via": "Firecrawl"
   },
   "wit": {
-    "at": "2026-12-16T09:14:28.355507+00:00",
+    "at": "2026-12-16T19:30:51.663957+00:00",
     "rows": {
       "AC Milan": {
         "appointed": "2026-06-16",
@@ -739,7 +749,7 @@
     "via": "Firecrawl"
   },
   "wpl": {
-    "at": "2026-12-16T09:14:24.830474+00:00",
+    "at": "2026-12-16T19:30:48.058599+00:00",
     "rows": {
       "AFC Bournemouth": {
         "appointed": "2026-06-01",
