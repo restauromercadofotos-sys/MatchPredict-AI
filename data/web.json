@@ -1,6 +1,6 @@
 {
   "FC_Barcelona": {
-    "at": "2026-12-16T19:30:58.928580+00:00",
+    "at": "2026-12-17T08:33:46.428005+00:00",
     "rows": [
       {
         "date": "2026-11-29",
@@ -48,7 +48,7 @@
     "via": "Firecrawl"
   },
   "fla": {
-    "at": "2026-12-16T19:31:10.524670+00:00",
+    "at": "2026-12-17T08:34:00.894604+00:00",
     "rows": [
       {
         "date": "2026-12-16",
@@ -76,7 +76,7 @@
     "via": "Firecrawl"
   },
   "flu": {
-    "at": "2026-12-16T19:31:16.803135+00:00",
+    "at": "2026-12-17T08:34:06.521339+00:00",
     "rows": [
       {
         "date": "2026-12-16",
@@ -104,13 +104,13 @@
     "via": "Firecrawl"
   },
   "inter": {
-    "at": "2026-12-16T19:31:13.848654+00:00",
+    "at": "2026-12-17T08:34:04.705608+00:00",
     "rows": [
       {
         "date": "2026-12-16",
         "detail": "Publicação oficial do clube. Consulte o comunicado.",
         "player": null,
-        "source": "https://internacional.com.br/noticias/masculino/abel-braga-sera-o-diretor-tecnico-do-internacional-em-2027",
+        "source": "https://internacional.com.br/noticias/masculino/inter-anuncia-julio-rondinelli-como-diretor-executivo-de-futebol",
         "stale": false,
         "status": "Contexto",
         "team": "Internacional",
@@ -132,7 +132,7 @@
     "via": "Firecrawl"
   },
   "wbb": {
-    "at": "2026-12-16T19:30:57.416948+00:00",
+    "at": "2026-12-17T08:33:44.836016+00:00",
     "rows": {
       "América Mineiro": {
         "change": {
@@ -275,7 +275,7 @@
     "via": "Firecrawl"
   },
   "wbr": {
-    "at": "2026-12-16T19:30:55.455751+00:00",
+    "at": "2026-12-17T08:33:42.908212+00:00",
     "rows": {
       "Athletico Paranaense": {
         "ground": "Arena da Baixada"
@@ -418,7 +418,7 @@
     "via": "Firecrawl"
   },
   "wde": {
-    "at": "2026-12-16T19:30:49.815232+00:00",
+    "at": "2026-12-17T08:33:37.614165+00:00",
     "rows": {
       "1. FC Köln": {
         "captain": "Marvin Schwäbe",
@@ -516,7 +516,7 @@
     "via": "Firecrawl"
   },
   "wes": {
-    "at": "2026-12-16T19:30:53.362223+00:00",
+    "at": "2026-12-17T08:33:41.007097+00:00",
     "rows": {
       "Athletic Club": {
         "captain": "Iñaki Williams",
@@ -629,7 +629,7 @@
     "via": "Firecrawl"
   },
   "wit": {
-    "at": "2026-12-16T19:30:51.663957+00:00",
+    "at": "2026-12-17T08:33:39.309110+00:00",
     "rows": {
       "AC Milan": {
         "appointed": "2026-06-16",
@@ -749,7 +749,7 @@
     "via": "Firecrawl"
   },
   "wpl": {
-    "at": "2026-12-16T19:30:48.058599+00:00",
+    "at": "2026-12-17T08:33:36.041176+00:00",
     "rows": {
       "AFC Bournemouth": {
         "appointed": "2026-06-01",
