@@ -1,6 +1,6 @@
 {
   "FC_Barcelona": {
-    "at": "2026-12-18T13:59:22.237263+00:00",
+    "at": "2026-12-18T22:53:05.222411+00:00",
     "rows": [
       {
         "date": "2026-11-29",
@@ -48,27 +48,27 @@
     "via": "Firecrawl"
   },
   "fla": {
-    "at": "2026-12-18T13:59:29.296260+00:00",
+    "at": "2026-12-18T22:53:17.840054+00:00",
     "rows": [
       {
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "detail": "Publicação oficial do clube. Consulte o comunicado.",
         "player": null,
-        "source": "https://www.flamengo.com.br/noticias/futebol/diego-ribas-relembra-trajetoria-no-flamengo-e-momentos-historicos-em-entrevista-ao-mengo-cast",
-        "stale": false,
-        "status": "Contexto",
-        "team": "Flamengo",
-        "type": "Competição"
-      },
-      {
-        "date": "2026-12-17",
-        "detail": "Publicação oficial do clube. Consulte o comunicado.",
-        "player": null,
-        "source": "https://www.flamengo.com.br/noticias/futebol/arrascaeta-celebra-bicampeonato-brasileiro-e-destaca-superacao-ao-longo-da-temporada",
+        "source": "https://www.flamengo.com.br/noticias/futebol/joaquin-papa-e-eduardo-barroca-visitam-ct-e-avancam-no-planejamento-da-temporada-de-2027",
         "stale": false,
         "status": "Contexto",
         "team": "Flamengo",
         "type": "Notícia do clube"
+      },
+      {
+        "date": "2026-12-18",
+        "detail": "Publicação oficial do clube. Consulte o comunicado.",
+        "player": null,
+        "source": "https://www.flamengo.com.br/noticias/futebol/samuel-lino-relembra-gol-do-deca-exalta-forca-do-elenco-e-celebra-grande-momento-no-flamengo",
+        "stale": false,
+        "status": "Contexto",
+        "team": "Flamengo",
+        "type": "Competição"
       },
       {
         "date": "2026-12-11",
@@ -86,27 +86,17 @@
     "via": "Firecrawl"
   },
   "flu": {
-    "at": "2026-12-18T13:59:33.317427+00:00",
+    "at": "2026-12-18T22:53:22.894807+00:00",
     "rows": [
       {
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "detail": "Publicação oficial do clube. Consulte o comunicado.",
         "player": null,
-        "source": "https://www.fluminense.com.br/noticia/fluminense-renova-com-anny-por-mais-duas-temporadas",
+        "source": "https://www.fluminense.com.br/noticia/fluminense-conquista-14-medalhas-no-cbi-de-verao-de-tenis-de-mesa",
         "stale": false,
         "status": "Contexto",
         "team": "Fluminense",
         "type": "Notícia do clube"
-      },
-      {
-        "date": "2026-12-16",
-        "detail": "Publicação oficial do clube. Consulte o comunicado.",
-        "player": null,
-        "source": "https://www.fluminense.com.br/noticia/fluminense-renova-o-contrato-da-atacante-bruna-pele",
-        "stale": false,
-        "status": "Contexto",
-        "team": "Fluminense",
-        "type": "Elenco"
       }
     ],
     "stale": false,
@@ -114,8 +104,18 @@
     "via": "Firecrawl"
   },
   "inter": {
-    "at": "2026-12-18T13:59:31.741401+00:00",
+    "at": "2026-12-18T22:53:20.899947+00:00",
     "rows": [
+      {
+        "date": "2026-12-18",
+        "detail": "Publicação oficial do clube. Consulte o comunicado.",
+        "player": null,
+        "source": "https://internacional.com.br/noticias/masculino/jair-ventura-e-oficialmente-apresentado-como-tecnico-colorado",
+        "stale": false,
+        "status": "Contexto",
+        "team": "Internacional",
+        "type": "Notícia do clube"
+      },
       {
         "date": "2026-12-17",
         "detail": "Publicação oficial do clube. Consulte o comunicado.",
@@ -125,16 +125,6 @@
         "status": "Contexto",
         "team": "Internacional",
         "type": "Treino"
-      },
-      {
-        "date": "2026-12-16",
-        "detail": "Publicação oficial do clube. Consulte o comunicado.",
-        "player": null,
-        "source": "https://internacional.com.br/noticias/masculino/inter-anuncia-julio-rondinelli-como-diretor-executivo-de-futebol",
-        "stale": false,
-        "status": "Contexto",
-        "team": "Internacional",
-        "type": "Notícia do clube"
       },
       {
         "date": "2026-12-15",
@@ -152,7 +142,7 @@
     "via": "Firecrawl"
   },
   "wbb": {
-    "at": "2026-12-18T13:59:20.324725+00:00",
+    "at": "2026-12-18T22:53:04.242747+00:00",
     "rows": {
       "América Mineiro": {
         "change": {
@@ -295,7 +285,7 @@
     "via": "Firecrawl"
   },
   "wbr": {
-    "at": "2026-12-18T13:59:18.375010+00:00",
+    "at": "2026-12-18T22:53:02.627187+00:00",
     "rows": {
       "Athletico Paranaense": {
         "ground": "Arena da Baixada"
@@ -438,7 +428,7 @@
     "via": "Firecrawl"
   },
   "wde": {
-    "at": "2026-12-18T13:59:12.855931+00:00",
+    "at": "2026-12-18T22:52:57.549584+00:00",
     "rows": {
       "1. FC Köln": {
         "captain": "Marvin Schwäbe",
@@ -536,7 +526,7 @@
     "via": "Firecrawl"
   },
   "wes": {
-    "at": "2026-12-18T13:59:16.392411+00:00",
+    "at": "2026-12-18T22:53:00.886385+00:00",
     "rows": {
       "Athletic Club": {
         "captain": "Iñaki Williams",
@@ -649,7 +639,7 @@
     "via": "Firecrawl"
   },
   "wit": {
-    "at": "2026-12-18T13:59:14.611349+00:00",
+    "at": "2026-12-18T22:52:59.122237+00:00",
     "rows": {
       "AC Milan": {
         "appointed": "2026-06-16",
@@ -769,7 +759,7 @@
     "via": "Firecrawl"
   },
   "wpl": {
-    "at": "2026-12-18T13:59:10.842201+00:00",
+    "at": "2026-12-18T22:52:56.025765+00:00",
     "rows": {
       "AFC Bournemouth": {
         "appointed": "2026-06-01",
