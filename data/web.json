@@ -1,6 +1,6 @@
 {
   "FC_Barcelona": {
-    "at": "2026-12-18T00:44:42.821706+00:00",
+    "at": "2026-12-18T13:59:22.237263+00:00",
     "rows": [
       {
         "date": "2026-11-29",
@@ -48,7 +48,7 @@
     "via": "Firecrawl"
   },
   "fla": {
-    "at": "2026-12-18T00:44:52.783796+00:00",
+    "at": "2026-12-18T13:59:29.296260+00:00",
     "rows": [
       {
         "date": "2026-12-17",
@@ -86,7 +86,7 @@
     "via": "Firecrawl"
   },
   "flu": {
-    "at": "2026-12-18T00:44:58.446088+00:00",
+    "at": "2026-12-18T13:59:33.317427+00:00",
     "rows": [
       {
         "date": "2026-12-17",
@@ -114,7 +114,7 @@
     "via": "Firecrawl"
   },
   "inter": {
-    "at": "2026-12-18T00:44:55.351278+00:00",
+    "at": "2026-12-18T13:59:31.741401+00:00",
     "rows": [
       {
         "date": "2026-12-17",
@@ -152,7 +152,7 @@
     "via": "Firecrawl"
   },
   "wbb": {
-    "at": "2026-12-18T00:44:41.382300+00:00",
+    "at": "2026-12-18T13:59:20.324725+00:00",
     "rows": {
       "América Mineiro": {
         "change": {
@@ -295,7 +295,7 @@
     "via": "Firecrawl"
   },
   "wbr": {
-    "at": "2026-12-18T00:44:39.635029+00:00",
+    "at": "2026-12-18T13:59:18.375010+00:00",
     "rows": {
       "Athletico Paranaense": {
         "ground": "Arena da Baixada"
@@ -438,7 +438,7 @@
     "via": "Firecrawl"
   },
   "wde": {
-    "at": "2026-12-18T00:44:34.414058+00:00",
+    "at": "2026-12-18T13:59:12.855931+00:00",
     "rows": {
       "1. FC Köln": {
         "captain": "Marvin Schwäbe",
@@ -456,7 +456,7 @@
         "ground": "MEWA Arena"
       },
       "Bayer 04 Leverkusen": {
-        "captain": "Robert Andrich",
+        "captain": "Edmond Tapsoba",
         "coach": "Carles Martínez Novell",
         "ground": "BayArena"
       },
@@ -536,7 +536,7 @@
     "via": "Firecrawl"
   },
   "wes": {
-    "at": "2026-12-18T00:44:37.738067+00:00",
+    "at": "2026-12-18T13:59:16.392411+00:00",
     "rows": {
       "Athletic Club": {
         "captain": "Iñaki Williams",
@@ -576,13 +576,13 @@
         "ground": "Estadio Coliseum"
       },
       "Levante UD": {
-        "captain": "Pablo Martínez",
+        "captain": "Roger Brugué",
         "coach": "Luís Castro",
         "ground": "Estadi Ciutat de València"
       },
       "Málaga CF": {
         "appointed": "2026-12-15",
-        "captain": "Ramón Enríquez",
+        "captain": "Alfonso Herrero",
         "coach": "Paco López",
         "ground": "Estadio La Rosaleda"
       },
@@ -649,7 +649,7 @@
     "via": "Firecrawl"
   },
   "wit": {
-    "at": "2026-12-18T00:44:36.098396+00:00",
+    "at": "2026-12-18T13:59:14.611349+00:00",
     "rows": {
       "AC Milan": {
         "appointed": "2026-06-16",
@@ -769,7 +769,7 @@
     "via": "Firecrawl"
   },
   "wpl": {
-    "at": "2026-12-18T00:44:32.821415+00:00",
+    "at": "2026-12-18T13:59:10.842201+00:00",
     "rows": {
       "AFC Bournemouth": {
         "appointed": "2026-06-01",
