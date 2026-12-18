@@ -1,6 +1,6 @@
 {
   "FC_Barcelona": {
-    "at": "2026-12-17T15:52:33.728031+00:00",
+    "at": "2026-12-18T00:44:42.821706+00:00",
     "rows": [
       {
         "date": "2026-11-29",
@@ -48,7 +48,7 @@
     "via": "Firecrawl"
   },
   "fla": {
-    "at": "2026-12-17T15:52:36.663334+00:00",
+    "at": "2026-12-18T00:44:52.783796+00:00",
     "rows": [
       {
         "date": "2026-12-17",
@@ -86,7 +86,7 @@
     "via": "Firecrawl"
   },
   "flu": {
-    "at": "2026-12-17T15:52:40.714688+00:00",
+    "at": "2026-12-18T00:44:58.446088+00:00",
     "rows": [
       {
         "date": "2026-12-17",
@@ -114,8 +114,18 @@
     "via": "Firecrawl"
   },
   "inter": {
-    "at": "2026-12-17T15:52:38.684288+00:00",
+    "at": "2026-12-18T00:44:55.351278+00:00",
     "rows": [
+      {
+        "date": "2026-12-17",
+        "detail": "Publicação oficial do clube. Consulte o comunicado.",
+        "player": null,
+        "source": "https://internacional.com.br/noticias/masculino/elenco-profissional-inicia-preparacao-para-a-temporada-de-2027",
+        "stale": false,
+        "status": "Contexto",
+        "team": "Internacional",
+        "type": "Treino"
+      },
       {
         "date": "2026-12-16",
         "detail": "Publicação oficial do clube. Consulte o comunicado.",
@@ -142,7 +152,7 @@
     "via": "Firecrawl"
   },
   "wbb": {
-    "at": "2026-12-17T15:52:32.395581+00:00",
+    "at": "2026-12-18T00:44:41.382300+00:00",
     "rows": {
       "América Mineiro": {
         "change": {
@@ -285,7 +295,7 @@
     "via": "Firecrawl"
   },
   "wbr": {
-    "at": "2026-12-17T15:52:30.679063+00:00",
+    "at": "2026-12-18T00:44:39.635029+00:00",
     "rows": {
       "Athletico Paranaense": {
         "ground": "Arena da Baixada"
@@ -428,7 +438,7 @@
     "via": "Firecrawl"
   },
   "wde": {
-    "at": "2026-12-17T15:52:25.055134+00:00",
+    "at": "2026-12-18T00:44:34.414058+00:00",
     "rows": {
       "1. FC Köln": {
         "captain": "Marvin Schwäbe",
@@ -526,7 +536,7 @@
     "via": "Firecrawl"
   },
   "wes": {
-    "at": "2026-12-17T15:52:28.651412+00:00",
+    "at": "2026-12-18T00:44:37.738067+00:00",
     "rows": {
       "Athletic Club": {
         "captain": "Iñaki Williams",
@@ -639,7 +649,7 @@
     "via": "Firecrawl"
   },
   "wit": {
-    "at": "2026-12-17T15:52:26.858255+00:00",
+    "at": "2026-12-18T00:44:36.098396+00:00",
     "rows": {
       "AC Milan": {
         "appointed": "2026-06-16",
@@ -759,7 +769,7 @@
     "via": "Firecrawl"
   },
   "wpl": {
-    "at": "2026-12-17T15:52:23.345454+00:00",
+    "at": "2026-12-18T00:44:32.821415+00:00",
     "rows": {
       "AFC Bournemouth": {
         "appointed": "2026-06-01",
