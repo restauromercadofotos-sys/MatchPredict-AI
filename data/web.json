@@ -1,6 +1,6 @@
 {
   "FC_Barcelona": {
-    "at": "2026-12-18T22:53:05.222411+00:00",
+    "at": "2026-12-19T08:01:19.682554+00:00",
     "rows": [
       {
         "date": "2026-11-29",
@@ -48,7 +48,7 @@
     "via": "Firecrawl"
   },
   "fla": {
-    "at": "2026-12-18T22:53:17.840054+00:00",
+    "at": "2026-12-19T08:01:33.703805+00:00",
     "rows": [
       {
         "date": "2026-12-18",
@@ -69,16 +69,6 @@
         "status": "Contexto",
         "team": "Flamengo",
         "type": "Competição"
-      },
-      {
-        "date": "2026-12-11",
-        "detail": "Publicação oficial do clube. Consulte o comunicado.",
-        "player": null,
-        "source": "https://www.flamengo.com.br/noticias/futebol/joaquin-papa-e-o-novo-tecnico-do-flamengo",
-        "stale": false,
-        "status": "Contexto",
-        "team": "Flamengo",
-        "type": "Mudança técnica"
       }
     ],
     "stale": false,
@@ -86,13 +76,13 @@
     "via": "Firecrawl"
   },
   "flu": {
-    "at": "2026-12-18T22:53:22.894807+00:00",
+    "at": "2026-12-19T08:01:41.828869+00:00",
     "rows": [
       {
-        "date": "2026-12-18",
+        "date": "2026-12-19",
         "detail": "Publicação oficial do clube. Consulte o comunicado.",
         "player": null,
-        "source": "https://www.fluminense.com.br/noticia/fluminense-conquista-14-medalhas-no-cbi-de-verao-de-tenis-de-mesa",
+        "source": "https://www.fluminense.com.br/noticia/fluminense-vence-o-apan-blumenau-no-tie-break-e-segue-invicto-na-superliga-b-masculina",
         "stale": false,
         "status": "Contexto",
         "team": "Fluminense",
@@ -104,7 +94,7 @@
     "via": "Firecrawl"
   },
   "inter": {
-    "at": "2026-12-18T22:53:20.899947+00:00",
+    "at": "2026-12-19T08:01:38.557679+00:00",
     "rows": [
       {
         "date": "2026-12-18",
@@ -142,7 +132,7 @@
     "via": "Firecrawl"
   },
   "wbb": {
-    "at": "2026-12-18T22:53:04.242747+00:00",
+    "at": "2026-12-19T08:01:17.983310+00:00",
     "rows": {
       "América Mineiro": {
         "change": {
@@ -285,7 +275,7 @@
     "via": "Firecrawl"
   },
   "wbr": {
-    "at": "2026-12-18T22:53:02.627187+00:00",
+    "at": "2026-12-19T08:01:16.003821+00:00",
     "rows": {
       "Athletico Paranaense": {
         "ground": "Arena da Baixada"
@@ -428,7 +418,7 @@
     "via": "Firecrawl"
   },
   "wde": {
-    "at": "2026-12-18T22:52:57.549584+00:00",
+    "at": "2026-12-19T08:01:10.269626+00:00",
     "rows": {
       "1. FC Köln": {
         "captain": "Marvin Schwäbe",
@@ -526,7 +516,7 @@
     "via": "Firecrawl"
   },
   "wes": {
-    "at": "2026-12-18T22:53:00.886385+00:00",
+    "at": "2026-12-19T08:01:13.931821+00:00",
     "rows": {
       "Athletic Club": {
         "captain": "Iñaki Williams",
@@ -639,7 +629,7 @@
     "via": "Firecrawl"
   },
   "wit": {
-    "at": "2026-12-18T22:52:59.122237+00:00",
+    "at": "2026-12-19T08:01:12.151805+00:00",
     "rows": {
       "AC Milan": {
         "appointed": "2026-06-16",
@@ -759,7 +749,7 @@
     "via": "Firecrawl"
   },
   "wpl": {
-    "at": "2026-12-18T22:52:56.025765+00:00",
+    "at": "2026-12-19T08:01:08.493729+00:00",
     "rows": {
       "AFC Bournemouth": {
         "appointed": "2026-06-01",
