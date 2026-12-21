@@ -1,6 +1,6 @@
 {
   "FC_Barcelona": {
-    "at": "2026-12-21T09:04:27.451507+00:00",
+    "at": "2026-12-21T19:09:41.746074+00:00",
     "rows": [
       {
         "date": "2026-11-29",
@@ -38,7 +38,7 @@
     "via": "Firecrawl"
   },
   "fla": {
-    "at": "2026-12-21T09:04:29.965230+00:00",
+    "at": "2026-12-21T19:09:57.722459+00:00",
     "rows": [
       {
         "date": "2026-12-18",
@@ -66,8 +66,18 @@
     "via": "Firecrawl"
   },
   "flu": {
-    "at": "2026-12-21T09:04:34.162378+00:00",
+    "at": "2026-12-21T19:10:05.293844+00:00",
     "rows": [
+      {
+        "date": "2026-12-21",
+        "detail": "Publicação oficial do clube. Consulte o comunicado.",
+        "player": null,
+        "source": "https://www.fluminense.com.br/noticia/fluminense-e-campeao-estadual-de-tiro-esportivo-pelo-28-ano-consecutivo",
+        "stale": false,
+        "status": "Contexto",
+        "team": "Fluminense",
+        "type": "Notícia do clube"
+      },
       {
         "date": "2026-12-19",
         "detail": "Publicação oficial do clube. Consulte o comunicado.",
@@ -77,16 +87,6 @@
         "status": "Contexto",
         "team": "Fluminense",
         "type": "Competição"
-      },
-      {
-        "date": "2026-12-19",
-        "detail": "Publicação oficial do clube. Consulte o comunicado.",
-        "player": null,
-        "source": "https://www.fluminense.com.br/noticia/fluminense-vence-o-apan-blumenau-no-tie-break-e-segue-invicto-na-superliga-b-masculina",
-        "stale": false,
-        "status": "Contexto",
-        "team": "Fluminense",
-        "type": "Notícia do clube"
       }
     ],
     "stale": false,
@@ -94,8 +94,18 @@
     "via": "Firecrawl"
   },
   "inter": {
-    "at": "2026-12-21T09:04:31.867653+00:00",
+    "at": "2026-12-21T19:10:01.675121+00:00",
     "rows": [
+      {
+        "date": "2026-12-21",
+        "detail": "Publicação oficial do clube. Consulte o comunicado.",
+        "player": null,
+        "source": "https://internacional.com.br/noticias/masculino/inter-realiza-atividade-de-alta-intensidade-no-parque-gigante",
+        "stale": false,
+        "status": "Contexto",
+        "team": "Internacional",
+        "type": "Notícia do clube"
+      },
       {
         "date": "2026-12-20",
         "detail": "Publicação oficial do clube. Consulte o comunicado.",
@@ -105,16 +115,6 @@
         "status": "Contexto",
         "team": "Internacional",
         "type": "Treino"
-      },
-      {
-        "date": "2026-12-18",
-        "detail": "Publicação oficial do clube. Consulte o comunicado.",
-        "player": null,
-        "source": "https://internacional.com.br/noticias/masculino/jair-ventura-e-oficialmente-apresentado-como-tecnico-colorado",
-        "stale": false,
-        "status": "Contexto",
-        "team": "Internacional",
-        "type": "Notícia do clube"
       }
     ],
     "stale": false,
@@ -122,7 +122,7 @@
     "via": "Firecrawl"
   },
   "wbb": {
-    "at": "2026-12-21T09:04:26.359790+00:00",
+    "at": "2026-12-21T19:09:40.346207+00:00",
     "rows": {
       "América Mineiro": {
         "change": {
@@ -265,7 +265,7 @@
     "via": "Firecrawl"
   },
   "wbr": {
-    "at": "2026-12-21T09:04:24.598866+00:00",
+    "at": "2026-12-21T19:09:38.167847+00:00",
     "rows": {
       "Athletico Paranaense": {
         "ground": "Arena da Baixada"
@@ -408,7 +408,7 @@
     "via": "Firecrawl"
   },
   "wde": {
-    "at": "2026-12-21T09:04:18.890479+00:00",
+    "at": "2026-12-21T19:09:32.099308+00:00",
     "rows": {
       "1. FC Köln": {
         "captain": "Marvin Schwäbe",
@@ -506,7 +506,7 @@
     "via": "Firecrawl"
   },
   "wes": {
-    "at": "2026-12-21T09:04:22.746245+00:00",
+    "at": "2026-12-21T19:09:36.026945+00:00",
     "rows": {
       "Athletic Club": {
         "captain": "Iñaki Williams",
@@ -619,7 +619,7 @@
     "via": "Firecrawl"
   },
   "wit": {
-    "at": "2026-12-21T09:04:20.631144+00:00",
+    "at": "2026-12-21T19:09:33.913424+00:00",
     "rows": {
       "AC Milan": {
         "appointed": "2026-06-16",
@@ -738,7 +738,7 @@
     "via": "Firecrawl"
   },
   "wpl": {
-    "at": "2026-12-21T09:04:17.286980+00:00",
+    "at": "2026-12-21T19:09:30.050292+00:00",
     "rows": {
       "AFC Bournemouth": {
         "appointed": "2026-06-01",
