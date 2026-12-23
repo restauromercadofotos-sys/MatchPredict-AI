@@ -1,6 +1,6 @@
 {
   "FC_Barcelona": {
-    "at": "2026-12-23T10:19:37.676270+00:00",
+    "at": "2026-12-23T17:26:26.817796+00:00",
     "rows": [
       {
         "date": "2026-11-29",
@@ -38,7 +38,7 @@
     "via": "Firecrawl"
   },
   "fla": {
-    "at": "2026-12-23T10:19:48.874356+00:00",
+    "at": "2026-12-23T17:26:41.357812+00:00",
     "rows": [
       {
         "date": "2026-12-22",
@@ -66,31 +66,20 @@
     "via": "Firecrawl"
   },
   "flu": {
-    "at": "2026-12-23T10:19:56.224682+00:00",
-    "rows": [
-      {
-        "date": "2026-12-21",
-        "detail": "Publicação oficial do clube. Consulte o comunicado.",
-        "player": null,
-        "source": "https://www.fluminense.com.br/noticia/socios-vao-escolher-idolos-que-terao-suas-fotos-na-entrada-do-museu-fluminense-fc",
-        "stale": false,
-        "status": "Contexto",
-        "team": "Fluminense",
-        "type": "Notícia do clube"
-      }
-    ],
+    "at": "2026-12-23T17:26:49.446737+00:00",
+    "rows": [],
     "stale": false,
     "url": "https://www.fluminense.com.br/noticias",
     "via": "Firecrawl"
   },
   "inter": {
-    "at": "2026-12-23T10:19:53.222625+00:00",
+    "at": "2026-12-23T17:26:46.483407+00:00",
     "rows": [
       {
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "detail": "Publicação oficial do clube. Consulte o comunicado.",
         "player": null,
-        "source": "https://internacional.com.br/noticias/masculino/inter-trabalha-organizacao-ofensiva-em-mais-uma-atividade-da-pre-temporada",
+        "source": "https://internacional.com.br/noticias/masculino/daniel-pavan-e-o-novo-preparador-de-goleiros-do-inter",
         "stale": false,
         "status": "Contexto",
         "team": "Internacional",
@@ -112,7 +101,7 @@
     "via": "Firecrawl"
   },
   "wbb": {
-    "at": "2026-12-23T10:19:36.062173+00:00",
+    "at": "2026-12-23T17:26:25.578856+00:00",
     "rows": {
       "América Mineiro": {
         "change": {
@@ -255,7 +244,7 @@
     "via": "Firecrawl"
   },
   "wbr": {
-    "at": "2026-12-23T10:19:34.207121+00:00",
+    "at": "2026-12-23T17:26:23.856087+00:00",
     "rows": {
       "Athletico Paranaense": {
         "ground": "Arena da Baixada"
@@ -398,7 +387,7 @@
     "via": "Firecrawl"
   },
   "wde": {
-    "at": "2026-12-23T10:19:29.010670+00:00",
+    "at": "2026-12-23T17:26:18.292890+00:00",
     "rows": {
       "1. FC Köln": {
         "captain": "Marvin Schwäbe",
@@ -496,7 +485,7 @@
     "via": "Firecrawl"
   },
   "wes": {
-    "at": "2026-12-23T10:19:32.349602+00:00",
+    "at": "2026-12-23T17:26:21.949091+00:00",
     "rows": {
       "Athletic Club": {
         "captain": "Iñaki Williams",
@@ -609,7 +598,7 @@
     "via": "Firecrawl"
   },
   "wit": {
-    "at": "2026-12-23T10:19:30.589305+00:00",
+    "at": "2026-12-23T17:26:20.277106+00:00",
     "rows": {
       "AC Milan": {
         "appointed": "2026-06-16",
@@ -728,7 +717,7 @@
     "via": "Firecrawl"
   },
   "wpl": {
-    "at": "2026-12-23T10:19:27.443553+00:00",
+    "at": "2026-12-23T17:26:16.644092+00:00",
     "rows": {
       "AFC Bournemouth": {
         "appointed": "2026-06-01",
