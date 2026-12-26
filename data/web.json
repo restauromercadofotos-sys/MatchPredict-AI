@@ -1,6 +1,6 @@
 {
   "FC_Barcelona": {
-    "at": "2026-12-26T00:11:25.792458+00:00",
+    "at": "2026-12-26T13:21:46.281903+00:00",
     "rows": [
       {
         "date": "2026-11-29",
@@ -38,7 +38,7 @@
     "via": "Firecrawl"
   },
   "fla": {
-    "at": "2026-12-26T00:11:47.728055+00:00",
+    "at": "2026-12-26T13:21:49.132540+00:00",
     "rows": [
       {
         "date": "2026-12-24",
@@ -76,7 +76,7 @@
     "via": "Firecrawl"
   },
   "flu": {
-    "at": "2026-12-26T00:11:55.631774+00:00",
+    "at": "2026-12-26T13:21:53.202214+00:00",
     "rows": [
       {
         "date": "2026-12-23",
@@ -94,7 +94,7 @@
     "via": "Firecrawl"
   },
   "inter": {
-    "at": "2026-12-26T00:11:51.829655+00:00",
+    "at": "2026-12-26T13:21:51.117021+00:00",
     "rows": [
       {
         "date": "2026-12-23",
@@ -122,7 +122,7 @@
     "via": "Firecrawl"
   },
   "wbb": {
-    "at": "2026-12-26T00:11:24.660620+00:00",
+    "at": "2026-12-26T13:21:45.222335+00:00",
     "rows": {
       "América Mineiro": {
         "change": {
@@ -265,7 +265,7 @@
     "via": "Firecrawl"
   },
   "wbr": {
-    "at": "2026-12-26T00:11:23.021484+00:00",
+    "at": "2026-12-26T13:21:43.510400+00:00",
     "rows": {
       "Athletico Paranaense": {
         "ground": "Arena da Baixada"
@@ -408,7 +408,7 @@
     "via": "Firecrawl"
   },
   "wde": {
-    "at": "2026-12-26T00:11:17.355812+00:00",
+    "at": "2026-12-26T13:21:37.770032+00:00",
     "rows": {
       "1. FC Köln": {
         "captain": "Marvin Schwäbe",
@@ -506,9 +506,10 @@
     "via": "Firecrawl"
   },
   "wes": {
-    "at": "2026-12-26T00:11:21.225903+00:00",
+    "at": "2026-12-26T13:21:41.686396+00:00",
     "rows": {
       "Athletic Club": {
+        "appointed": "2026-07-01",
         "captain": "Iñaki Williams",
         "coach": "Edin Terzić",
         "ground": "Estadio San Mamés"
@@ -573,6 +574,7 @@
         "ground": "Estadi Cornellà-El Prat"
       },
       "Rayo Vallecano de Madrid": {
+        "appointed": "2026-06-18",
         "captain": "Óscar Valentín",
         "coach": "Beñat San José",
         "ground": "Estadio Ontime Butarque Campo de Fútbol de Vallecas"
@@ -583,6 +585,7 @@
         "ground": "Estadio La Cartuja de Sevilla"
       },
       "Real Madrid CF": {
+        "appointed": "2026-06-13",
         "captain": "Federico Valverde",
         "coach": "José Mourinho",
         "ground": "Bernabéu"
@@ -609,6 +612,7 @@
         "ground": "Camp de Mestalla"
       },
       "Villarreal CF": {
+        "appointed": "2026-06-01",
         "captain": "Gerard Moreno",
         "coach": "Iñigo Pérez",
         "ground": "Estadio de la Cerámica"
@@ -619,7 +623,7 @@
     "via": "Firecrawl"
   },
   "wit": {
-    "at": "2026-12-26T00:11:19.150220+00:00",
+    "at": "2026-12-26T13:21:39.613099+00:00",
     "rows": {
       "AC Milan": {
         "appointed": "2026-06-16",
@@ -738,7 +742,7 @@
     "via": "Firecrawl"
   },
   "wpl": {
-    "at": "2026-12-26T00:11:15.503161+00:00",
+    "at": "2026-12-26T13:21:36.021030+00:00",
     "rows": {
       "AFC Bournemouth": {
         "appointed": "2026-06-01",
