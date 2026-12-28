@@ -1,6 +1,6 @@
 {
   "FC_Barcelona": {
-    "at": "2026-12-28T01:18:14.187031+00:00",
+    "at": "2026-12-28T08:17:34.697671+00:00",
     "rows": [
       {
         "date": "2026-11-29",
@@ -38,7 +38,7 @@
     "via": "Firecrawl"
   },
   "fla": {
-    "at": "2026-12-28T01:18:32.135144+00:00",
+    "at": "2026-12-28T08:17:44.973776+00:00",
     "rows": [
       {
         "date": "2026-12-27",
@@ -76,7 +76,7 @@
     "via": "Firecrawl"
   },
   "flu": {
-    "at": "2026-12-28T01:18:39.064943+00:00",
+    "at": "2026-12-28T08:17:52.024199+00:00",
     "rows": [
       {
         "date": "2026-12-23",
@@ -94,7 +94,7 @@
     "via": "Firecrawl"
   },
   "inter": {
-    "at": "2026-12-28T01:18:36.396829+00:00",
+    "at": "2026-12-28T08:17:48.219678+00:00",
     "rows": [
       {
         "date": "2026-12-23",
@@ -105,16 +105,6 @@
         "status": "Contexto",
         "team": "Internacional",
         "type": "Notícia do clube"
-      },
-      {
-        "date": "2026-12-20",
-        "detail": "Publicação oficial do clube. Consulte o comunicado.",
-        "player": null,
-        "source": "https://internacional.com.br/noticias/masculino/inter-realiza-primeiro-treino-com-bola-sob-o-comando-de-jair-ventura",
-        "stale": false,
-        "status": "Contexto",
-        "team": "Internacional",
-        "type": "Treino"
       }
     ],
     "stale": false,
@@ -122,7 +112,7 @@
     "via": "Firecrawl"
   },
   "wbb": {
-    "at": "2026-12-28T01:18:12.827008+00:00",
+    "at": "2026-12-28T08:17:32.962127+00:00",
     "rows": {
       "América Mineiro": {
         "change": {
@@ -265,7 +255,7 @@
     "via": "Firecrawl"
   },
   "wbr": {
-    "at": "2026-12-28T01:18:11.010457+00:00",
+    "at": "2026-12-28T08:17:30.941538+00:00",
     "rows": {
       "Athletico Paranaense": {
         "ground": "Arena da Baixada"
@@ -408,7 +398,7 @@
     "via": "Firecrawl"
   },
   "wde": {
-    "at": "2026-12-28T01:18:04.771419+00:00",
+    "at": "2026-12-28T08:17:24.557322+00:00",
     "rows": {
       "1. FC Köln": {
         "captain": "Marvin Schwäbe",
@@ -506,7 +496,7 @@
     "via": "Firecrawl"
   },
   "wes": {
-    "at": "2026-12-28T01:18:08.900618+00:00",
+    "at": "2026-12-28T08:17:28.602962+00:00",
     "rows": {
       "Athletic Club": {
         "appointed": "2026-07-01",
@@ -623,7 +613,7 @@
     "via": "Firecrawl"
   },
   "wit": {
-    "at": "2026-12-28T01:18:06.735884+00:00",
+    "at": "2026-12-28T08:17:26.538262+00:00",
     "rows": {
       "AC Milan": {
         "appointed": "2026-06-16",
@@ -744,7 +734,7 @@
     "via": "Firecrawl"
   },
   "wpl": {
-    "at": "2026-12-28T01:18:02.903424+00:00",
+    "at": "2026-12-28T08:17:22.388840+00:00",
     "rows": {
       "AFC Bournemouth": {
         "appointed": "2026-06-01",
