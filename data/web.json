@@ -1,6 +1,6 @@
 {
   "FC_Barcelona": {
-    "at": "2026-12-29T11:15:01.975062+00:00",
+    "at": "2026-12-29T18:55:36.505939+00:00",
     "rows": [
       {
         "date": "2026-11-29",
@@ -38,7 +38,7 @@
     "via": "Firecrawl"
   },
   "fla": {
-    "at": "2026-12-29T11:15:08.118965+00:00",
+    "at": "2026-12-29T18:55:47.192074+00:00",
     "rows": [
       {
         "date": "2026-12-28",
@@ -49,16 +49,6 @@
         "status": "Contexto",
         "team": "Flamengo",
         "type": "Notícia do clube"
-      },
-      {
-        "date": "2026-12-28",
-        "detail": "Publicação oficial do clube. Consulte o comunicado.",
-        "player": null,
-        "source": "https://www.flamengo.com.br/noticias/futebol/no-mengo-cast-nelio-relembra-trajetoria-vitoriosa-e-declara-amor-ao-flamengo-e-a-minha-primeira-casa",
-        "stale": false,
-        "status": "Contexto",
-        "team": "Flamengo",
-        "type": "Competição"
       },
       {
         "date": "2026-12-27",
@@ -86,7 +76,7 @@
     "via": "Firecrawl"
   },
   "flu": {
-    "at": "2026-12-29T11:15:14.178922+00:00",
+    "at": "2026-12-29T18:55:51.319692+00:00",
     "rows": [
       {
         "date": "2026-12-28",
@@ -104,13 +94,13 @@
     "via": "Firecrawl"
   },
   "inter": {
-    "at": "2026-12-29T11:15:11.599828+00:00",
+    "at": "2026-12-29T18:55:49.675147+00:00",
     "rows": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "detail": "Publicação oficial do clube. Consulte o comunicado.",
         "player": null,
-        "source": "https://internacional.com.br/noticias/masculino/alexandre-chaves-barcellos-concede-entrevista-coletiva-no-beira-rio",
+        "source": "https://internacional.com.br/noticias/masculino/manha-de-trabalhos-tecnico-taticos-no-ct-parque-gigante",
         "stale": false,
         "status": "Contexto",
         "team": "Internacional",
@@ -132,7 +122,7 @@
     "via": "Firecrawl"
   },
   "wbb": {
-    "at": "2026-12-29T11:15:00.840787+00:00",
+    "at": "2026-12-29T18:55:35.155249+00:00",
     "rows": {
       "América Mineiro": {
         "change": {
@@ -275,7 +265,7 @@
     "via": "Firecrawl"
   },
   "wbr": {
-    "at": "2026-12-29T11:14:59.158422+00:00",
+    "at": "2026-12-29T18:55:33.424125+00:00",
     "rows": {
       "Athletico Paranaense": {
         "ground": "Arena da Baixada"
@@ -418,7 +408,7 @@
     "via": "Firecrawl"
   },
   "wde": {
-    "at": "2026-12-29T11:14:53.862901+00:00",
+    "at": "2026-12-29T18:55:27.798902+00:00",
     "rows": {
       "1. FC Köln": {
         "captain": "Marvin Schwäbe",
@@ -516,7 +506,7 @@
     "via": "Firecrawl"
   },
   "wes": {
-    "at": "2026-12-29T11:14:57.395600+00:00",
+    "at": "2026-12-29T18:55:31.477904+00:00",
     "rows": {
       "Athletic Club": {
         "appointed": "2026-07-01",
@@ -633,7 +623,7 @@
     "via": "Firecrawl"
   },
   "wit": {
-    "at": "2026-12-29T11:14:55.656373+00:00",
+    "at": "2026-12-29T18:55:29.741333+00:00",
     "rows": {
       "AC Milan": {
         "appointed": "2026-06-16",
@@ -754,7 +744,7 @@
     "via": "Firecrawl"
   },
   "wpl": {
-    "at": "2026-12-29T11:14:52.165087+00:00",
+    "at": "2026-12-29T18:55:26.186544+00:00",
     "rows": {
       "AFC Bournemouth": {
         "appointed": "2026-06-01",

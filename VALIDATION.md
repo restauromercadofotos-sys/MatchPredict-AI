@@ -1,6 +1,6 @@
 # Validação retrospectiva · v1.0
 
-Coleta mais recente em UTC — 2026-12-29T11:16:17.696419+00:00
+Coleta mais recente em UTC — 2026-12-29T18:56:33.790929+00:00
 
 Treino inicial em 2024/25 na Europa e 2025 no Brasil. Avaliação mensal expansiva desde julho de 2025 na Europa e janeiro de 2026 no Brasil. Cada modelo usa os mesmos jogos. As médias gerais ponderam cada partida igualmente.
 
@@ -62,7 +62,7 @@ Cada partida contribui com três previsões binárias, agrupadas por décimo.
 ## Cobertura
 
 - Premier League — 930 placares até 2026-12-27. 0 jogos sem hora no arquivo e 0 sem placar há mais de dois dias em todas as temporadas.
-- La Liga — 932 placares até 2026-12-21. 188 jogos sem hora no arquivo e 0 sem placar há mais de dois dias em todas as temporadas.
+- La Liga — 932 placares até 2026-12-21. 178 jogos sem hora no arquivo e 0 sem placar há mais de dois dias em todas as temporadas.
 - Bundesliga — 738 placares até 2026-12-20. 0 jogos sem hora no arquivo e 0 sem placar há mais de dois dias em todas as temporadas.
 - Serie A — 920 placares até 2026-12-20. 190 jogos sem hora no arquivo e 0 sem placar há mais de dois dias em todas as temporadas.
 - Brasileirão Série A — 760 placares até 2026-12-02. 0 jogos sem hora no arquivo e 0 sem placar há mais de dois dias em todas as temporadas.
@@ -94,6 +94,6 @@ Amostra comum após aquecimento. Nenhum candidato altera as probabilidades de pr
 
 ## Previsões prospectivas
 
-- 24h · 18 partidas registradas e 15 conferidas.
-- 1h · 13 partidas registradas e 13 conferidas.
-- early · 138 partidas registradas e 49 conferidas.
+- 24h · 25 partidas registradas e 15 conferidas.
+- 1h · 14 partidas registradas e 13 conferidas.
+- early · 139 partidas registradas e 49 conferidas.
