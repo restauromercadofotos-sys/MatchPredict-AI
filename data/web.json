@@ -1,6 +1,6 @@
 {
   "FC_Barcelona": {
-    "at": "2026-12-28T19:11:46.297265+00:00",
+    "at": "2026-12-29T02:30:34.869396+00:00",
     "rows": [
       {
         "date": "2026-11-29",
@@ -38,7 +38,7 @@
     "via": "Firecrawl"
   },
   "fla": {
-    "at": "2026-12-28T19:12:02.105538+00:00",
+    "at": "2026-12-29T02:30:36.838576+00:00",
     "rows": [
       {
         "date": "2026-12-28",
@@ -86,13 +86,13 @@
     "via": "Firecrawl"
   },
   "flu": {
-    "at": "2026-12-28T19:12:07.936336+00:00",
+    "at": "2026-12-29T02:30:40.571777+00:00",
     "rows": [
       {
-        "date": "2026-12-23",
+        "date": "2026-12-28",
         "detail": "Publicação oficial do clube. Consulte o comunicado.",
         "player": null,
-        "source": "https://www.fluminense.com.br/noticia/fluminense-estreia-no-carioca-dia-13-de-janeiro-confira-a-tabela-detalhada",
+        "source": "https://www.fluminense.com.br/noticia/gazin-assina-parceria-de-dois-anos-e-volta-a-patrocinar-o-fluminense",
         "stale": false,
         "status": "Contexto",
         "team": "Fluminense",
@@ -104,8 +104,18 @@
     "via": "Firecrawl"
   },
   "inter": {
-    "at": "2026-12-28T19:12:05.660964+00:00",
+    "at": "2026-12-29T02:30:38.860953+00:00",
     "rows": [
+      {
+        "date": "2026-12-28",
+        "detail": "Publicação oficial do clube. Consulte o comunicado.",
+        "player": null,
+        "source": "https://internacional.com.br/noticias/masculino/alexandre-chaves-barcellos-concede-entrevista-coletiva-no-beira-rio",
+        "stale": false,
+        "status": "Contexto",
+        "team": "Internacional",
+        "type": "Notícia do clube"
+      },
       {
         "date": "2026-12-28",
         "detail": "Publicação oficial do clube. Consulte o comunicado.",
@@ -115,16 +125,6 @@
         "status": "Contexto",
         "team": "Internacional",
         "type": "Treino"
-      },
-      {
-        "date": "2026-12-23",
-        "detail": "Publicação oficial do clube. Consulte o comunicado.",
-        "player": null,
-        "source": "https://internacional.com.br/noticias/masculino/inter-encerra-primeira-etapa-de-trabalhos-da-pre-temporada-com-atividade-coletiva",
-        "stale": false,
-        "status": "Contexto",
-        "team": "Internacional",
-        "type": "Notícia do clube"
       }
     ],
     "stale": false,
@@ -132,7 +132,7 @@
     "via": "Firecrawl"
   },
   "wbb": {
-    "at": "2026-12-28T19:11:44.463119+00:00",
+    "at": "2026-12-29T02:30:33.545782+00:00",
     "rows": {
       "América Mineiro": {
         "change": {
@@ -275,7 +275,7 @@
     "via": "Firecrawl"
   },
   "wbr": {
-    "at": "2026-12-28T19:11:42.568519+00:00",
+    "at": "2026-12-29T02:30:31.793936+00:00",
     "rows": {
       "Athletico Paranaense": {
         "ground": "Arena da Baixada"
@@ -418,7 +418,7 @@
     "via": "Firecrawl"
   },
   "wde": {
-    "at": "2026-12-28T19:11:36.479702+00:00",
+    "at": "2026-12-29T02:30:26.440535+00:00",
     "rows": {
       "1. FC Köln": {
         "captain": "Marvin Schwäbe",
@@ -516,7 +516,7 @@
     "via": "Firecrawl"
   },
   "wes": {
-    "at": "2026-12-28T19:11:40.401006+00:00",
+    "at": "2026-12-29T02:30:29.961183+00:00",
     "rows": {
       "Athletic Club": {
         "appointed": "2026-07-01",
@@ -633,7 +633,7 @@
     "via": "Firecrawl"
   },
   "wit": {
-    "at": "2026-12-28T19:11:38.359112+00:00",
+    "at": "2026-12-29T02:30:28.123081+00:00",
     "rows": {
       "AC Milan": {
         "appointed": "2026-06-16",
@@ -754,7 +754,7 @@
     "via": "Firecrawl"
   },
   "wpl": {
-    "at": "2026-12-28T19:11:34.296939+00:00",
+    "at": "2026-12-29T02:30:24.665833+00:00",
     "rows": {
       "AFC Bournemouth": {
         "appointed": "2026-06-01",
