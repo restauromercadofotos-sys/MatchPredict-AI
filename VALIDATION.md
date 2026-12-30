@@ -1,21 +1,21 @@
 # Validação retrospectiva · v1.0
 
-Coleta mais recente em UTC — 2026-12-30T00:47:49.977199+00:00
+Coleta mais recente em UTC — 2026-12-30T08:01:18.871856+00:00
 
 Treino inicial em 2024/25 na Europa e 2025 no Brasil. Avaliação mensal expansiva desde julho de 2025 na Europa e janeiro de 2026 no Brasil. Cada modelo usa os mesmos jogos. As médias gerais ponderam cada partida igualmente.
 
 | Liga | Modelo | N | Acurácia | Brier | Log Loss |
 |---|---|---:|---:|---:|---:|
-| Todas | Frequência | 2834 | 44.74% | 0.64691 | 1.07013 |
-| Todas | Elo | 2834 | 51.09% | 0.60655 | 1.01428 |
-| Todas | Logística | 2834 | 50.92% | 0.59932 | 1.00428 |
-| Todas | Poisson | 2834 | 51.02% | 0.59887 | 1.00295 |
-| Todas | Dixon-Coles | 2834 | 51.06% | 0.59888 | 1.00286 |
-| Premier League | Frequência | 550 | 42.55% | 0.65700 | 1.08519 |
-| Premier League | Elo | 550 | 48.18% | 0.62505 | 1.03950 |
-| Premier League | Logística | 550 | 46.91% | 0.62364 | 1.03548 |
-| Premier League | Poisson | 550 | 46.55% | 0.62025 | 1.03262 |
-| Premier League | Dixon-Coles | 550 | 46.91% | 0.61945 | 1.03084 |
+| Todas | Frequência | 2837 | 44.70% | 0.64705 | 1.07034 |
+| Todas | Elo | 2837 | 51.04% | 0.60672 | 1.01453 |
+| Todas | Logística | 2837 | 50.86% | 0.59954 | 1.00456 |
+| Todas | Poisson | 2837 | 50.97% | 0.59910 | 1.00328 |
+| Todas | Dixon-Coles | 2837 | 51.00% | 0.59908 | 1.00315 |
+| Premier League | Frequência | 553 | 42.31% | 0.65768 | 1.08621 |
+| Premier League | Elo | 553 | 47.92% | 0.62582 | 1.04062 |
+| Premier League | Logística | 553 | 46.65% | 0.62462 | 1.03678 |
+| Premier League | Poisson | 553 | 46.29% | 0.62132 | 1.03414 |
+| Premier League | Dixon-Coles | 553 | 46.65% | 0.62040 | 1.03218 |
 | La Liga | Frequência | 552 | 46.74% | 0.63978 | 1.05993 |
 | La Liga | Elo | 552 | 52.36% | 0.59129 | 0.99550 |
 | La Liga | Logística | 552 | 53.44% | 0.57602 | 0.97518 |
@@ -50,9 +50,9 @@ Cada partida contribui com três previsões binárias, agrupadas por décimo.
 |---:|---:|---:|
 | 7.45% | 5.88% | 136 |
 | 16.25% | 15.48% | 930 |
-| 25.21% | 25.67% | 3541 |
-| 34.52% | 32.49% | 1536 |
-| 44.73% | 45.64% | 1102 |
+| 25.21% | 25.70% | 3545 |
+| 34.51% | 32.51% | 1538 |
+| 44.74% | 45.52% | 1105 |
 | 54.28% | 53.67% | 723 |
 | 64.20% | 67.76% | 366 |
 | 74.20% | 81.51% | 119 |
@@ -61,7 +61,7 @@ Cada partida contribui com três previsões binárias, agrupadas por décimo.
 
 ## Cobertura
 
-- Premier League — 930 placares até 2026-12-27. 0 jogos sem hora no arquivo e 0 sem placar há mais de dois dias em todas as temporadas.
+- Premier League — 933 placares até 2026-12-29. 0 jogos sem hora no arquivo e 0 sem placar há mais de dois dias em todas as temporadas.
 - La Liga — 932 placares até 2026-12-21. 178 jogos sem hora no arquivo e 0 sem placar há mais de dois dias em todas as temporadas.
 - Bundesliga — 738 placares até 2026-12-20. 0 jogos sem hora no arquivo e 0 sem placar há mais de dois dias em todas as temporadas.
 - Serie A — 920 placares até 2026-12-20. 190 jogos sem hora no arquivo e 0 sem placar há mais de dois dias em todas as temporadas.
@@ -76,21 +76,21 @@ Amostra comum após aquecimento. Nenhum candidato altera as probabilidades de pr
 
 | Modelo | N | Log Loss | Brier | RPS | Δ Log Loss |
 |---|---:|---:|---:|---:|---:|
-| Frequência | 2328 | 1.07080 | 0.64724 | 0.22811 | +0.06415 |
-| Elo | 2328 | 1.01725 | 0.60878 | 0.20933 | +0.01060 |
-| Logística | 2328 | 1.00899 | 0.60267 | 0.20628 | +0.00234 |
-| Poisson | 2328 | 1.00665 | 0.60147 | 0.20596 | +0.00000 |
-| Dixon-Coles | 2328 | 1.00648 | 0.60146 | 0.20599 | -0.00016 |
-| Histórico curto | 2328 | 1.00429 | 0.60013 | 0.20528 | -0.00236 |
-| Mando por liga | 2328 | 1.01011 | 0.60396 | 0.20689 | +0.00346 |
-| Platt | 2328 | 1.00714 | 0.60219 | 0.20625 | +0.00050 |
-| Ensemble | 2328 | 1.00566 | 0.60094 | 0.20572 | -0.00099 |
-| Gradient Boosting | 2328 | 1.02273 | 0.61058 | 0.20961 | +0.01608 |
-| Poisson bivariada | 2328 | 1.00664 | 0.60149 | 0.20595 | -0.00000 |
-| Gamma global | 2328 | 1.00644 | 0.60142 | 0.20590 | -0.00021 |
-| Gamma por liga | 2328 | 1.00784 | 0.60237 | 0.20637 | +0.00119 |
-| Entrada na liga | 2328 | 1.01058 | 0.60393 | 0.20650 | +0.00393 |
-| Elo 40/90 | 2328 | 1.01367 | 0.60656 | 0.20839 | +0.00703 |
+| Frequência | 2331 | 1.07106 | 0.64741 | 0.22807 | +0.06402 |
+| Elo | 2331 | 1.01755 | 0.60898 | 0.20931 | +0.01050 |
+| Logística | 2331 | 1.00933 | 0.60293 | 0.20629 | +0.00229 |
+| Poisson | 2331 | 1.00704 | 0.60175 | 0.20597 | +0.00000 |
+| Dixon-Coles | 2331 | 1.00683 | 0.60171 | 0.20599 | -0.00021 |
+| Histórico curto | 2331 | 1.00470 | 0.60041 | 0.20528 | -0.00235 |
+| Mando por liga | 2331 | 1.01045 | 0.60420 | 0.20689 | +0.00340 |
+| Platt | 2331 | 1.00754 | 0.60247 | 0.20626 | +0.00050 |
+| Ensemble | 2331 | 1.00603 | 0.60121 | 0.20572 | -0.00101 |
+| Gradient Boosting | 2331 | 1.02315 | 0.61088 | 0.20963 | +0.01610 |
+| Poisson bivariada | 2331 | 1.00703 | 0.60176 | 0.20595 | -0.00001 |
+| Gamma global | 2331 | 1.00685 | 0.60171 | 0.20591 | -0.00019 |
+| Gamma por liga | 2331 | 1.00825 | 0.60265 | 0.20638 | +0.00121 |
+| Entrada na liga | 2331 | 1.01112 | 0.60429 | 0.20653 | +0.00407 |
+| Elo 40/90 | 2331 | 1.01395 | 0.60675 | 0.20836 | +0.00690 |
 
 ## Previsões prospectivas
 
