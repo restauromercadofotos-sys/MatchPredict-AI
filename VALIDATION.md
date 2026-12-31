@@ -1,6 +1,6 @@
 # Validação retrospectiva · v1.0
 
-Coleta mais recente em UTC — 2026-12-31T11:12:57.007771+00:00
+Coleta mais recente em UTC — 2026-12-31T18:54:24.655389+00:00
 
 Treino inicial em 2024/25 na Europa e 2025 no Brasil. Avaliação mensal expansiva desde julho de 2025 na Europa e janeiro de 2026 no Brasil. Cada modelo usa os mesmos jogos. As médias gerais ponderam cada partida igualmente.
 
@@ -94,6 +94,6 @@ Amostra comum após aquecimento. Nenhum candidato altera as probabilidades de pr
 
 ## Previsões prospectivas
 
-- 24h · 25 partidas registradas e 25 conferidas.
+- 24h · 26 partidas registradas e 25 conferidas.
 - 1h · 14 partidas registradas e 14 conferidas.
 - early · 146 partidas registradas e 59 conferidas.
