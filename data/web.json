@@ -1,6 +1,6 @@
 {
   "FC_Barcelona": {
-    "at": "2026-12-31T18:53:03.768169+00:00",
+    "at": "2027-01-01T08:31:14.513863+00:00",
     "rows": [
       {
         "date": "2026-12-02",
@@ -28,7 +28,7 @@
     "via": "Firecrawl"
   },
   "fla": {
-    "at": "2026-12-31T18:53:14.684467+00:00",
+    "at": "2027-01-01T08:31:26.820719+00:00",
     "rows": [
       {
         "date": "2026-12-29",
@@ -59,16 +59,6 @@
         "status": "Contexto",
         "team": "Flamengo",
         "type": "Mudança técnica"
-      },
-      {
-        "date": "2026-12-24",
-        "detail": "Publicação oficial do clube. Consulte o comunicado.",
-        "player": null,
-        "source": "https://www.flamengo.com.br/noticias/futebol/de-la-cruz-completa-tres-anos-de-contrato-com-o-flamengo",
-        "stale": false,
-        "status": "Contexto",
-        "team": "Flamengo",
-        "type": "Elenco"
       }
     ],
     "stale": false,
@@ -76,7 +66,7 @@
     "via": "Firecrawl"
   },
   "flu": {
-    "at": "2026-12-31T18:53:21.873861+00:00",
+    "at": "2027-01-01T08:31:34.103767+00:00",
     "rows": [
       {
         "date": "2026-12-28",
@@ -94,7 +84,7 @@
     "via": "Firecrawl"
   },
   "inter": {
-    "at": "2026-12-31T18:53:19.107690+00:00",
+    "at": "2027-01-01T08:31:31.301281+00:00",
     "rows": [
       {
         "date": "2026-12-31",
@@ -121,294 +111,8 @@
     "url": "https://internacional.com.br/noticias",
     "via": "Firecrawl"
   },
-  "wbb": {
-    "at": "2026-12-31T18:53:02.255142+00:00",
-    "rows": {
-      "América Mineiro": {
-        "change": {
-          "after": "Moacir Júnior",
-          "before": "Douglas Leite (interino)",
-          "when": "6 de outubro de 2026"
-        },
-        "ground": "Independência"
-      },
-      "Athletic": {
-        "ground": "Arena Sicredi"
-      },
-      "Atlético Goianiense": {
-        "change": {
-          "after": "Roger Silva",
-          "before": "Eduardo Souza",
-          "when": "14 de junho de 2026"
-        },
-        "ground": "Antônio Accioly"
-      },
-      "Avaí": {
-        "change": {
-          "after": "Marquinhos Santos (interino)",
-          "before": "Allan Aal",
-          "when": "27 de setembro de 2026"
-        },
-        "ground": "Ressacada"
-      },
-      "Botafogo-SP": {
-        "ground": "Santa Cruz"
-      },
-      "CRB": {
-        "change": {
-          "after": "Fábio Matias",
-          "before": "Eduardo Barroca",
-          "when": "4 de julho de 2026"
-        },
-        "ground": "Rei Pelé"
-      },
-      "Ceará": {
-        "change": {
-          "after": "Anderson Batatais (interino)",
-          "before": "Daniel Paulista",
-          "when": "8 de novembro de 2026"
-        },
-        "ground": "Arena Castelão"
-      },
-      "Criciúma": {
-        "change": {
-          "after": "Umberto Louzer",
-          "before": "Eduardo Baptista",
-          "when": "23 de setembro de 2026"
-        },
-        "ground": "Heriberto Hülse"
-      },
-      "Cuiabá": {
-        "ground": "Arena Pantanal"
-      },
-      "Fortaleza": {
-        "change": {
-          "after": "Juan Pablo Vojvoda",
-          "before": "Paulo Autuori",
-          "when": "8 de novembro de 2026"
-        },
-        "ground": "Arena Castelão"
-      },
-      "Goiás": {
-        "change": {
-          "after": "Mozart Santos",
-          "before": "Daniel Paulista",
-          "when": "24 de junho de 2026"
-        },
-        "ground": "Serrinha"
-      },
-      "Juventude": {
-        "ground": "Alfredo Jaconi"
-      },
-      "Londrina": {
-        "change": {
-          "after": "Hugo Chacon (interino)",
-          "before": "Rogério Micale",
-          "when": "10 de outubro de 2026"
-        },
-        "ground": "VGD"
-      },
-      "Novorizontino": {
-        "ground": "Jorjão"
-      },
-      "Náutico": {
-        "change": {
-          "after": "Bruno Pivetti",
-          "before": "Hélio dos Anjos",
-          "when": "23 de setembro de 2026"
-        },
-        "ground": "Aflitos"
-      },
-      "Operário Ferroviário": {
-        "change": {
-          "after": "Alberto Valentim",
-          "before": "Luizinho Lopes",
-          "when": "7 de outubro de 2026"
-        },
-        "ground": "Germano Krüger"
-      },
-      "Ponte Preta": {
-        "change": {
-          "after": "Gilson Kleina",
-          "before": "Márcio Zanardi",
-          "when": "26 de agosto de 2026"
-        },
-        "ground": "Moisés Lucarelli"
-      },
-      "Sport Recife": {
-        "change": {
-          "after": "Mariano Soso",
-          "before": "Gilmar Dal Pozzo",
-          "when": "6 de setembro de 2026"
-        },
-        "ground": "Ilha do Retiro"
-      },
-      "São Bernardo": {
-        "change": {
-          "after": "Vinícius Bergantin",
-          "before": "Ricardo Catalá",
-          "when": "28 de julho de 2026"
-        },
-        "ground": "1º de Maio"
-      },
-      "Vila Nova": {
-        "change": {
-          "after": "Guto Ferreira",
-          "before": "Ariel Mamede (interino)",
-          "when": "22 de março de 2026"
-        },
-        "ground": "OBA"
-      }
-    },
-    "stale": false,
-    "url": "https://pt.wikipedia.org/wiki/Campeonato_Brasileiro_de_Futebol_de_2026_-_S%C3%A9rie_B",
-    "via": "Firecrawl"
-  },
-  "wbr": {
-    "at": "2026-12-31T18:53:00.398888+00:00",
-    "rows": {
-      "Athletico Paranaense": {
-        "ground": "Arena da Baixada"
-      },
-      "Atlético Mineiro": {
-        "change": {
-          "after": "Eduardo Domínguez",
-          "before": "Jorge Sampaoli",
-          "when": "12 de fevereiro de 2026"
-        },
-        "ground": "Arena MRV"
-      },
-      "Bahia": {
-        "ground": "Arena Fonte Nova"
-      },
-      "Botafogo": {
-        "change": {
-          "after": "Tite",
-          "before": "Franclim Carvalho",
-          "when": "18 de agosto de 2026"
-        },
-        "ground": "Nilton Santos"
-      },
-      "Bragantino": {
-        "ground": "Cícero de Souza Marques"
-      },
-      "Chapecoense": {
-        "change": {
-          "after": "Vinícius Bergantin",
-          "before": "Rafael Lacerda",
-          "when": "9 de novembro de 2026"
-        },
-        "ground": "Arena Condá"
-      },
-      "Corinthians": {
-        "change": {
-          "after": "Clarence Seedorf",
-          "before": "Fernando Diniz",
-          "when": "7 de outubro de 2026"
-        },
-        "ground": "Neo Química Arena"
-      },
-      "Coritiba": {
-        "change": {
-          "after": "Guilherme Bossle (interino)",
-          "before": "Fernando Seabra",
-          "when": "27 de outubro de 2026"
-        },
-        "ground": "Couto Pereira"
-      },
-      "Cruzeiro": {
-        "change": {
-          "after": "Artur Jorge",
-          "before": "Tite",
-          "when": "15 de março de 2026"
-        },
-        "ground": "Mineirão"
-      },
-      "Flamengo": {
-        "change": {
-          "after": "Leonardo Jardim",
-          "before": "Filipe Luís",
-          "when": "3 de março de 2026"
-        },
-        "ground": "Maracanã"
-      },
-      "Fluminense": {
-        "change": {
-          "after": "Marcão",
-          "before": "Luis Zubeldía",
-          "when": "13 de agosto de 2026"
-        },
-        "ground": "Maracanã"
-      },
-      "Grêmio": {
-        "change": {
-          "after": "Renato Gaúcho",
-          "before": "Luís Castro",
-          "when": "13 de setembro de 2026"
-        },
-        "ground": "Arena do Grêmio"
-      },
-      "Internacional": {
-        "change": {
-          "after": "Eduardo Baptista",
-          "before": "Paulo Pezzolano",
-          "when": "20 de setembro de 2026"
-        },
-        "ground": "Beira-Rio"
-      },
-      "Mirassol": {
-        "ground": "Maião"
-      },
-      "Palmeiras": {
-        "ground": "Nubank Parque"
-      },
-      "Remo": {
-        "change": {
-          "after": "Thiago Carpini",
-          "before": "Léo Condé",
-          "when": "15 de setembro de 2026"
-        },
-        "ground": "Mangueirão"
-      },
-      "Santos": {
-        "change": {
-          "after": "Cuca",
-          "before": "Juan Pablo Vojvoda",
-          "when": "18 de março de 2026"
-        },
-        "ground": "Vila Belmiro"
-      },
-      "São Paulo": {
-        "change": {
-          "after": "Dorival Júnior",
-          "before": "Roger Machado",
-          "when": "13 de maio de 2026"
-        },
-        "ground": "Morumbis"
-      },
-      "Vasco da Gama": {
-        "change": {
-          "after": "Pedro Emanuel",
-          "before": "Renato Gaúcho",
-          "when": "18 de junho de 2026"
-        },
-        "ground": "São Januário"
-      },
-      "Vitória": {
-        "change": {
-          "after": "Rafael Lacerda",
-          "before": "Jair Ventura",
-          "when": "2 de novembro de 2026"
-        },
-        "ground": "Barradão"
-      }
-    },
-    "stale": false,
-    "url": "https://pt.wikipedia.org/wiki/Campeonato_Brasileiro_de_Futebol_de_2026_-_S%C3%A9rie_A",
-    "via": "Firecrawl"
-  },
   "wde": {
-    "at": "2026-12-31T18:52:54.382301+00:00",
+    "at": "2027-01-01T08:31:09.206218+00:00",
     "rows": {
       "1. FC Köln": {
         "captain": "Marvin Schwäbe",
@@ -506,7 +210,7 @@
     "via": "Firecrawl"
   },
   "wes": {
-    "at": "2026-12-31T18:52:58.295972+00:00",
+    "at": "2027-01-01T08:31:13.134710+00:00",
     "rows": {
       "Athletic Club": {
         "appointed": "2026-07-01",
@@ -623,7 +327,7 @@
     "via": "Firecrawl"
   },
   "wit": {
-    "at": "2026-12-31T18:52:56.336689+00:00",
+    "at": "2027-01-01T08:31:11.308684+00:00",
     "rows": {
       "AC Milan": {
         "appointed": "2026-06-16",
@@ -744,7 +448,7 @@
     "via": "Firecrawl"
   },
   "wpl": {
-    "at": "2026-12-31T18:52:52.495091+00:00",
+    "at": "2027-01-01T08:31:07.321023+00:00",
     "rows": {
       "AFC Bournemouth": {
         "appointed": "2026-06-01",
