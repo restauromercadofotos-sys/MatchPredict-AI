@@ -1,34 +1,13 @@
 {
   "FC_Barcelona": {
-    "at": "2027-01-01T23:49:27.941944+00:00",
-    "rows": [
-      {
-        "date": "2026-12-02",
-        "detail": "Sem retorno informado na tabela. Não confirma ausência na próxima partida.",
-        "player": "Lamine Yamal",
-        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_FC_Barcelona_season",
-        "stale": false,
-        "status": "Contexto",
-        "team": "FC Barcelona",
-        "type": "Lesão registrada"
-      },
-      {
-        "date": "2026-12-02",
-        "detail": "Sem retorno informado na tabela. Não confirma ausência na próxima partida.",
-        "player": "Andreas Christensen",
-        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_FC_Barcelona_season",
-        "stale": false,
-        "status": "Contexto",
-        "team": "FC Barcelona",
-        "type": "Lesão registrada"
-      }
-    ],
+    "at": "2027-01-02T06:39:32.315739+00:00",
+    "rows": [],
     "stale": false,
     "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_FC_Barcelona_season",
     "via": "Firecrawl"
   },
   "fla": {
-    "at": "2027-01-01T23:49:39.047989+00:00",
+    "at": "2027-01-02T06:39:46.585324+00:00",
     "rows": [
       {
         "date": "2026-12-29",
@@ -66,7 +45,7 @@
     "via": "Firecrawl"
   },
   "flu": {
-    "at": "2027-01-01T23:49:45.920708+00:00",
+    "at": "2027-01-02T06:39:53.255963+00:00",
     "rows": [
       {
         "date": "2026-12-28",
@@ -84,7 +63,7 @@
     "via": "Firecrawl"
   },
   "inter": {
-    "at": "2027-01-01T23:49:41.922308+00:00",
+    "at": "2027-01-02T06:39:50.468526+00:00",
     "rows": [
       {
         "date": "2026-12-31",
@@ -112,7 +91,7 @@
     "via": "Firecrawl"
   },
   "wde": {
-    "at": "2027-01-01T23:49:22.304543+00:00",
+    "at": "2027-01-02T06:39:27.651118+00:00",
     "rows": {
       "1. FC Köln": {
         "captain": "Marvin Schwäbe",
@@ -210,7 +189,7 @@
     "via": "Firecrawl"
   },
   "wes": {
-    "at": "2027-01-01T23:49:26.238025+00:00",
+    "at": "2027-01-02T06:39:31.071185+00:00",
     "rows": {
       "Athletic Club": {
         "appointed": "2026-07-01",
@@ -327,7 +306,7 @@
     "via": "Firecrawl"
   },
   "wit": {
-    "at": "2027-01-01T23:49:24.267273+00:00",
+    "at": "2027-01-02T06:39:29.388349+00:00",
     "rows": {
       "AC Milan": {
         "appointed": "2026-06-16",
@@ -448,7 +427,7 @@
     "via": "Firecrawl"
   },
   "wpl": {
-    "at": "2027-01-01T23:49:20.364229+00:00",
+    "at": "2027-01-02T06:39:25.770222+00:00",
     "rows": {
       "AFC Bournemouth": {
         "appointed": "2026-06-01",
