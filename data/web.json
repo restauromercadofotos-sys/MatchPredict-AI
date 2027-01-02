@@ -1,13 +1,13 @@
 {
   "FC_Barcelona": {
-    "at": "2027-01-02T06:39:32.315739+00:00",
+    "at": "2027-01-02T14:38:30.700964+00:00",
     "rows": [],
     "stale": false,
     "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_FC_Barcelona_season",
     "via": "Firecrawl"
   },
   "fla": {
-    "at": "2027-01-02T06:39:46.585324+00:00",
+    "at": "2027-01-02T14:38:39.150678+00:00",
     "rows": [
       {
         "date": "2026-12-29",
@@ -45,7 +45,7 @@
     "via": "Firecrawl"
   },
   "flu": {
-    "at": "2027-01-02T06:39:53.255963+00:00",
+    "at": "2027-01-02T14:38:44.334295+00:00",
     "rows": [
       {
         "date": "2026-12-28",
@@ -63,7 +63,7 @@
     "via": "Firecrawl"
   },
   "inter": {
-    "at": "2027-01-02T06:39:50.468526+00:00",
+    "at": "2027-01-02T14:38:42.106978+00:00",
     "rows": [
       {
         "date": "2026-12-31",
@@ -91,7 +91,7 @@
     "via": "Firecrawl"
   },
   "wde": {
-    "at": "2027-01-02T06:39:27.651118+00:00",
+    "at": "2027-01-02T14:38:26.028873+00:00",
     "rows": {
       "1. FC Köln": {
         "captain": "Marvin Schwäbe",
@@ -189,7 +189,7 @@
     "via": "Firecrawl"
   },
   "wes": {
-    "at": "2027-01-02T06:39:31.071185+00:00",
+    "at": "2027-01-02T14:38:29.356624+00:00",
     "rows": {
       "Athletic Club": {
         "appointed": "2026-07-01",
@@ -306,7 +306,7 @@
     "via": "Firecrawl"
   },
   "wit": {
-    "at": "2027-01-02T06:39:29.388349+00:00",
+    "at": "2027-01-02T14:38:27.697536+00:00",
     "rows": {
       "AC Milan": {
         "appointed": "2026-06-16",
@@ -427,7 +427,7 @@
     "via": "Firecrawl"
   },
   "wpl": {
-    "at": "2027-01-02T06:39:25.770222+00:00",
+    "at": "2027-01-02T14:38:24.396311+00:00",
     "rows": {
       "AFC Bournemouth": {
         "appointed": "2026-06-01",
@@ -489,9 +489,9 @@
         "ground": "MKM Stadium"
       },
       "Ipswich Town FC": {
-        "appointed": "2026-12-20",
+        "appointed": "2027-01-02",
         "captain": "Dara O'Shea",
-        "coach": "Sone Aluko (caretaker)",
+        "coach": "Rafael Benítez",
         "ground": "Portman Road"
       },
       "Leeds United FC": {
